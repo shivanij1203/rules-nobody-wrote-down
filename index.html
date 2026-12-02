@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The rules nobody wrote down</title>
+<meta name="description" content="An AI agent said revenue per visitor fell 15%. It fell 3%. A work sample by Shivani Jagannatham.">
+<meta property="og:title" content="The rules nobody wrote down">
+<meta property="og:description" content="An AI agent said revenue per visitor fell 15%. It fell 3%.">
+<meta name="theme-color" content="#000000">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Dark, data first. One accent, used only for the repeats and for what changes. */
+:root{color-scheme:dark;
+  --bg:#000;--raise:#0c0c0c;--line:#1f1f1f;--line2:#303030;
+  --ink:#fff;--ink2:rgba(255,255,255,.74);--ink3:rgba(255,255,255,.56);--ink4:rgba(255,255,255,.3);
+  --ember:#f26b3a;--ember-soft:rgba(242,107,58,.14);
+  --sans:"Hanken Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --out:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.3,1.25,.5,1)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,5vw,env(safe-area-inset-left));padding-right:max(20px,5vw,env(safe-area-inset-right))}
+section{padding:clamp(76px,11vw,140px) 0;border-top:1px solid var(--line)}
+h1,h2{margin:0;font-weight:700;color:var(--ink);text-wrap:balance}
+h1{font-size:clamp(38px,4.7vw,62px);line-height:1.02;letter-spacing:-.04em}
+h1 > span{display:block}
+h1 .hot{color:var(--ember)}
+h2{font-size:clamp(30px,4.2vw,50px);line-height:1.04;letter-spacing:-.032em;max-width:18ch}
+p{margin:0;color:var(--ink2)}
+.lede{font-size:clamp(17px,1.7vw,21px);line-height:1.5;max-width:52ch;margin-top:22px}
+.small{font-size:15px;color:var(--ink3);max-width:60ch}
+.mono{font-family:var(--mono)}
+a{color:var(--ink);text-decoration-color:var(--ink4);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--ember)}
+:focus-visible{outline:2px solid var(--ember);outline-offset:3px;border-radius:6px}
+button{font:500 15px/1.2 var(--sans);color:var(--ink);background:var(--raise);border:1px solid var(--line2);border-radius:10px;min-height:44px;padding:10px 16px;cursor:pointer;transition:border-color .2s,background-color .2s,transform .12s var(--out);touch-action:manipulation}
+button:hover{border-color:#4a4a4a}
+button:active{transform:scale(.97)}
+/* two-way switch, used in three places */
+.seg{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line2);border-radius:12px;background:var(--raise);max-width:100%}
+.seg button{border:0;background:transparent;color:var(--ink3);min-height:44px;padding:8px 14px;border-radius:8px;position:relative}
+.seg button[aria-pressed=true]{background:#1d1d1d;color:var(--ink)}
+.seg button.nudge::after{content:"";position:absolute;top:8px;right:6px;width:6px;height:6px;border-radius:50%;background:var(--ember)}
+
+/* hero */
+.hero{padding:clamp(22px,3vw,36px) 0 clamp(56px,8vw,96px)}
+.top{display:flex;justify-content:space-between;gap:16px;font:500 13px var(--mono);color:var(--ink3);margin-bottom:clamp(40px,6vw,64px)}
+.js h1 > span{opacity:0;transform:translateY(18px)}
+.herogrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);grid-template-areas:"head fig" "panel fig";grid-template-rows:auto 1fr;gap:28px clamp(28px,4vw,56px)}
+.head{grid-area:head}.figcol{grid-area:fig}.panel{grid-area:panel;align-self:start}
+.fig{position:relative;height:clamp(460px,78vh,640px);border:1px solid var(--line);border-radius:18px;background:radial-gradient(90% 70% at 20% 100%,#140904 0,#000 70%);overflow:hidden;touch-action:pan-y}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fig .fallback{position:absolute;inset:auto 20px 20px;color:var(--ink3);font-size:15px}
+.js .fig .fallback{display:none}
+.panel{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px 18px;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--raise)}
+.metric .v{font:700 clamp(44px,5vw,60px)/1 var(--sans);letter-spacing:-.04em;font-variant-numeric:tabular-nums;white-space:nowrap;transition:color .4s}
+.metric .v.hot{color:var(--ember)}
+.metric .v.m{font-size:30px;letter-spacing:-.02em}
+.metric .k{font-size:14px;color:var(--ink3);margin-top:8px}
+.control{grid-column:1/-1}
+.control label{display:block;font-size:15px;color:var(--ink);margin-bottom:6px;min-height:1.4em}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:48px;margin:0;background:transparent;cursor:grab;touch-action:none}
+input[type=range]:active{cursor:grabbing}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--ember) var(--p,0%),var(--line2) var(--p,0%))}
+input[type=range]::-moz-range-track{height:8px;border-radius:8px;background:var(--line2)}
+input[type=range]::-moz-range-progress{height:8px;border-radius:8px;background:var(--ember)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 6px var(--ember-soft),0 2px 10px rgba(0,0,0,.6)}
+input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 6px var(--ember-soft)}
+input[type=range]:focus-visible{outline:2px solid var(--ember);outline-offset:4px;border-radius:10px}
+.ends{display:flex;justify-content:space-between;font:500 12px var(--mono);color:var(--ink3);margin-top:2px}
+#next{width:100%;margin-top:14px}
+.tip{position:absolute;z-index:3;left:0;top:0;width:min(250px,calc(100% - 24px));padding:12px 14px;background:#130a06;border:1px solid var(--ember);border-radius:12px;font-size:14px;line-height:1.45;color:var(--ink2);pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .16s var(--out),transform .16s var(--out)}
+.tip.on{opacity:1;transform:none}
+.tip b{display:block;font:500 13px var(--mono);color:var(--ink);margin-bottom:4px}
+.tip em{font-style:normal;color:var(--ember)}
+.figcap{margin-top:16px}
+
+/* why the checks let it through */
+blockquote{margin:36px 0 0;max-width:30ch;font:600 clamp(24px,3vw,36px)/1.2 var(--sans);letter-spacing:-.02em;color:var(--ink)}
+blockquote::before{content:"";display:block;width:36px;height:3px;background:var(--ember);margin-bottom:22px;border-radius:2px}
+cite{display:block;font:400 14px var(--mono);color:var(--ink3);margin-top:14px;font-style:normal}
+.flowbox{margin-top:clamp(44px,6vw,72px)}
+.flow{list-style:none;margin:28px 0 0;padding:30px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;position:relative;--p:0}
+.flow::before,.flow .fill{content:"";position:absolute;left:7px;right:7px;top:7px;height:2px;background:var(--line2);border-radius:2px}
+.flow .fill{background:var(--ink);transform-origin:0 50%;transform:scaleX(var(--p));transition:transform .55s var(--out),background-color .3s}
+.flow[data-mode=rule] .fill{background:var(--ember)}
+.st{position:relative;color:var(--ink4);transition:color .35s}
+.st::before{content:"";position:absolute;left:0;top:-30px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--line2);box-sizing:border-box;transition:border-color .3s,background-color .3s,transform .35s var(--spring)}
+.st .t{display:block;font:600 19px/1.25 var(--sans);letter-spacing:-.01em}
+.st .s{display:block;font-size:15px;margin-top:4px}
+.st.on{color:var(--ink)}
+.st.on .s{color:var(--ink2)}
+.st.on::before{border-color:var(--ink);background:var(--ink);transform:scale(1.15)}
+.flow[data-mode=rule] .st.on::before{border-color:var(--ember);background:var(--ember)}
+.st.dead{color:var(--ink4)}
+.st.dead::before{border-style:dashed;background:var(--bg);transform:none}
+.st.dead .t{text-decoration:line-through;text-decoration-color:var(--ink4)}
+.st .x{margin-top:12px;min-height:44px}
+.pass{display:inline-flex;align-items:center;gap:8px;font:500 13px var(--mono);color:var(--ink);opacity:0;transition:opacity .3s}
+.pass.on{opacity:1}
+.pass svg{width:16px;height:16px}
+.grid20{display:grid;grid-template-columns:repeat(10,11px);gap:3px}
+.grid20 i{width:11px;height:11px;border-radius:3px;background:var(--line2);transition:background-color .35s,transform .35s var(--spring)}
+.grid20 i.lit{background:var(--ember);transform:scale(1.15)}
+.approve{border-color:var(--ember);color:var(--ink)}
+.approve:disabled{border-color:var(--line2);color:var(--ink3);cursor:default;transform:none}
+.caught{color:var(--ember)!important}
+.flownote{margin-top:36px}
+
+/* answers that change */
+.rows{margin-top:clamp(36px,5vw,56px);border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) 104px;gap:24px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line)}
+.row .q{font-size:clamp(17px,1.6vw,19px);color:var(--ink)}
+.track{position:relative;height:14px;border-radius:7px;background:#151515}
+.track .f{position:absolute;inset:0;border-radius:7px;background:#6a6a6a;transform-origin:0 50%;transform:scaleX(0);transition:transform .8s var(--out),background-color .5s}
+.track .g{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--ink3);border-radius:1px;opacity:0;transition:opacity .4s .3s}
+.on-once .track .f{background:var(--ember)}
+.on-once .track .g{opacity:1}
+.row .v{font:700 26px/1 var(--sans);letter-spacing:-.02em;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink2);transition:color .4s}
+.on-once .row .v{color:var(--ember)}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:28px}
+.replays{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:40px}
+.grid36{display:grid;grid-template-columns:repeat(12,14px);gap:5px}
+.grid36 i{width:14px;height:14px;border-radius:3px;background:var(--line2);transition:background-color .35s,transform .35s var(--spring)}
+.on-once .grid36 i.m{background:var(--ember);transform:scale(1.12)}
+
+/* the rule */
+.rulegrid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(28px,4vw,56px);margin-top:clamp(32px,5vw,52px);align-items:start}
+.rule{position:relative;font:500 clamp(20px,2.2vw,27px)/1.42 var(--sans);letter-spacing:-.01em;color:var(--ink)}
+.rule .final{transition:opacity .2s}
+.rule .typed{position:absolute;inset:0}
+.rule .typed::after{content:"";display:inline-block;width:.5em;height:1em;background:var(--ember);vertical-align:-.12em;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lk{cursor:pointer;color:var(--ink);text-decoration:underline;text-decoration-style:dotted;text-decoration-color:var(--ember);text-underline-offset:5px;border-radius:4px;transition:background-color .2s,color .2s}
+.lk:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
+.lk.hl,.yl.hl{background:var(--ember-soft);color:var(--ink)}
+.code{border:1px solid var(--line);border-radius:14px;background:var(--raise);overflow:hidden}
+.codebar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 6px 6px 16px;border-bottom:1px solid var(--line);font:500 13px var(--mono);color:var(--ink3)}
+.codebar button{min-width:88px}
+pre{margin:0;padding:18px 16px;overflow-x:auto;font:400 13px/1.7 var(--mono);color:var(--ink2);tab-size:2}
+.yl{display:inline-block;min-width:100%;border-radius:4px;transition:background-color .2s,color .2s}
+.match{margin-top:clamp(48px,6vw,72px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.pair{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--line)}
+.pair li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);font-size:16px;color:var(--ink);transition:color .3s}
+.pair .d{font:400 14px var(--mono);color:var(--ink3)}
+.pair .r{font:500 13px var(--mono);color:var(--ink2);min-width:64px;text-align:right}
+.pair li.drop{color:var(--ink4)}
+.pair li.drop .who{text-decoration:line-through;text-decoration-color:var(--ember)}
+.pair li.drop .r{color:var(--ember)}
+.ordid{font:500 14px var(--mono);color:var(--ink3);margin-top:20px}
+.matchcap{margin-top:14px;min-height:1.6em;color:var(--ink)}
+
+/* checked by hand */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(36px,5vw,56px);border-top:1px solid var(--line)}
+.stat{padding:26px 20px 26px 0}
+.stat+.stat{padding-left:20px;border-left:1px solid var(--line)}
+.stat .n{font:700 clamp(38px,4.4vw,56px)/1 var(--sans);letter-spacing:-.04em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat .n small{font-size:.42em;letter-spacing:0;font-weight:600;color:var(--ink3);margin-left:4px}
+.stat .d{font-size:15px;color:var(--ink3);margin-top:10px;max-width:22ch}
+.tiles{margin-top:clamp(36px,5vw,52px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(24px,4vw,48px);align-items:start}
+.tgrid{display:grid;grid-template-columns:repeat(10,minmax(44px,1fr));gap:6px}
+.tile{min-height:44px;padding:0;border-radius:8px;display:flex;align-items:center;justify-content:center;gap:2px;background:#0f0f0f;border:1px solid var(--line)}
+.tile i{width:7px;height:7px;border-radius:50%;background:var(--ember)}
+.tile i+i{margin-left:-3px;opacity:.75}
+.tile.diff{border-style:dashed;border-color:#5a5a5a}
+.tile.diff i{background:var(--ink)}
+.tile.diff i+i{margin-left:12px;opacity:1}
+.tile[aria-pressed=true]{border-color:var(--ember);background:#1a0d08}
+.tout{min-height:7.5em;border-left:2px solid var(--ember);padding:4px 0 4px 18px;color:var(--ink2);font-size:16px}
+.tout b{display:block;font:500 14px var(--mono);color:var(--ink);margin-bottom:6px}
+.tout em{font-style:normal;color:var(--ember)}
+details{margin-top:clamp(48px,6vw,72px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;font:600 20px var(--sans);color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:12px;height:12px;border-right:2px solid var(--ember);border-bottom:2px solid var(--ember);transform:translateY(-3px) rotate(45deg);transition:transform .3s var(--out)}
+details[open] summary::after{transform:translateY(3px) rotate(-135deg)}
+details ul{list-style:none;margin:0;padding:0 0 18px}
+details li{padding:14px 0;border-top:1px solid var(--line);color:var(--ink2);max-width:70ch}
+footer{border-top:1px solid var(--line);padding:56px 0 calc(64px + env(safe-area-inset-bottom))}
+footer .name{font:700 24px var(--sans);letter-spacing:-.02em;color:var(--ink)}
+footer p{margin-top:10px;max-width:58ch}
+footer a{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font:500 15px var(--mono)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+@media (max-width:960px){
+  .herogrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "fig" "panel";grid-template-rows:auto}
+  .fig{height:400px}
+  .stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .stat:nth-child(3){padding-left:0;border-left:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--line)}
+  .tiles,.match,.rulegrid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:720px){
+  .flow{grid-template-columns:minmax(0,1fr);padding:0 0 0 34px;gap:26px}
+  .flow::before,.flow .fill{left:7px;right:auto;top:8px;bottom:8px;width:2px;height:auto}
+  .flow .fill{transform-origin:50% 0;transform:scaleY(var(--p))}
+  .st::before{left:-34px;top:3px}
+  .row{grid-template-columns:minmax(0,1fr) 92px;gap:10px 16px;padding:20px 0}
+  .row .q{grid-column:1/-1}
+  .tgrid{grid-template-columns:repeat(6,minmax(44px,1fr))}
+  .fig{height:360px}
+}
+@media (max-width:420px){
+  .metric .v{font-size:40px}
+  .metric .v.m{font-size:26px}
+  .panel{padding:18px;gap:14px}
+  .stat{padding-right:12px}
+  .stat+.stat{padding-left:12px}
+  .stat:nth-child(3){padding-left:0}
+  .stat .n{font-size:34px}
+  .seg button{padding:8px 10px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .js h1 > span{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero"><div class="wrap">
+  <div class="top"><span>Shivani Jagannatham</span><span>Written for Vuon</span></div>
+  <div class="herogrid">
+  <div class="head">
+    <h1><span>An AI agent said revenue per visitor fell 15%.</span><span>It fell <span class="hot">3%.</span></span></h1>
+    <p class="lede">In Google's public GA4 demo store, 1 in 7 November purchases is the same order logged twice. Nobody declared a rule about it, so the query had nothing to fail.</p>
+  </div>
+  <div class="figcol">
+    <div class="fig" id="fig" role="img" aria-label="Purchases by month as dots. November has 2,054 purchases with 284 repeats. December has 2,434 with 36. January has 1,204 with 15.">
+      <canvas id="cv"></canvas>
+      <p class="fallback">November 2,054 purchases, 284 repeats. December 2,434, 36 repeats. January 1,204, 15 repeats.</p>
+      <div class="tip" id="tip" aria-hidden="true"></div>
+    </div>
+    <p class="small figcap">Each dot is a purchase, Nov 2020 to Jan 2021. Orange dots repeat an order already logged. Rings mark the 30 orders I checked by hand. Hover or tap one.</p>
+  </div>
+    <div class="panel">
+      <div class="metric"><div class="v hot" id="rpv">−15.3%</div><div class="k">Revenue per visitor, Nov to Dec</div></div>
+      <div class="metric"><div class="v m" id="nov">$144,260</div><div class="k">November revenue</div></div>
+      <div class="control">
+        <label for="sl" id="sll">Drag to count each order once</label>
+        <input type="range" id="sl" min="0" max="1000" step="1" value="0" aria-valuetext="Counting every purchase">
+        <div class="ends" aria-hidden="true"><span>Every purchase</span><span>Each order once</span></div>
+        <button id="next" type="button">Show an order I checked</button>
+      </div>
+    </div>
+  </div>
+  <p class="vh" aria-live="polite" id="tipLive"></p>
+</div></header>
+
+<section id="why"><div class="wrap">
+  <h2>Why the checks let it through</h2>
+  <blockquote>“It only knows the rules that have been declared.”<cite>Vuon, <a href="https://vuon.ai/blog/how-vuon-checks-agent-sql">Data agents still write subtly wrong SQL</a>, Nov 7</cite></blockquote>
+  <div class="flowbox">
+    <div class="seg" role="group" aria-label="Which path">
+      <button type="button" data-mode="today" aria-pressed="true">Today</button>
+      <button type="button" data-mode="rule" aria-pressed="false">With a drafted rule</button>
+    </div>
+    <ol class="flow" id="flow" data-mode="today" aria-live="polite">
+      <li class="fill" aria-hidden="true"></li>
+      <li class="st"><span class="t">Agent query</span><span class="s">counts every purchase</span><div class="x"></div></li>
+      <li class="st"><span class="t">Checks</span><span class="s">no rule about repeats</span><div class="x"></div></li>
+      <li class="st"><span class="t">Passes</span><span class="s">scored accurate</span><div class="x"></div></li>
+      <li class="st"><span class="t">Autofix</span><span class="s">never sees it</span><div class="x"></div></li>
+    </ol>
+  </div>
+  <p class="small flownote">I worked from Vuon's docs for this part. I didn't run Vuon itself.</p>
+</div></section>
+
+<section id="change"><div class="wrap">
+  <h2>Three answers that change</h2>
+  <p class="lede">Same in both agent runs.</p>
+  <div id="answers">
+    <div class="rows">
+      <div class="row"><div class="q">Revenue per visitor, Nov to Dec</div><div class="track"><div class="f"></div><div class="g"></div></div><div class="v" data-a="15.3" data-b="3.0" data-neg="1">−15.3%</div></div>
+      <div class="row"><div class="q">November buyers who bought again</div><div class="track"><div class="f"></div><div class="g"></div></div><div class="v" data-a="28.5" data-b="15.2">28.5%</div></div>
+      <div class="row"><div class="q">Buyers with exactly two purchases</div><div class="track"><div class="f"></div><div class="g"></div></div><div class="v" data-a="12.6" data-b="8.6">12.6%</div></div>
+    </div>
+    <div class="ctl">
+      <div class="seg" role="group" aria-label="How to count">
+        <button type="button" data-c="0" aria-pressed="true">As the agent counted</button>
+        <button type="button" data-c="1" aria-pressed="false">Each order once</button>
+      </div>
+    </div>
+    <div class="replays">
+      <div class="grid36" id="g36" aria-hidden="true"></div>
+      <p class="small" style="color:var(--ink2)">9 of 36 replayed answers moved 3% or more.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="rule"><div class="wrap">
+  <h2>The rule it drafted</h2>
+  <div class="rulegrid">
+    <div class="rule" id="ruleBox">
+      <div class="final" id="ruleFinal">Count each purchase once per order. GA4 can log a purchase twice when the confirmation page fires twice or reloads. <span class="lk" role="button" tabindex="0" aria-pressed="false" data-l="a">Keep the first purchase for each order ID and shopper</span>, and <span class="lk" role="button" tabindex="0" aria-pressed="false" data-l="b">treat '(not set)' IDs as separate orders</span>.</div>
+    </div>
+    <div class="code">
+      <div class="codebar"><span>dbt test</span><button type="button" id="copy">Copy</button></div>
+<pre id="yml">models:
+  - name: stg_ga4__event_purchase
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+<span class="yl" data-l="a">          combination_of_columns: [transaction_id, user_pseudo_id]</span>
+          config:
+<span class="yl" data-l="b">            where: "transaction_id not in ('(not set)', '')"</span></pre>
+    </div>
+  </div>
+  <div class="match">
+    <p class="small" style="font-size:17px;color:var(--ink2)">dbt-ga4 ships a fix for this. It is off by default and matches on order ID alone. One ID I checked was two different shoppers a month apart.</p>
+    <div>
+      <div class="seg" role="group" aria-label="Match repeats on">
+        <button type="button" data-m="id" aria-pressed="true">Order ID only</button>
+        <button type="button" data-m="both" aria-pressed="false">Order ID and shopper</button>
+      </div>
+      <div class="ordid">Order 372598</div>
+      <ul class="pair" id="pair">
+        <li><span class="who">First shopper</span><span class="d">Nov 17</span><span class="r">kept</span></li>
+        <li class="drop"><span class="who">Second shopper</span><span class="d">Dec 16</span><span class="r">dropped</span></li>
+      </ul>
+      <p class="matchcap" id="matchCap" aria-live="polite">A real purchase disappears.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="proof"><div class="wrap">
+  <h2>Checked by hand</h2>
+  <div class="stats">
+    <div class="stat"><div class="n" data-to="326">326</div><div class="d">order IDs logged more than once</div></div>
+    <div class="stat"><div class="n" data-to="95.4" data-dec="1" data-suf="%">95.4%</div><div class="d">same shopper, items and total</div></div>
+    <div class="stat"><div class="n"><span data-to="29">29</span><small>of 30</small></div><div class="d">real repeats when checked by hand</div></div>
+    <div class="stat"><div class="n"><span data-to="0.04" data-dec="2">0.04</span><small>s</small></div><div class="d">typical gap between copies</div></div>
+  </div>
+  <div class="tiles">
+    <div class="tgrid" id="tgrid" role="group" aria-label="The 30 orders I checked"></div>
+    <div class="tout" id="tout" aria-live="polite"><b>The 30 orders</b>Tap one to see what was logged.</div>
+  </div>
+  <details id="limits">
+    <summary>What didn't hold</summary>
+    <ul>
+      <li>I drafted 8 rules before reading any data. 4 showed up, and only this one changed answers.</li>
+      <li>Hostname is blank on every row, so a test-traffic rule couldn't be tested.</li>
+      <li>Only 1 of dbt-ga4's 5 default fixes had anything to fix here.</li>
+      <li>It's Google's public sample, not a customer's warehouse.</li>
+    </ul>
+  </details>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="name">Shivani Jagannatham</div>
+  <p>Finishing a master's in AI and business analytics at USF this December. AI/ML engineering intern at InnovateK12, before that a software engineer at Verizon.</p>
+  <a href="mailto:shivanijagannatham@gmail.com">shivanijagannatham@gmail.com</a>
+</div></footer>
+
+<script>
+(() => {
+'use strict';
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const EMBER = '#f26b3a';
+const ease = k => 1 - Math.pow(1 - k, 3);
+const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
+
+function tween(from, to, ms, cb, done) {
+  if (reduce || ms <= 0) { cb(to); if (done) done(); return () => {}; }
+  let raf = 0; const t0 = performance.now();
+  const f = now => { const k = Math.min(1, (now - t0) / ms); cb(from + (to - from) * ease(k)); if (k < 1) raf = requestAnimationFrame(f); else if (done) done(); };
+  raf = requestAnimationFrame(f);
+  return () => cancelAnimationFrame(raf);
+}
+function onSeen(el, fn, threshold = 0.35) {
+  if (!('IntersectionObserver' in window)) { fn(); return; }
+  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); fn(); } }, { threshold });
+  io.observe(el);
+}
+const counters = new WeakMap();
+function countTo(el, from, to, fmt, ms = 700) {
+  const stop = counters.get(el); if (stop) stop();
+  counters.set(el, tween(from, to, ms, v => { el.textContent = fmt(v); }));
+}
+function press(group, btn) { $$('button', group).forEach(b => b.setAttribute('aria-pressed', String(b === btn))); }
+
+/* headline in */
+$$('h1 > span').forEach((s, i) => {
+  if (reduce || !s.animate) { s.style.opacity = 1; s.style.transform = 'none'; return; }
+  s.animate([{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: 120 + i * 260, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' });
+});
+
+/* the 30 orders checked by hand: id, date, gap, kind, total, items, copies, same shopper, second date */
+const EX=[["129469","20201209",27.72,"s",113,4,3,1,"20201209"],["19875","20201123",0.03,"s",37,2,2,1,"20201123"],["233993","20201121",0.02,"s",452,7,2,1,"20201121"],["256093","20201123",0.02,"s",22,1,2,1,"20201123"],["294187","20201122",0.03,"s",151,3,2,1,"20201122"],["303941","20201124",0.03,"s",97,6,2,1,"20201124"],["361656","20201124",0.05,"s",78,2,2,1,"20201124"],["372598","20201117",29,"d",49,3,2,0,"20201216"],["407708","20201120",0.03,"s",64,3,2,1,"20201120"],["439825","20201120",0.03,"s",23,2,2,1,"20201120"],["462095","20201123",0.05,"s",38,1,2,1,"20201123"],["486815","20201124",0.04,"s",198,4,2,1,"20201124"],["52667","20201123",0,"s",16,1,2,1,"20201123"],["534247","20210120",45.58,"s",44,1,2,1,"20210120"],["554408","20201121",0.04,"s",23,3,2,1,"20201121"],["565562","20201124",0.01,"s",89,1,2,1,"20201124"],["595816","20201120",0.01,"s",8,1,2,1,"20201120"],["601633","20201121",0.02,"s",47,3,2,1,"20201121"],["659515","20201120",0.09,"s",88,3,2,1,"20201120"],["764464","20201122",0.02,"s",18,1,2,1,"20201122"],["766038","20201124",0.03,"s",352,7,2,1,"20201124"],["826163","20201123",0.06,"s",193,5,2,1,"20201123"],["852711","20201123",0.01,"s",48,1,2,1,"20201123"],["858251","20201122",0.03,"s",285,3,2,1,"20201122"],["87482","20210111",62.47,"s",70,1,2,1,"20210111"],["881149","20201121",0.04,"s",44,3,2,1,"20201121"],["882168","20201130",31.94,"s",17,2,3,1,"20201130"],["898715","20201121",0.01,"s",185,5,2,1,"20201121"],["963004","20201120",0.15,"s",177,8,2,1,"20201120"],["979268","20201123",0.02,"s",172,3,2,1,"20201123"]];
+const MON = { '202011': 'Nov', '202012': 'Dec', '202101': 'Jan' };
+const day = d => `${MON[d.slice(0, 6)]} ${+d.slice(6)}`;
+function orderHTML(e) {
+  if (e[7] === 0) return `<b>Order ${e[0]}</b>Two different shoppers sharing one ID, <em>${e[2]} days</em> apart. This is why the rule matches on ID and shopper.`;
+  const times = e[6] === 3 ? 'three times' : 'twice';
+  return `<b>Order ${e[0]}</b>${day(e[1])}. Logged ${times}, <em>${e[2]} s</em> apart. Same shopper, ${e[5]} item${e[5] > 1 ? 's' : ''}, $${e[4]}.`;
+}
+
+/* hero dot field */
+const fig = $('#fig'), cv = $('#cv'), ctx = cv.getContext && cv.getContext('2d'), tip = $('#tip'), sl = $('#sl');
+const MONTHS = [{ label: 'Nov 2020', key: '202011', n: 2054, r: 284 }, { label: 'Dec 2020', key: '202012', n: 2434, r: 36 }, { label: 'Jan 2021', key: '202101', n: 1204, r: 15 }];
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const cols = MONTHS.map(m => {
+  const rep = new Set(); while (rep.size < m.r) rep.add(Math.floor(rnd() * m.n));
+  const order = [...rep];
+  const mine = EX.filter(e => e[1].startsWith(m.key));
+  return { ...m, rep, ring: new Map(mine.map((e, k) => [order[k], e])), phase: new Map(order.map(i => [i, rnd() * 6.283])) };
+});
+const glow = document.createElement('canvas'); glow.width = glow.height = 64;
+{ const g = glow.getContext('2d'), rg = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  rg.addColorStop(0, 'rgba(242,107,58,.55)'); rg.addColorStop(1, 'rgba(242,107,58,0)'); g.fillStyle = rg; g.fillRect(0, 0, 64, 64); }
+
+let G = null, t = 0, state = 0, grow = reduce ? 1 : 0, introAt = 0, hot = [], running = false;
+function layout() {
+  const W = fig.clientWidth, H = fig.clientHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const pad = W < 560 ? 14 : 26, gap = W < 560 ? 14 : 30, cw = (W - pad * 2 - gap * 2) / 3;
+  const lab = cw > 150 ? 40 : 56, ah = H - pad - lab - 8;
+  let cell = Math.sqrt(cw * ah / 2434), per = Math.max(1, Math.floor(cw / cell));
+  while (Math.ceil(2434 / per) * cell > ah) { cell *= 0.97; per = Math.max(1, Math.floor(cw / cell)); }
+  G = { W, H, pad, gap, cw, cell, per, lab, base: H - lab };
+}
+const at = (ci, i) => [G.pad + ci * (G.cw + G.gap) + (i % G.per) * G.cell + G.cell / 2, G.base - Math.floor(i / G.per) * G.cell - G.cell / 2];
+function drawColumn(c, ci, now) {
+  const { cell } = G, shown = Math.floor(c.n * ease(grow)), sq = Math.max(1.3, cell * 0.56), a = 1 - t, lift = t * cell * 9;
+  ctx.fillStyle = 'rgba(255,255,255,.26)';
+  for (let i = 0; i < shown; i++) { if (c.rep.has(i)) continue; const [x, y] = at(ci, i); ctx.fillRect(x - sq / 2, y - sq / 2, sq, sq); }
+  for (const i of c.rep) {
+    if (i >= shown) continue;
+    const [x, y] = at(ci, i);
+    if (a > 0.01) {
+      const pulse = reduce ? 1 : 1 + 0.18 * Math.sin(now / 520 + c.phase.get(i)), s = Math.max(10, cell * 3.4) * pulse;
+      ctx.globalAlpha = a; ctx.drawImage(glow, x - s / 2, y - lift - s / 2, s, s);
+      ctx.fillStyle = EMBER; ctx.beginPath(); ctx.arc(x, y - lift, Math.max(1.6, cell * 0.48), 0, 6.283); ctx.fill(); ctx.globalAlpha = 1;
+    }
+    if (c.ring.has(i)) {
+      ctx.strokeStyle = `rgba(255,255,255,${0.32 + 0.6 * a})`; ctx.lineWidth = 1.3;
+      ctx.beginPath(); ctx.arc(x, y, Math.max(5.5, cell * 1.3), 0, 6.283); ctx.stroke();
+      hot.push({ x, y, e: c.ring.get(i) });
+    }
+  }
+  const x0 = G.pad + ci * (G.cw + G.gap), ly = G.base + 14;
+  ctx.font = '500 12.5px "JetBrains Mono", ui-monospace, monospace'; ctx.textBaseline = 'top';
+  ctx.fillStyle = 'rgba(255,255,255,.66)'; ctx.fillText(c.label, x0, ly);
+  const txt = `${c.r} ${state ? 'removed' : 'repeats'}`;
+  ctx.fillStyle = state ? 'rgba(255,255,255,.45)' : EMBER;
+  if (G.cw > 150) ctx.fillText(txt, x0 + G.cw - ctx.measureText(txt).width, ly); else ctx.fillText(txt, x0, ly + 19);
+}
+function draw(now) {
+  if (!ctx) return;
+  if (!G) layout();
+  if (introAt && grow < 1) grow = Math.min(1, (now - introAt) / 1300);
+  ctx.clearRect(0, 0, G.W, G.H); hot = [];
+  cols.forEach((c, ci) => drawColumn(c, ci, now));
+}
+function frame(now) { draw(now); if (running) requestAnimationFrame(frame); }
+function redraw() { if (reduce || !running) draw(performance.now()); }
+if (ctx) {
+  introAt = performance.now();
+  if (reduce) draw(introAt);
+  else if ('IntersectionObserver' in window) new IntersectionObserver(es => { const v = es[0].isIntersecting; if (v && !running) { running = true; requestAnimationFrame(frame); } else if (!v) running = false; }).observe(fig);
+  else { running = true; requestAnimationFrame(frame); }
+  let rz = 0; addEventListener('resize', () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { layout(); redraw(); hideTip(); }); });
+  if (document.fonts) document.fonts.ready.then(redraw);
+}
+
+/* the switch: dots move with the drag, numbers flip when you cross the middle */
+const rpv = $('#rpv'), nov = $('#nov'), sll = $('#sll');
+const pct = v => '−' + v.toFixed(1) + '%', usd = v => '$' + Math.round(v).toLocaleString('en-US');
+function setT(v) {
+  t = Math.max(0, Math.min(1, v));
+  sl.value = Math.round(t * 1000); sl.style.setProperty('--p', t * 100 + '%');
+  const s = t >= 0.5 ? 1 : 0;
+  if (s !== state) {
+    state = s;
+    countTo(rpv, s ? 15.3 : 3.0, s ? 3.0 : 15.3, pct); countTo(nov, s ? 144260 : 124781, s ? 124781 : 144260, usd);
+    rpv.classList.toggle('hot', !s);
+    sll.textContent = s ? 'Each order counted once' : 'Drag to count each order once';
+    sl.setAttribute('aria-valuetext', s ? 'Each order counted once' : 'Counting every purchase');
+  }
+  redraw();
+}
+let touched = false, stopSnap = () => {};
+const snap = to => { stopSnap(); stopSnap = tween(t, to, 340, setT); };
+sl.addEventListener('input', () => { touched = true; stopSnap(); setT(sl.value / 1000); hideTip(); });
+sl.addEventListener('change', () => snap(t >= 0.5 ? 1 : 0));
+sl.addEventListener('keydown', e => {
+  const k = e.key; let to = null;
+  if (['ArrowRight', 'ArrowUp', 'End', 'PageUp'].includes(k)) to = 1;
+  else if (['ArrowLeft', 'ArrowDown', 'Home', 'PageDown'].includes(k)) to = 0;
+  else if (k === ' ' || k === 'Enter') to = state ? 0 : 1;
+  if (to !== null) { e.preventDefault(); touched = true; snap(to); }
+});
+if (!reduce) setTimeout(() => { if (touched) return; stopSnap = tween(0, 0.14, 520, setT, () => { if (!touched) stopSnap = tween(0.14, 0, 460, setT); }); }, 2000);
+
+/* tooltips on the ringed dots */
+const live = $('#tipLive');
+function hideTip() { tip.classList.remove('on'); }
+function showAt(h) {
+  tip.innerHTML = orderHTML(h.e); live.textContent = tip.textContent;
+  const W = fig.clientWidth, H = fig.clientHeight, tw = tip.offsetWidth, th = tip.offsetHeight;
+  let x = h.x + 16, y = h.y - th - 12;
+  if (x + tw > W - 8) x = h.x - tw - 16;
+  if (x < 8) x = Math.max(8, Math.min(W - tw - 8, h.x - tw / 2));
+  if (y < 8) y = Math.min(H - th - 8, h.y + 18);
+  tip.style.transform = ''; tip.style.left = x + 'px'; tip.style.top = y + 'px'; tip.classList.add('on');
+}
+function nearest(px, py) {
+  let best = null, bd = 24 * 24;
+  for (const h of hot) { const d = (h.x - px) ** 2 + (h.y - py) ** 2; if (d < bd) { bd = d; best = h; } }
+  return best;
+}
+const fromEvent = e => { const r = fig.getBoundingClientRect(); return nearest(e.clientX - r.left, e.clientY - r.top); };
+fig.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const h = fromEvent(e); if (h) showAt(h); else hideTip(); });
+fig.addEventListener('pointerdown', e => { const h = fromEvent(e); if (h) showAt(h); else hideTip(); });
+fig.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hideTip(); });
+let cyc = -1;
+$('#next').addEventListener('click', () => {
+  if (!hot.length) { grow = 1; draw(performance.now()); }
+  if (!hot.length) return;
+  cyc = (cyc + 1) % hot.length; showAt(hot[cyc]);
+});
+
+/* why the checks let it through */
+const FLOW = {
+  today: [['Agent query', 'counts every purchase'], ['Checks', 'no rule about repeats'], ['Passes', 'scored accurate'], ['Autofix', 'never sees it']],
+  rule: [['Read the tables', 'repeat order IDs found'], ['Draft the rule', 'count each order once'], ['Replay old answers', '3 of 20 change'], ['Checks catch it', 'once a person approves']]
+};
+const flow = $('#flow'), stations = $$('.st', flow), flowSeg = $('#why .seg');
+const TICK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+let runId = 0;
+function resetFlow(mode) {
+  flow.dataset.mode = mode; flow.style.setProperty('--p', 0);
+  stations.forEach((st, i) => { st.className = 'st'; $('.t', st).textContent = FLOW[mode][i][0]; $('.s', st).textContent = FLOW[mode][i][1]; $('.x', st).innerHTML = ''; });
+  if (mode === 'today') $('.x', stations[2]).innerHTML = `<span class="pass">${TICK}accurate</span>`;
+  else {
+    $('.x', stations[2]).innerHTML = `<div class="grid20" aria-hidden="true">${'<i></i>'.repeat(20)}</div>`;
+    $('.x', stations[3]).innerHTML = '<button type="button" class="approve">Approve the rule</button>';
+  }
+}
+async function light(i, id) { await wait(520); if (id !== runId) return false; stations[i].classList.add('on'); flow.style.setProperty('--p', i / 3); return true; }
+async function runToday(id) {
+  for (let i = 0; i < 3; i++) if (!(await light(i, id))) return;
+  $('.pass', stations[2]).classList.add('on');
+  await wait(600); if (id !== runId) return;
+  stations[3].classList.add('dead');
+  $('[data-mode=rule]', flowSeg).classList.add('nudge');
+}
+async function runRule(id) {
+  for (let i = 0; i < 3; i++) if (!(await light(i, id))) return;
+  const sq = $$('.grid20 i', stations[2]);
+  for (const k of [4, 11, 17]) { await wait(260); if (id !== runId) return; sq[k].classList.add('lit'); }
+  const btn = $('.approve', stations[3]);
+  btn.addEventListener('click', () => {
+    if (id !== runId) return;
+    btn.disabled = true; btn.textContent = 'Approved';
+    stations[3].classList.add('on', 'caught'); flow.style.setProperty('--p', 1);
+  }, { once: true });
+}
+function runFlow(mode) { const id = ++runId; resetFlow(mode); (mode === 'today' ? runToday : runRule)(id); }
+flowSeg.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  press(flowSeg, b); b.classList.remove('nudge'); runFlow(b.dataset.mode);
+});
+resetFlow('today');
+onSeen($('#why .flowbox'), () => runFlow('today'), 0.4);
+
+/* three answers that change */
+const answers = $('#answers'), aSeg = $('.seg', answers), SCALE = 30;
+$('#g36').innerHTML = Array.from({ length: 36 }, (_, i) => `<i${[2, 7, 9, 15, 20, 24, 27, 31, 34].includes(i) ? ' class="m"' : ''}></i>`).join('');
+$$('.grid36 i.m', answers).forEach((el, k) => { el.style.transitionDelay = (reduce ? 0 : k * 70) + 'ms'; });
+let aState = -1, aTouched = false;
+function setAnswers(s) {
+  if (s === aState) return;
+  const prev = aState; aState = s;
+  answers.classList.toggle('on-once', s === 1);
+  press(aSeg, $(`[data-c="${s}"]`, aSeg));
+  $$('.row', answers).forEach((row, k) => {
+    const v = $('.v', row), a = +v.dataset.a, b = +v.dataset.b, neg = v.dataset.neg ? '−' : '';
+    const to = s ? b : a, from = prev === -1 ? 0 : (s ? a : b);
+    $('.f', row).style.transitionDelay = (reduce ? 0 : k * 90) + 'ms';
+    $('.f', row).style.transform = `scaleX(${to / SCALE})`;
+    $('.g', row).style.left = (a / SCALE * 100) + '%';
+    countTo(v, from, to, x => neg + x.toFixed(1) + '%', 800);
+  });
+}
+aSeg.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; aTouched = true; setAnswers(+b.dataset.c); });
+onSeen(answers, () => { setAnswers(0); setTimeout(() => { if (!aTouched) setAnswers(1); }, reduce ? 0 : 1400); }, 0.3);
+
+/* the rule types itself, then its phrases link to the test */
+const ruleBox = $('#ruleBox'), ruleFinal = $('#ruleFinal'), yml = $('#yml');
+const ruleText = ruleFinal.textContent.replace(/\s+/g, ' ').trim();
+onSeen(ruleBox, () => {
+  if (reduce) return;
+  ruleFinal.style.opacity = 0; ruleFinal.inert = true;
+  const typed = document.createElement('div'); typed.className = 'typed'; typed.setAttribute('aria-hidden', 'true'); ruleBox.appendChild(typed);
+  let i = 0;
+  const tick = () => {
+    i = Math.min(ruleText.length, i + 2); typed.textContent = ruleText.slice(0, i);
+    if (i < ruleText.length) setTimeout(tick, 16);
+    else { typed.remove(); ruleFinal.style.opacity = 1; ruleFinal.inert = false; }
+  };
+  tick();
+}, 0.4);
+let pinned = null;
+function highlight(l) { $$('[data-l]', $('section#rule')).forEach(el => el.classList.toggle('hl', !!l && el.dataset.l === l)); }
+$$('.lk, .yl').forEach(el => {
+  el.addEventListener('pointerenter', () => highlight(el.dataset.l));
+  el.addEventListener('pointerleave', () => highlight(pinned));
+  el.addEventListener('focus', () => highlight(el.dataset.l));
+  el.addEventListener('blur', () => highlight(pinned));
+  const toggle = () => {
+    pinned = pinned === el.dataset.l ? null : el.dataset.l; highlight(pinned);
+    $$('.lk').forEach(k => k.setAttribute('aria-pressed', String(k.dataset.l === pinned)));
+  };
+  el.addEventListener('click', toggle);
+  if (el.classList.contains('lk')) el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+});
+const copyBtn = $('#copy');
+copyBtn.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(yml.textContent); copyBtn.textContent = 'Copied'; }
+  catch (err) { const r = document.createRange(); r.selectNodeContents(yml); const s = getSelection(); s.removeAllRanges(); s.addRange(r); copyBtn.textContent = 'Selected'; }
+  setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1600);
+});
+const mSeg = $('.match .seg'), second = $$('#pair li')[1], mCap = $('#matchCap');
+mSeg.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  press(mSeg, b);
+  const both = b.dataset.m === 'both';
+  second.classList.toggle('drop', !both); $('.r', second).textContent = both ? 'kept' : 'dropped';
+  mCap.textContent = both ? 'Both purchases count.' : 'A real purchase disappears.';
+  if (!reduce && second.animate) second.animate([{ transform: 'translateX(-6px)', opacity: .6 }, { transform: 'none', opacity: 1 }], { duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)' });
+});
+
+/* checked by hand */
+onSeen($('.stats'), () => $$('.stats [data-to]').forEach((n, k) => {
+  const to = +n.dataset.to, dec = +(n.dataset.dec || 0), suf = n.dataset.suf || '';
+  setTimeout(() => countTo(n, 0, to, v => v.toFixed(dec) + suf, 1100), reduce ? 0 : k * 120);
+}), 0.4);
+const tgrid = $('#tgrid'), tout = $('#tout');
+tgrid.innerHTML = EX.map((e, i) => `<button type="button" class="tile${e[7] === 0 ? ' diff' : ''}" data-i="${i}" aria-pressed="false" aria-label="Order ${e[0]}">${'<i></i>'.repeat(e[6])}</button>`).join('');
+const pick = btn => { $$('.tile', tgrid).forEach(b => b.setAttribute('aria-pressed', String(b === btn))); tout.innerHTML = orderHTML(EX[+btn.dataset.i]); };
+tgrid.addEventListener('click', e => { const b = e.target.closest('.tile'); if (b) pick(b); });
+tgrid.addEventListener('pointerover', e => { const b = e.target.closest('.tile'); if (b && e.pointerType === 'mouse') pick(b); });
+$('#limits').addEventListener('toggle', e => {
+  if (!e.target.open || reduce) return;
+  $$('li', e.target).forEach((li, k) => li.animate && li.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 360, delay: k * 70, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }));
+});
+})();
+</script>
+</body>
+</html>
