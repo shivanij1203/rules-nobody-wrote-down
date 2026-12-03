@@ -197,7 +197,7 @@ pre{margin:0;padding:18px 16px;overflow-x:auto;font:400 13px/1.75 var(--mono);co
 /* the rule section: two independent columns on desktop, so the text never waits for the code to end */
 @media (min-width:1000px){.ruleflow .ra{grid-column:1;grid-row:1}.ruleflow .rc{grid-column:1;grid-row:2;padding-top:16px}.ruleflow .rb{grid-column:2;grid-row:1/span 2}}
 
-/* checked by hand */
+/* are the copies the same order */
 #proof .row{grid-template-areas:"a" "c" "l"}.pa{grid-area:a}.pc{grid-area:c}.pl{grid-area:l}
 @media (min-width:1000px){#proof .row{grid-template-areas:"a c" "l c";grid-template-rows:auto 1fr}.pl{align-self:start}}
 .ledger .n{font-size:1.25em;line-height:.9;vertical-align:-.05em;color:var(--paper)}
@@ -376,17 +376,17 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   </div>
   <div class="txt rc">
     <p class="body"><a href="https://github.com/Velir/dbt-ga4/blob/main/models/staging/recommended_events/README.md">dbt-ga4 ships a fix</a> for this, off by default. Switched on, it should catch these repeats. The data docs the agent was given kept the defaults, so the rule was never declared.</p>
-    <p class="body">In Google's sample the ecommerce order ID is shortened, so 15 different orders share one. The rule also matches on shopper so they stay separate. I added the shopper match after the hand check turned up one of them.</p>
+    <p class="body">In Google's sample the ecommerce order ID is shortened, so 15 different orders share one. The rule also matches on shopper so they stay separate. I added the shopper match after one of the 30 I read turned out to be two different orders.</p>
   </div>
 </div></section>
 
 <section id="proof"><div class="row">
   <div class="txt pa">
-    <h2>Checked by hand.</h2>
-    <p class="h3 ledger"><span class="n">326</span> order IDs showed up more than once. <span class="n">95.4%</span> matched on shopper, items and total. I opened 30 by hand. <span class="n">29</span> were real repeats. The copies typically landed <span class="n">0.04 s</span> apart.</p>
+    <h2>Are the copies really the same order?</h2>
+    <p class="h3 ledger"><span class="n">326</span> order IDs show up more than once. In <span class="n">95.4%</span> of them, every copy has the same shopper, items and total. I read through 30 of them record by record, and <span class="n">29</span> were the same order logged again. The two copies typically land <span class="n">0.04</span> seconds apart.</p>
   </div>
   <div class="vis pc">
-    <p class="charttitle">How far apart the two copies landed, for the 30 orders I opened</p>
+    <p class="charttitle">How far apart the two copies landed, for the 30 orders I read through</p>
     <div class="chart" id="chart" role="group" aria-label="The 30 orders I checked, placed by how far apart the two copies were logged"></div>
     <div class="out" id="out" aria-live="polite">The hollow dot is one of the 15 orders that share a shortened ID. Tap any dot to see the order.</div>
   </div>
@@ -445,7 +445,7 @@ const numHTML = t => t.replace('.', '<span class="pt">.</span>');
 function setMp(mp, text) { $('.g', mp).innerHTML = numHTML(text); $('.r', mp).innerHTML = numHTML(text); }
 $$('.n, .mp .g, .mp .r').forEach(el => { if (el.textContent.includes('.')) el.innerHTML = numHTML(el.textContent); });
 
-/* the 30 orders checked by hand: id, date, gap, kind, total, items, copies, same shopper, second date */
+/* the 30 orders read record by record: id, date, gap, kind, total, items, copies, same shopper, second date */
 const EX=[["129469","20201209",27.72,"s",113,4,3,1,"20201209"],["19875","20201123",0.03,"s",37,2,2,1,"20201123"],["233993","20201121",0.02,"s",452,7,2,1,"20201121"],["256093","20201123",0.02,"s",22,1,2,1,"20201123"],["294187","20201122",0.03,"s",151,3,2,1,"20201122"],["303941","20201124",0.03,"s",97,6,2,1,"20201124"],["361656","20201124",0.05,"s",78,2,2,1,"20201124"],["372598","20201117",29,"d",49,3,2,0,"20201216"],["407708","20201120",0.03,"s",64,3,2,1,"20201120"],["439825","20201120",0.03,"s",23,2,2,1,"20201120"],["462095","20201123",0.05,"s",38,1,2,1,"20201123"],["486815","20201124",0.04,"s",198,4,2,1,"20201124"],["52667","20201123",0,"s",16,1,2,1,"20201123"],["534247","20210120",45.58,"s",44,1,2,1,"20210120"],["554408","20201121",0.04,"s",23,3,2,1,"20201121"],["565562","20201124",0.01,"s",89,1,2,1,"20201124"],["595816","20201120",0.01,"s",8,1,2,1,"20201120"],["601633","20201121",0.02,"s",47,3,2,1,"20201121"],["659515","20201120",0.09,"s",88,3,2,1,"20201120"],["764464","20201122",0.02,"s",18,1,2,1,"20201122"],["766038","20201124",0.03,"s",352,7,2,1,"20201124"],["826163","20201123",0.06,"s",193,5,2,1,"20201123"],["852711","20201123",0.01,"s",48,1,2,1,"20201123"],["858251","20201122",0.03,"s",285,3,2,1,"20201122"],["87482","20210111",62.47,"s",70,1,2,1,"20210111"],["881149","20201121",0.04,"s",44,3,2,1,"20201121"],["882168","20201130",31.94,"s",17,2,3,1,"20201130"],["898715","20201121",0.01,"s",185,5,2,1,"20201121"],["963004","20201120",0.15,"s",177,8,2,1,"20201120"],["979268","20201123",0.02,"s",172,3,2,1,"20201123"]];
 const MON = { '202011': 'Nov', '202012': 'Dec', '202101': 'Jan' };
 const day = d => `${MON[d.slice(0, 6)]} ${+d.slice(6)}`;
@@ -618,7 +618,7 @@ copyBtn.addEventListener('click', async () => {
   setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1800);
 });
 
-/* ---------- checked by hand: how far apart the copies landed ---------- */
+/* ---------- the 30 orders read through, how far apart the copies landed ---------- */
 const chart = $('#chart'), out = $('#out');
 const secs = e => (e[3] === 'd' ? e[2] * 86400 : e[2]);
 const byGap = EX.map((e, i) => i).sort((a, b) => secs(EX[a]) - secs(EX[b]));
