@@ -13,8 +13,8 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/schibsted-grotesk@5.3.0/index.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.3.0/400.css">
 <style>
-/* One idea all the way down: a pane of glass between the agent and the data.
-   Ember is a duplicate. Glass green is a declared rule. Nothing else gets colour.
+/* A write-up in reply to Vuon's post. Ember is a duplicate. Glass green is a declared rule.
+   Nothing else gets colour.
    Type scale: num-l, h1, h2, h3, body, small, mono. Nothing in between. */
 :root{color-scheme:dark;
   --night:#0a0c0c;--paper:#ece8e1;--ash:#a2a7a4;--dim:#5b615e;--line:#222827;
@@ -58,14 +58,7 @@ section{padding-top:clamp(72px,8vw,112px)}
   .row{grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:var(--colgap)}
   .full{grid-column:1/-1}
   .split{align-self:end}
-  .rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
 }
-
-/* the misprint: a duplicate printed slightly out of register */
-.mp{position:relative;display:inline-block;font-family:var(--sans);font-weight:700;letter-spacing:-.02em;line-height:.9;white-space:nowrap;font-variant-numeric:tabular-nums}
-.mp .g{position:absolute;left:0;top:0;color:var(--ember);transform:translate(.035em,-.03em);transition:transform .45s var(--out),opacity .45s var(--out)}
-.mp .r{position:relative}
-.mp.once .g{transform:none;opacity:0}
 
 /* hero */
 .hero .row{padding-top:22px;grid-template-areas:"mast" "h1" "story" "receipt" "bars" "ctl";row-gap:24px}
@@ -75,19 +68,13 @@ section{padding-top:clamp(72px,8vw,112px)}
 .story p{color:var(--paper);max-width:32em}
 .story p+p{margin-top:16px}
 .story b{font-weight:700}
-.js .story p,.js .slip:first-child{opacity:0;transform:translateY(10px);transition:opacity .5s var(--out),transform .5s var(--out)}
-.js .story p.in,.js .slip.in:first-child{opacity:1;transform:none}
 /* the receipt: order 19875, then the same order printed again */
 .receipt{grid-area:receipt;align-self:start;width:max-content}
 .slip{display:grid;gap:2px;width:max-content;padding:10px 14px 11px;font:400 var(--t-mono)/1.45 var(--mono);color:var(--paper);background:var(--night);border:1px solid var(--dim);border-radius:4px}
 .slip b{font-weight:400;color:var(--ash)}
 .slip.copy{margin:6px 0 0 10px;color:var(--ember);border-color:var(--ember)}
 .slip.copy b{color:var(--ember)}
-.js .slip.copy{clip-path:inset(0 0 100% 0);transition:clip-path .28s steps(6,end)}
-.js .slip.copy.in{clip-path:inset(0)}
 .slipnote{margin:8px 0 0 10px;font-size:var(--t-small);line-height:1.4;color:var(--ember);max-width:15ch}
-.js .slipnote{opacity:0;transition:opacity .4s ease .2s}
-.js .slipnote.in{opacity:1}
 /* the two bars */
 .bars{grid-area:bars;margin:0;min-width:0}
 .barhead{font-weight:600;color:var(--paper);font-size:var(--t-body)}
@@ -130,95 +117,161 @@ section{padding-top:clamp(72px,8vw,112px)}
 .tip.on{opacity:1}
 .tip em,.out em{font-style:normal;color:var(--paper);font-weight:600}
 
-/* why the checks let it through */
-blockquote{margin:0;max-width:26ch}
-cite{display:block;margin-top:14px;font-size:var(--t-small);font-style:normal;font-weight:400;letter-spacing:0;color:var(--ash)}
-.zones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.zone b{display:block;font-size:var(--t-body);font-weight:700;line-height:1.25}
-.zone span{display:block;font-size:var(--t-small);color:var(--ash);margin-top:2px}
-.zone.gate{text-align:center}
-.zone.dst{text-align:right}
-.zone.dst.caught b{color:var(--glass)}
-.track{position:relative;height:150px;margin-top:20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);isolation:isolate}
-.glassbar{position:absolute;top:-1px;bottom:-1px;left:50%;width:16px;margin-left:-8px;background:var(--tint);border-left:1px solid rgba(191,224,216,.5);border-right:1px solid rgba(191,224,216,.18);z-index:2;transition:background-color .3s ease}
-.etch{position:absolute;top:8px;left:50%;writing-mode:vertical-rl;transform:translateX(-50%) rotate(180deg);font-size:10px;line-height:1;white-space:nowrap;color:var(--glass);opacity:0;transition:opacity .4s ease}
-.lane.ruled .etch{opacity:1}
-.lane.ruled .glassbar{background:rgba(191,224,216,.16);border-left-color:var(--glass)}
-.rec{position:absolute;left:0;top:18px;padding:8px 10px;font:400 var(--t-mono)/1 var(--mono);white-space:nowrap;color:var(--paper);background:var(--night);border:1px solid var(--dim);border-radius:4px;z-index:1}
-.rec.copy{top:56px;margin-left:10px;color:var(--ember);border-color:var(--ember);background:var(--night);z-index:0}
-.glab{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);padding:2px 6px;font-size:12px;line-height:1.2;font-weight:600;color:var(--glass);background:var(--night);border:1px solid rgba(191,224,216,.5);border-radius:3px;white-space:nowrap}
-.lanenote{margin-top:16px;min-height:1.5em}
-.steps{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 32px}
-.steps li{padding-top:14px;border-top:1px solid var(--line)}
-.steps b{display:block;font-weight:700}
-.steps span{display:block;font-size:var(--t-small);color:var(--ash);margin-top:2px}
-.tk{display:flex;gap:3px;margin-top:12px}
-.tk i{width:6px;height:16px;border-radius:1px;background:var(--line)}
-.tk i.m{background:var(--ember)}
-.steps .act{margin-top:14px}
-.docs{margin-top:20px}
-.rulebar{margin-top:16px}
-.codenote{margin-top:12px;max-width:52ch}
 
-/* the rules it drafted */
-.sieve{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-bottom:1px solid var(--line)}
-.stage{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:44px;padding:0 0 16px;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;color:var(--ash);font:500 var(--t-small)/1.3 var(--sans);text-align:left;cursor:pointer;transition:color .15s ease,border-color .2s ease}
-.stage .n{font-size:var(--t-numl);line-height:.9;color:var(--dim);transition:color .15s ease}
-.stage:hover .n{color:var(--ash)}
-.stage[aria-pressed=true]{color:var(--paper);border-bottom-color:var(--glass)}
-.stage[aria-pressed=true] .n{color:var(--paper)}
-.rules{list-style:none;margin:0;padding:0}
-.rules li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);transition:color .25s ease,opacity .25s ease}
-.rules li span{font-size:var(--t-small);color:var(--ash);white-space:nowrap}
-.rules li.off{color:var(--dim);opacity:.6}
-.rules li.off span{visibility:hidden}
-.rules li.key:not(.off){color:var(--glass)}
+.js .slip.copy{clip-path:inset(0 0 100% 0);transition:clip-path .28s steps(6,end)}
+.js .slip.copy.in{clip-path:inset(0)}
+.js .slipnote{opacity:0;transition:opacity .4s ease .2s}
+.js .slipnote.in{opacity:1}
 
-/* three answers */
-.moves{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 48px;padding:32px 0 28px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);isolation:isolate}
-.sweep{position:absolute;top:-1px;bottom:-1px;left:0;width:14px;margin-left:-7px;background:var(--tint);border-left:1px solid rgba(191,224,216,.55);border-right:1px solid rgba(191,224,216,.2);z-index:2;pointer-events:none}
-.mv .q{font-weight:600;max-width:22ch;min-height:3.2em}
-.mv .mp{font-size:var(--t-numl);margin-top:12px}
-.mv .was{margin-top:12px;font-size:var(--t-small);color:var(--ash);opacity:0;transition:opacity .25s ease}
-.mv .was s{text-decoration-color:var(--ember)}
-.mv.done .was{opacity:1}
-.ticks{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:12px}
-.ticks i{flex:1 1 0;min-width:3px;height:22px;border-radius:1px;background:var(--line);transition:background-color .2s ease}
-.ticks i.m.done{background:var(--ember)}
-.ticks i.m.r.done{background:transparent;box-shadow:inset 0 0 0 2px var(--ember)}
-.ticks::after{content:"";flex-basis:100%;order:1}
-.ticks p{order:2;margin-top:14px;max-width:62ch;font-size:var(--t-small);color:var(--ash)}
+/* diagram sections */
+.vis>*+*{margin-top:24px}
+.dg{margin:0}
+.replay{display:inline-flex;align-items:center;min-height:44px;padding:0;margin-top:8px;font:500 var(--t-small)/1 var(--sans);color:var(--ash);background:none;border:0;text-decoration:underline;text-decoration-color:var(--dim);text-underline-offset:4px;cursor:pointer}
+.replay:hover{color:var(--paper);text-decoration-color:var(--glass)}
+.txt>.replay{margin-top:8px}
+@media (prefers-reduced-motion:reduce){.replay{display:none}}
+.data{font-variant-numeric:tabular-nums}
 
-/* the rule */
-.glasscard{padding:28px 28px 28px 32px;background:var(--tint);border-left:2px solid var(--glass)}
-.code{border:1px solid var(--line);border-radius:6px}
-.codebar{display:flex;justify-content:space-between;align-items:center;padding:0 0 0 16px;border-bottom:1px solid var(--line);font-size:var(--t-small);color:var(--ash)}
-.codebar .act{border:0}
-pre{margin:0;padding:18px 16px;overflow-x:auto;font:400 13px/1.75 var(--mono);color:var(--paper)}
-/* the rule section: two independent columns on desktop, so the text never waits for the code to end */
-@media (min-width:1000px){.ruleflow .ra{grid-column:1;grid-row:1}.ruleflow .rc{grid-column:1;grid-row:2;padding-top:16px}.ruleflow .rb{grid-column:2;grid-row:1/span 2}}
+/* 2. the two copies of order 19875 */
+.pair{width:100%;border-collapse:collapse;font:400 var(--t-mono)/1.4 var(--mono)}
+.pair th,.pair td{padding:10px 10px 10px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.pair thead th{font:600 var(--t-small)/1.2 var(--sans);color:var(--ash);border-bottom-color:var(--dim)}
+.pair tbody th{font:500 var(--t-small)/1.2 var(--sans);color:var(--ash);white-space:nowrap}
+.pair td{color:var(--paper);overflow-wrap:anywhere;transition:color .25s ease,opacity .3s ease}
+.pair .mk{width:5.5em;padding-right:0;font:600 var(--t-small)/1.2 var(--sans);text-align:right;white-space:nowrap;color:var(--ash)}
+.pair tr{transition:background-color .25s ease}
+.pair tr.scan{background:var(--tint)}
+.pair tr.same .mk{color:var(--ash)}
+.pair tr.ok td,.pair tr.ok .mk{color:var(--glass)}
+.pair tr.diff td,.pair tr.diff .mk{color:var(--ember)}
+.pair.gone .c2{opacity:.3;text-decoration:line-through;text-decoration-color:var(--dim)}
+.pair.gone td.c2{color:var(--ash)}
+.verdicts{display:grid;gap:10px;margin-top:20px}
+.vd{display:flex;align-items:center;gap:10px;font-weight:600;transition:opacity .35s ease,transform .35s var(--out)}
+.vd::before{content:"";flex:none;width:10px;height:10px;border-radius:50%}
+.vd.v1::before{background:var(--ember)}
+.vd.v2{color:var(--glass)}
+.vd.v2::before{background:var(--glass)}
+.vd.off{opacity:0;transform:translateY(6px)}
 
-/* are the copies the same order */
-#proof .row{grid-template-areas:"a" "c" "l"}.pa{grid-area:a}.pc{grid-area:c}.pl{grid-area:l}
-@media (min-width:1000px){#proof .row{grid-template-areas:"a c" "l c";grid-template-rows:auto 1fr}.pl{align-self:start}}
-.ledger .n{font-size:1.25em;line-height:.9;vertical-align:-.05em;color:var(--paper)}
+/* 3. where this fits with Vuon */
+.flow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"a ." "b f" "c ." "d .";gap:28px 32px;align-items:center}
+.node{position:relative;display:flex;align-items:center;justify-content:center;min-height:64px;padding:12px 14px;text-align:center;font-weight:600;line-height:1.25;border:1px solid var(--dim);border-radius:6px;background:var(--night);transition:opacity .4s ease,border-color .4s ease,color .4s ease}
+.na{grid-area:a}.nb{grid-area:b}.nc{grid-area:c}.nd{grid-area:d}.nf{grid-area:f}
+.na::after,.nb::after,.nc::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:28px;background:var(--ash);transition:opacity .4s ease}
+.nf{border-style:dashed;border-color:var(--glass);color:var(--glass)}
+.nf::after{content:"";position:absolute;right:100%;top:50%;width:32px;height:0;border-top:1px dashed var(--glass);transition:opacity .4s ease}
+.flow.fed .nb{border-color:var(--glass)}
+.node.off,.node.off::after{opacity:0}
+.node.noarrow::after{opacity:0}
+@media (min-width:1000px){
+  .flow{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:". f . ." "a b c d";row-gap:40px}
+  .na::after,.nb::after,.nc::after{left:100%;top:50%;width:32px;height:1px}
+  .nf::after{right:auto;left:50%;top:100%;width:0;height:40px;border-top:0;border-left:1px dashed var(--glass)}
+}
+.qsmall{margin:24px 0 0;font-size:var(--t-small);line-height:1.5;color:var(--ash)}
+.qsmall p{color:var(--paper);font-weight:500}
+.qsmall cite{display:block;margin-top:4px;font-style:normal}
+
+/* 4. one rule out of eight */
+.stages{display:grid;gap:8px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:16px;min-height:48px;padding:0;background:none;border:0;color:var(--ash);font:500 var(--t-small)/1.3 var(--sans);text-align:left;cursor:pointer}
+.sbar{display:flex;align-items:center;height:40px;width:calc(var(--w) * 100%);min-width:36px;padding:0 10px;border-radius:4px;background:rgba(236,232,225,.16);border-left:2px solid var(--paper);transform-origin:left;transition:transform .5s var(--out),background-color .2s ease}
+.sbar .n{font-size:20px;color:var(--paper)}
+.stage:hover .slab{color:var(--paper)}
+.stage[aria-pressed=true] .slab{color:var(--paper);font-weight:600}
+.stage[aria-pressed=true] .sbar{background:rgba(191,224,216,.22);border-left-color:var(--glass)}
+.stage[data-s="3"] .sbar{background:rgba(191,224,216,.22);border-left-color:var(--glass)}
+.stage.off .sbar{transform:scaleX(0)}
+.stage .slab{transition:opacity .3s ease}
+.stage.off .slab{opacity:0}
+.namebox{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.ncap{font-size:var(--t-small);font-weight:600;color:var(--paper)}
+.names{list-style:none;margin:8px 0 0;padding:0;columns:2;column-gap:24px;font-size:var(--t-small);color:var(--ash)}
+.names li{padding:3px 0;break-inside:avoid}
+@media (max-width:560px){.names{columns:1}}
+
+/* 5. three answers change */
+.akey{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:var(--t-small);color:var(--ash);margin-bottom:8px}
+.akey span{display:inline-flex;align-items:center;gap:8px}
+.akey span::before{content:"";width:16px;height:10px;border-radius:2px}
+.kg::before{border:2px solid var(--ember)}
+.kb::before{background:var(--paper)}
+.arow{display:grid;grid-template-columns:minmax(0,1fr) 9.5em;grid-template-areas:"q q" "t v";gap:6px 16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.aq{grid-area:q;font-weight:600}
+.atrack{grid-area:t;position:relative;height:28px}
+.zero{position:absolute;top:-4px;bottom:-4px;width:1px;background:var(--ash)}
+.ghost,.abar{position:absolute;top:2px;bottom:2px;border-radius:2px}
+.ghost{border:2px solid var(--ember)}
+.abar{background:var(--paper);transition:left .6s var(--out),width .6s var(--out),background-color .3s ease}
+.abar.was{background:var(--ember)}
+.ghost.off{opacity:0}
+.av{grid-area:v;text-align:right;white-space:nowrap}
+.av s{font-size:var(--t-small);color:var(--ash);text-decoration-color:var(--ember);font-weight:600}
+.av .now{font-size:var(--t-h3);color:var(--paper);margin-left:6px;transition:opacity .3s ease}
+.av .now.off{opacity:0}
+
+/* 6. are the copies the same order */
 .chart{position:relative;height:240px;border-bottom:1px solid var(--dim);isolation:isolate}
+#dgGap{overflow-x:clip}
 .chart .ax{position:absolute;bottom:-30px;font-size:14px;color:var(--ash);transform:translateX(-50%);white-space:nowrap}
 .chart .gl{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
-.dot{position:absolute;width:14px;height:14px;margin-left:-7px;padding:0;border:0;border-radius:50%;background:var(--ember);cursor:pointer;transition:transform .15s ease}
+.dot{position:absolute;width:14px;height:14px;margin-left:-7px;padding:0;border:0;border-radius:50%;background:var(--ember);cursor:pointer;transition:transform .15s ease,opacity .25s ease}
 .dot::after{content:"";position:absolute;inset:-15px}
 .dot.diff{background:transparent;border:2px solid var(--paper)}
 .dot:hover,.dot[aria-pressed=true]{transform:scale(1.35)}
 .dot[aria-pressed=true]{box-shadow:0 0 0 3px var(--night),0 0 0 4px var(--paper)}
+.dot.off{opacity:0;transform:translateY(-12px)}
 .charttitle{font-weight:600;margin-bottom:20px}
 .out{margin-top:52px;min-height:5em;font-size:var(--t-small);color:var(--ash);max-width:52ch}
+.oid{display:block;color:var(--paper);font-weight:600}
+
+/* 7. the rule */
+.rulesent{max-width:30em;color:var(--paper)}
+.code{border:1px solid var(--line);border-radius:6px}
+.codebar{display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:0 0 0 16px;border-bottom:1px solid var(--line);font-size:var(--t-small);color:var(--ash)}
+.codebar .act{border:0}
+pre{margin:0;padding:16px;overflow-x:auto;font:400 var(--t-mono)/1.75 var(--mono);color:var(--paper)}
+mark{background:none;color:var(--ember);box-shadow:inset 0 -2px 0 var(--ember)}
+mark.ok{color:var(--glass);box-shadow:inset 0 -2px 0 var(--glass)}
+
+/* what I'd build next, a loop */
+.loop{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:28px;padding-right:44px;margin:0}
+.lnode{position:relative;display:flex;align-items:center;justify-content:center;min-height:64px;padding:12px 14px;text-align:center;font-weight:600;line-height:1.25;border:1px solid var(--dim);border-radius:6px;background:var(--night);transition:opacity .4s ease,border-color .4s ease}
+.lnode:last-of-type{border-color:var(--glass);color:var(--glass)}
+.lnode:not(:last-of-type)::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:28px;background:var(--ash);transition:opacity .4s ease}
+.lnode:not(:last-of-type)::before{content:"";position:absolute;left:50%;top:calc(100% + 20px);width:7px;height:7px;margin-left:-3.5px;border-right:1px solid var(--ash);border-bottom:1px solid var(--ash);transform:rotate(45deg);transition:opacity .4s ease}
+.back{position:absolute;border:1px solid var(--glass);border-left:0;border-radius:0 6px 6px 0;transition:opacity .5s ease}
+.back::after{content:"";position:absolute;left:0;top:-4px;width:7px;height:7px;border-left:1px solid var(--glass);border-bottom:1px solid var(--glass);transform:rotate(45deg)}
+.lnode.off,.lnode.off::after,.lnode.off::before,.lnode.noarrow::after,.lnode.noarrow::before,.back.off{opacity:0}
+@media (min-width:1000px){
+  .loop{grid-template-columns:repeat(6,minmax(0,1fr));gap:28px;padding:0 0 48px}
+  .lnode:not(:last-of-type)::after{left:100%;top:50%;width:28px;height:1px}
+  .lnode:not(:last-of-type)::before{left:calc(100% + 20px);top:50%;margin:-3.5px 0 0;transform:rotate(-45deg)}
+  .back{border:1px solid var(--glass);border-top:0;border-radius:0 0 6px 6px}
+  .back::after{left:-4px;top:0;border-left:1px solid var(--glass);border-top:1px solid var(--glass);border-bottom:0;transform:rotate(45deg)}
+}
+
+/* 8. details and sources */
 details{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:64px;font-size:var(--t-h3);font-weight:700;letter-spacing:-.012em}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"";flex:none;width:10px;height:10px;border-right:2px solid var(--ash);border-bottom:2px solid var(--ash);transform:translateY(-3px) rotate(45deg);transition:transform .2s var(--out)}
 details[open] summary::after{transform:translateY(3px) rotate(-135deg)}
-details ul{list-style:none;margin:0;padding:0 0 16px}
-details li{padding:14px 0;border-top:1px solid var(--line);color:var(--ash)}
+.dbody{display:grid;gap:36px;padding:8px 0 40px;font-size:var(--t-small);color:var(--ash)}
+@media (min-width:1000px){.dbody{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--colgap)}.dgrp:first-child{grid-column:1/-1}}
+.dgrp>*+*{margin-top:12px}
+.dgrp h3{margin:0;font-size:var(--t-body);font-weight:700;color:var(--paper)}
+.dgrp p{max-width:68ch}
+.dgrp ul{list-style:none;margin:0;padding:0}
+.dgrp li{padding:8px 0;border-top:1px solid var(--line)}
+.dgrp li:first-child{border-top:0;padding-top:0}
+.dgrp .code+.code{margin-top:16px}
+.tbl{width:100%;border-collapse:collapse;line-height:1.45}
+.tbl th{text-align:left;font-weight:600;color:var(--ash);padding:0 12px 10px 0;border-bottom:1px solid var(--dim);vertical-align:bottom}
+.tbl td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl td:first-child{color:var(--paper)}
+
 footer{overflow-x:clip;margin-top:clamp(72px,8vw,112px);padding:40px 0 calc(56px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
 footer .body b{color:var(--paper);font-weight:700}
 .links{display:flex;flex-wrap:wrap;gap:12px;flex:none}
@@ -226,45 +279,26 @@ footer .body b{color:var(--paper);font-weight:700}
 .foot{display:flex;flex-direction:column;align-items:flex-start;gap:20px}
 .foot .body{flex:1 1 0;max-width:32em}
 .foot .body b{display:block;margin-bottom:4px}
-.codelead{margin-bottom:16px}
 @media (min-width:860px){.foot{flex-direction:row;align-items:flex-start;justify-content:space-between;gap:var(--colgap)}}
 .pt{font-variant-numeric:proportional-nums}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-
-@media (max-width:720px){
-  .moves{grid-template-columns:minmax(0,1fr);padding:8px 0 24px}
-  .sweep{top:0;left:-1px;right:-1px;bottom:auto;width:auto;height:12px;margin:-6px 0 0;border:0;border-top:1px solid rgba(191,224,216,.55);border-bottom:1px solid rgba(191,224,216,.2)}
-  .mv{padding-top:20px}
-  .mv .q{min-height:0}
-  .hide-s{display:none}
-  .zone b{font-size:16px}
-  .zone span{font-size:14px}
-  .rec{font-size:13px;padding:7px 8px}
-  .glasscard{padding:22px 20px 22px 24px}
-}
-@media (max-width:480px){
-  .steps{grid-template-columns:minmax(0,1fr)}
-  .ticks p{margin:8px 0 0;flex-basis:100%}
-}
+@media (max-width:480px){.pair{font-size:12px}.pair .mk{width:4.6em}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
 </style>
 </head>
 <body>
-
 <header class="hero"><div class="row">
   <div class="mast"><span>Shivani Jagannatham</span><span>Written for Vuon</span></div>
   <h1>An AI agent said revenue per visitor fell 15%. It fell 3%.</h1>
   <div class="story">
-    <p class="body">On Nov 23, 2020, someone bought two things from Google's demo store for $37. The store recorded that purchase twice, 0.03 seconds apart.</p>
-    <p class="body">This happened a lot in November. That month, 1 in 7 purchase records was a second copy, while December had very few. So when an AI agent compared the two months, November looked bigger than it really was, and revenue per visitor seemed to fall 15%. Nothing caught it, because nobody had written down a rule to count each order once.</p>
-    <p class="body">It only took one rule to get the real answer back. The interesting part is that the data could suggest that rule on its own.</p>
+    <p class="body">In November, about 1 in 7 purchases in the store's data was the same order, recorded a second time.</p>
   </div>
-  <div class="receipt" id="receipt" role="img" aria-label="Order 19875, Nov 23, 2020, 2 items, $37, printed twice, the second copy 0.03 seconds later.">
+  <div class="receipt" id="receipt" role="img" aria-label="Order 19875, Nov 23, 2020, 2 items, $37, recorded twice, the second copy 0.03 seconds later.">
     <div class="slip" id="slipA"><span>Order 19875</span><b>Nov 23, 2020</b><b>2 items</b><span>$37</span></div>
     <div class="slip copy" id="slipB"><span>Order 19875</span><b>Nov 23, 2020</b><b>2 items</b><span>$37</span></div>
-    <p class="slipnote" id="slipNote">printed again 0.03 s later</p>
+    <p class="slipnote" id="slipNote">recorded again 0.03 seconds later</p>
   </div>
   <figure class="bars" id="bars">
     <figcaption class="barhead">Revenue per visitor</figcaption>
@@ -279,128 +313,175 @@ footer .body b{color:var(--paper);font-weight:700}
   <div class="heroctl">
     <div class="ctl">
       <button type="button" class="switch" id="once" role="switch" aria-checked="true"><span class="sw" aria-hidden="true"></span>Count each order once</button>
-      <p class="small">Toggle to see what the agent counted.</p>
+      <p class="small">Switch it off to see what the agent counted.</p>
     </div>
     <p class="small revline">November revenue $144,260 with the copies, $124,781 without.</p>
+    <p class="small revline">The data is <a href="https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset">Google's public sample</a> from its online merchandise store, Nov 2020 to Jan 2021.</p>
   </div>
   <p class="vh" aria-live="polite" id="live"></p>
 </div></header>
 
 <main>
-<section id="why"><div class="row">
+<section id="why" class="dsec"><div class="row">
   <div class="txt">
-    <h2>Vuon's checks work from the rules a team writes down. This helps find the ones nobody has written yet.</h2>
-    <blockquote class="h3">“It only knows the rules that have been declared”<cite>Vuon, Nov 7, in <a href="https://vuon.ai/blog/how-vuon-checks-agent-sql">Data agents still write subtly wrong SQL. Here's how Vuon checks it.</a></cite></blockquote>
-    <p class="body">Vuon's post already names events logged twice as a risk. Once a team writes that rule down, the checks can stop the doubled order. The part I wanted to help with is getting the rule written in the first place.</p>
-    <p class="body">So I added a step before it. I drafted rules, checked which ones show up in Google's public GA4 sample, replayed the agent's earlier answers, and left the final call to a person.</p>
+    <h2>Why the agent kept both copies.</h2>
+    <p class="body">The agent only removed records that matched exactly. These two match on everything here except the time, 0.03 seconds apart.</p>
+    <button type="button" class="replay" aria-label="Replay the diagram">Replay</button>
   </div>
   <div class="vis">
-    <div class="lane" id="lane">
-      <div class="zones">
-        <div class="zone"><b>Agent query</b><span>counts every purchase</span></div>
-        <div class="zone gate"><b>Checks</b><span id="gateSub">no rule about repeats</span></div>
-        <div class="zone dst" id="dst"><b id="dstT">Goes through</b><span id="dstS">counted twice</span></div>
+    <figure class="dg pairfig" id="dgWhy">
+      <table class="pair data">
+        <thead><tr><th scope="col"><span class="vh">Field</span></th><th scope="col">Copy 1</th><th scope="col" class="c2">Copy 2</th><th scope="col"><span class="vh">Check</span></th></tr></thead>
+        <tbody>
+          <tr data-f="order"><th scope="row">Order ID</th><td>19875</td><td class="c2">19875</td><td class="mk"></td></tr>
+          <tr data-f="shopper"><th scope="row">Shopper</th><td>7653885.<wbr>7449557450</td><td class="c2">7653885.<wbr>7449557450</td><td class="mk"></td></tr>
+          <tr data-f="session"><th scope="row">Visit</th><td>5820994744</td><td class="c2">5820994744</td><td class="mk"></td></tr>
+          <tr data-f="items"><th scope="row">Items</th><td>2</td><td class="c2">2</td><td class="mk"></td></tr>
+          <tr data-f="total"><th scope="row">Total</th><td>$37</td><td class="c2">$37</td><td class="mk"></td></tr>
+          <tr data-f="ts"><th scope="row">Time recorded</th><td>03:29:42.<wbr>517588</td><td class="c2">03:29:42.<wbr>552326</td><td class="mk"></td></tr>
+        </tbody>
+      </table>
+      <div class="verdicts">
+        <p class="vd v1" id="vd1">The agent's filter keeps both</p>
+        <p class="vd v2" id="vd2">Counting each order once keeps one</p>
       </div>
-      <div class="track" id="track" aria-hidden="true">
-        <div class="glassbar"><span class="etch">count each order once</span><span class="glab">Checks</span></div>
-        <div class="rec" id="recA">19875 <span class="hide-s">Nov 23</span> $37</div>
-        <div class="rec copy" id="recB">19875 <span class="hide-s">Nov 23</span> $37</div>
-      </div>
-      <p class="small lanenote" id="laneNote" aria-live="polite">Today both copies go through. Approve the rule and the second one stops at the check.</p>
-    </div>
-    <ol class="steps">
-      <li><b>Draft rules</b><span>before reading any data</span></li>
-      <li><b>Check the tables</b><span>repeat order IDs show up</span></li>
-      <li><b>Replay old answers</b><span>3 of 20 questions change</span><div class="tk" aria-hidden="true"></div></li>
-      <li><b>A person approves</b><span>then the checks can catch it</span><button type="button" class="act glassy" id="approve">Approve the rule</button></li>
-    </ol>
-    <p class="small docs">This part is based on how Vuon's docs describe the checks, not a run of Vuon itself.</p>
+    </figure>
   </div>
 </div></section>
 
-<section id="tool"><div class="row">
+<section id="fit" class="dsec"><div class="row">
   <div class="txt">
-    <h2>Of 8 rules I drafted, one changed the answers.</h2>
-    <p class="body">I wrote these 8 down before any query ran, then checked each against the tables and replayed the agent's old answers. Tap a number to see which made it through.</p>
-    <p class="small rulebar">Each rule had its own bar, between 0.5% and 5% of rows, set before any query ran.</p>
+    <h2>Where this fits with Vuon.</h2>
+    <p class="body">Vuon checks an agent's answer against the rules a team has written down. This work looks for rules the data needs that aren't written down yet.</p>
+    <blockquote class="qsmall"><p>“It only knows the rules that have been declared”</p><cite><cite><cite>Vuon, Nov 7, in <a href="https://vuon.ai/blog/how-vuon-checks-agent-sql">Data agents still write subtly wrong SQL. Here's how Vuon checks it.</a></cite></cite></blockquote>
+    <p class="small">Based on Vuon's docs, not a run of Vuon.</p>
+    <button type="button" class="replay" aria-label="Replay the diagram">Replay</button>
   </div>
   <div class="vis">
-    <div class="sieve" role="group" aria-label="Filter the drafted rules">
-      <button type="button" class="stage" data-s="1" aria-pressed="true"><span class="n">8</span>drafted</button>
-      <button type="button" class="stage" data-s="2" aria-pressed="false"><span class="n">4</span>showed up in the data</button>
-      <button type="button" class="stage" data-s="3" aria-pressed="false"><span class="n">1</span>changed answers</button>
-    </div>
-    <ul class="rules" id="rules" aria-live="polite"></ul>
+    <figure class="dg flow" id="dgFlow" role="img" aria-label="Data, then rules a team writes down, then Vuon's checks, then the agent's answer. Rules found in the data feed into the rules a team writes down.">
+      <div class="node na">Data</div>
+      <div class="node nb">Rules a team writes down</div>
+      <div class="node nc">Vuon's checks</div>
+      <div class="node nd">Agent's answer</div>
+      <div class="node nf">Rules found in the data</div>
+    </figure>
   </div>
 </div></section>
 
-<section id="change"><div class="row">
+<section id="funnel" class="dsec"><div class="row">
   <div class="txt">
-    <h2>Count each order once and three answers move.</h2>
+    <h2>One rule out of eight.</h2>
+    <p class="body">I wrote these rules down before running anything, then tested each one on the data.</p>
+    <button type="button" class="replay" aria-label="Replay the diagram">Replay</button>
   </div>
-  <div class="vis split">
-    <p class="body">I ran the agent on the same questions twice. These three moved the same way both times.</p>
+  <div class="vis">
+    <figure class="dg" id="dgFunnel">
+      <div class="stages" role="group" aria-label="Rules at each stage, tap a stage to list them">
+      <button type="button" class="stage" data-s="0" aria-pressed="false" style="--w:1.0000"><span class="sbar"><b class="n">13</b></span><span class="slab">rules I wrote down</span></button>
+      <button type="button" class="stage" data-s="1" aria-pressed="false" style="--w:0.6154"><span class="sbar"><b class="n">8</b></span><span class="slab">were new. The other 5 already come with a standard setup</span></button>
+      <button type="button" class="stage" data-s="2" aria-pressed="false" style="--w:0.3077"><span class="sbar"><b class="n">4</b></span><span class="slab">actually happen in this data</span></button>
+      <button type="button" class="stage" data-s="3" aria-pressed="true" style="--w:0.0769"><span class="sbar"><b class="n">1</b></span><span class="slab">rule changes the agent's answers</span></button>
+      </div>
+      <div class="namebox" aria-live="polite"><p class="ncap" id="ncap">1 rule changes the agent's answers</p><ul class="names" id="names"><li>The same order recorded more than once</li></ul></div>
+    </figure>
+  </div>
+</div></section>
+
+<section id="answers" class="dsec"><div class="row">
+  <div class="txt">
+    <h2>Three answers change.</h2>
+    <p class="body">I ran the agent twice. Both runs gave the same result.</p>
+    <button type="button" class="replay" aria-label="Replay the diagram">Replay</button>
+  </div>
+  <div class="vis">
+    <figure class="dg" id="dgAns">
+      <div class="akey"><span class="kg">Agent said</span><span class="kb">Counting each order once</span></div>
+      <div class="arow" data-a="-15.3" data-b="-3.0"><p class="aq">Change in revenue per visitor, Nov to Dec</p><div class="atrack"><span class="zero"></span><span class="ghost"></span><span class="abar"></span></div><p class="av"><s class="n">−15.3%</s> <span class="n now">−3.0%</span></p></div>
+      <div class="arow" data-a="28.5" data-b="15.2"><p class="aq">November buyers who bought again</p><div class="atrack"><span class="zero"></span><span class="ghost"></span><span class="abar"></span></div><p class="av"><s class="n">28.5%</s> <span class="n now">15.2%</span></p></div>
+      <div class="arow" data-a="12.6" data-b="8.6"><p class="aq">Buyers with exactly two purchases</p><div class="atrack"><span class="zero"></span><span class="ghost"></span><span class="abar"></span></div><p class="av"><s class="n">12.6%</s> <span class="n now">8.6%</span></p></div>
+    </figure>
+  </div>
+</div></section>
+
+<section id="proof" class="dsec"><div class="row">
+  <div class="txt">
+    <h2>Are the two copies really the same order?</h2>
+    <p class="body">I read 30 of them record by record, and 29 were. Across all 326 repeated order numbers, the typical gap between copies was 0.04 seconds.</p>
+    <button type="button" class="replay" aria-label="Replay the diagram">Replay</button>
+  </div>
+  <div class="vis">
+    <figure class="dg" id="dgGap">
+      <figcaption class="charttitle">How far apart the two copies landed, for the 30 orders I read</figcaption>
+      <div class="chart" id="chart" role="group" aria-label="The 30 orders I read, placed by how far apart the two copies were logged"></div>
+      <div class="out" id="out" aria-live="polite">Tap any dot to see the order.</div>
+    </figure>
+  </div>
+</div></section>
+
+<section id="rule" class="dsec"><div class="row">
+  <div class="txt">
+    <h2>The rule.</h2>
+  </div>
+  <div class="vis">
+    <p class="h3 rulesent">Count each purchase once for each order number and shopper. Google Analytics can record the same purchase twice, for example when the order confirmation page loads again.</p>
+  </div>
+</div></section>
+
+<section id="next" class="dsec"><div class="row">
+  <div class="txt">
+    <h2>What I'd build next</h2>
+    <p class="body">Here I did each step myself, on one public dataset. Next is making these steps run on a team's own data.</p>
+    <button type="button" class="replay" aria-label="Replay the diagram">Replay</button>
   </div>
   <div class="full">
-    <div class="moves" id="moves">
-      <div class="sweep" aria-hidden="true"></div>
-      <div class="mv" data-a="15.3" data-b="3.0" data-neg="1"><p class="q">Revenue per visitor, Nov to Dec</p><div class="mp"><span class="g" aria-hidden="true">−15.3%</span><span class="r">−15.3%</span></div><p class="was">was <s>−15.3%</s></p></div>
-      <div class="mv" data-a="28.5" data-b="15.2"><p class="q">November buyers who bought again</p><div class="mp"><span class="g" aria-hidden="true">28.5%</span><span class="r">28.5%</span></div><p class="was">was <s>28.5%</s></p></div>
-      <div class="mv" data-a="12.6" data-b="8.6"><p class="q">Buyers with exactly two purchases</p><div class="mp"><span class="g" aria-hidden="true">12.6%</span><span class="r">12.6%</span></div><p class="was">was <s>12.6%</s></p></div>
-      <div class="ticks" id="ticks"><p>The rule applied to 18 of the 20 questions, so 36 answers across the two runs. 9 moved 3% or more. 6 of those are the three questions above, once per run. The other 3 only shifted a single row inside a ranking.</p></div>
-    </div>
+    <figure class="dg loop" id="dgLoop" role="img" aria-label="A loop. A team's data and metric definitions, then Possible rules suggested by the data, then Re-run the agent's past answers with each rule, then Rules ranked by how many answers they change, then A person reviews the top rules, then Approved rules become checks, then back to the start.">
+      <div class="lnode">A team's data and metric definitions</div>
+      <div class="lnode">Possible rules suggested by the data</div>
+      <div class="lnode">Re-run the agent's past answers with each rule</div>
+      <div class="lnode">Rules ranked by how many answers they change</div>
+      <div class="lnode">A person reviews the top rules</div>
+      <div class="lnode">Approved rules become checks</div>
+      <span class="back" aria-hidden="true"></span>
+    </figure>
   </div>
 </div></section>
 
-<section id="rule"><div class="row ruleflow">
-  <div class="txt ra">
-    <h2>The rule it wrote.</h2>
-    <div class="glasscard"><p class="h3">Count each purchase once per order. GA4 can log a purchase twice when the confirmation page fires twice or reloads. Keep the first purchase for each order ID and shopper, and treat '(not set)' IDs as separate orders.</p></div>
-  </div>
-  <div class="vis rb">
-    <p class="body codelead">Here is the rule, ready to drop into a dbt project.</p>
-    <div class="code">
-      <div class="codebar"><span>The same rule as a dbt test</span><button type="button" class="act" id="copy">Copy</button></div>
-<pre id="yml">models:
-  - name: stg_ga4__event_purchase
-    data_tests:
-      - dbt_utils.unique_combination_of_columns:
-          arguments:
-            combination_of_columns:
-              - transaction_id
-              - user_pseudo_id
-          config:
-            where: "transaction_id not in ('(not set)', '')"</pre>
-    </div>
-    <p class="small codenote">dbt-ga4 reads the order ID from event_params, a longer number that ends in the ecommerce ID (55208 is stored as 300055208). On that ID, all 311 repeats from a single shopper share one ID and the 15 shared ecommerce IDs stay apart, so the test works as intended.</p>
-  </div>
-  <div class="txt rc">
-    <p class="body"><a href="https://github.com/Velir/dbt-ga4/blob/main/models/staging/recommended_events/README.md">dbt-ga4 ships a fix</a> for this, off by default. Switched on, it should catch these repeats. The data docs the agent was given kept the defaults, so the rule was never declared.</p>
-    <p class="body">In Google's sample the ecommerce order ID is shortened, so 15 different orders share one. The rule also matches on shopper so they stay separate. I added the shopper match after one of the 30 I read turned out to be two different orders.</p>
-  </div>
-</div></section>
-
-<section id="proof"><div class="row">
-  <div class="txt pa">
-    <h2>Are the copies really the same order?</h2>
-    <p class="h3 ledger"><span class="n">326</span> order IDs show up more than once. In <span class="n">95.4%</span> of them, every copy has the same shopper, items and total. I read through 30 of them record by record, and <span class="n">29</span> were the same order logged again. The two copies typically land <span class="n">0.04</span> seconds apart.</p>
-  </div>
-  <div class="vis pc">
-    <p class="charttitle">How far apart the two copies landed, for the 30 orders I read through</p>
-    <div class="chart" id="chart" role="group" aria-label="The 30 orders I checked, placed by how far apart the two copies were logged"></div>
-    <div class="out" id="out" aria-live="polite">The hollow dot is one of the 15 orders that share a shortened ID. Tap any dot to see the order.</div>
-  </div>
-  <div class="txt pl">
-    <details id="limits">
-      <summary>Limits of this test</summary>
-      <ul>
-        <li>4 of the 8 reached their bar in this data.</li>
-        <li>15.5% of purchases have '(not set)' as their order ID. The agent's answers already counted those as separate orders.</li>
-        <li>The test-traffic rule needs hostname. This sample leaves it blank, so that rule is untested.</li>
-        <li>1 of dbt-ga4's 5 default fixes applied to this data.</li>
-        <li>dbt-ga4's fix groups by order ID, and it can't read one on 906 purchases, so switched on it would fold those together.</li>
-        <li>The next step is a customer's own data, with their own declarations.</li>
-      </ul>
+<section id="more"><div class="row">
+  <div class="full">
+    <details id="details">
+      <summary>Details and sources</summary>
+      <div class="dbody">
+        <div class="dgrp">
+          <h3>Rules</h3>
+          <p>I wrote 13 rules before running any query. 5 already come with dbt-ga4, a popular open-source package for this data. 8 were new. Each new rule had a threshold, from 0.5% to 5% of the data it looks at, to count as present.</p>
+        </div>
+        <div class="dgrp">
+          <h3>Answers</h3>
+          <p>The rule applied to 18 of 20 questions, 36 answers across two runs. 9 moved 3% or more, 6 of them the three shown above. The other 3 only moved a row or two inside a ranking. One more, a tie for the top December promotion, broke by a single purchase.</p>
+        </div>
+        <div class="dgrp">
+          <h3>dbt-ga4</h3>
+          <p>dbt-ga4 has a fix for this, off by default. Turned on as written, it would also merge 906 purchases that have no readable order number together. <a href="https://github.com/Velir/dbt-ga4/issues/407">I opened an issue about it</a>.</p>
+        </div>
+        <div class="dgrp">
+          <h3>Limits</h3>
+          <ul>
+            <li>4 of the 8 new rules reached their threshold.</li>
+            <li>15.5% of purchases have no usable order number, marked '(not set)'.</li>
+            <li>The sample leaves the website name blank, so the test-site rule couldn't be tested.</li>
+            <li>The next step is a team's own data.</li>
+          </ul>
+        </div>
+        <div class="dgrp">
+          <h3>Sources</h3>
+          <ul>
+            <li><a href="https://vuon.ai/blog/how-vuon-checks-agent-sql">Vuon, Data agents still write subtly wrong SQL. Here's how Vuon checks it.</a> Nov 7.</li>
+            <li><a href="https://github.com/Velir/dbt-ga4/blob/main/models/staging/recommended_events/README.md">dbt-ga4, recommended events README</a></li>
+            <li><a href="https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset">Google, GA4 sample ecommerce dataset</a></li>
+            <li>Every number on this page traces to the evidence files from this test.</li>
+          </ul>
+        </div>
+      </div>
     </details>
   </div>
 </div></section>
@@ -424,7 +505,6 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const EMBER = '#ff6b3d', PAPER = '236,232,225';
 const ease = k => 1 - Math.pow(1 - k, 3);
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
-const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
 
 function tween(from, to, ms, cb, done) {
   if (reduce || ms <= 0) { cb(to); if (done) done(); return () => {}; }
@@ -433,36 +513,23 @@ function tween(from, to, ms, cb, done) {
   raf = requestAnimationFrame(f);
   return () => cancelAnimationFrame(raf);
 }
-const counters = new WeakMap();
-function countTo(el, from, to, fmt, ms = 500) { const s = counters.get(el); if (s) s(); counters.set(el, tween(from, to, ms, v => fmt(v))); }
-function onSeen(el, fn, threshold = 0.3) {
-  if (!('IntersectionObserver' in window)) { fn(); return; }
-  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); fn(); } }, { threshold });
-  io.observe(el);
-}
-function move(el, frames, ms) {
-  if (reduce || !el.animate) { Object.assign(el.style, frames[frames.length - 1]); return Promise.resolve(); }
-  const a = el.animate(frames, { duration: ms, easing: 'cubic-bezier(.45,0,.2,1)', fill: 'forwards' });
-  return a.finished.then(() => { Object.assign(el.style, frames[frames.length - 1]); a.cancel(); }).catch(() => {});
-}
 const numHTML = t => t.replace('.', '<span class="pt">.</span>');
-function setMp(mp, text) { $('.g', mp).innerHTML = numHTML(text); $('.r', mp).innerHTML = numHTML(text); }
-$$('.n, .mp .g, .mp .r').forEach(el => { if (el.textContent.includes('.')) el.innerHTML = numHTML(el.textContent); });
+$$('.n').forEach(el => { if (el.textContent.includes('.')) el.innerHTML = numHTML(el.textContent); });
 
 /* the 30 orders read record by record: id, date, gap, kind, total, items, copies, same shopper, second date */
 const EX=[["129469","20201209",27.72,"s",113,4,3,1,"20201209"],["19875","20201123",0.03,"s",37,2,2,1,"20201123"],["233993","20201121",0.02,"s",452,7,2,1,"20201121"],["256093","20201123",0.02,"s",22,1,2,1,"20201123"],["294187","20201122",0.03,"s",151,3,2,1,"20201122"],["303941","20201124",0.03,"s",97,6,2,1,"20201124"],["361656","20201124",0.05,"s",78,2,2,1,"20201124"],["372598","20201117",29,"d",49,3,2,0,"20201216"],["407708","20201120",0.03,"s",64,3,2,1,"20201120"],["439825","20201120",0.03,"s",23,2,2,1,"20201120"],["462095","20201123",0.05,"s",38,1,2,1,"20201123"],["486815","20201124",0.04,"s",198,4,2,1,"20201124"],["52667","20201123",0,"s",16,1,2,1,"20201123"],["534247","20210120",45.58,"s",44,1,2,1,"20210120"],["554408","20201121",0.04,"s",23,3,2,1,"20201121"],["565562","20201124",0.01,"s",89,1,2,1,"20201124"],["595816","20201120",0.01,"s",8,1,2,1,"20201120"],["601633","20201121",0.02,"s",47,3,2,1,"20201121"],["659515","20201120",0.09,"s",88,3,2,1,"20201120"],["764464","20201122",0.02,"s",18,1,2,1,"20201122"],["766038","20201124",0.03,"s",352,7,2,1,"20201124"],["826163","20201123",0.06,"s",193,5,2,1,"20201123"],["852711","20201123",0.01,"s",48,1,2,1,"20201123"],["858251","20201122",0.03,"s",285,3,2,1,"20201122"],["87482","20210111",62.47,"s",70,1,2,1,"20210111"],["881149","20201121",0.04,"s",44,3,2,1,"20201121"],["882168","20201130",31.94,"s",17,2,3,1,"20201130"],["898715","20201121",0.01,"s",185,5,2,1,"20201121"],["963004","20201120",0.15,"s",177,8,2,1,"20201120"],["979268","20201123",0.02,"s",172,3,2,1,"20201123"]];
 const MON = { '202011': 'Nov', '202012': 'Dec', '202101': 'Jan' };
 const day = d => `${MON[d.slice(0, 6)]} ${+d.slice(6)}`;
 function orderHTML(e) {
-  if (e[7] === 0) return `<span class="oid">Order ${e[0]}</span>Two different orders, <em>${e[2]} days</em> apart, sharing one ID. In Google's sample the ecommerce order ID is shortened, so 15 different orders share one. The rule also matches on shopper so they stay separate.`;
-  return `<span class="oid">Order ${e[0]}</span>${day(e[1])}. Logged ${e[6] === 3 ? 'three times' : 'twice'}, <em>${e[2]} s</em> apart. Same shopper, ${e[5]} item${e[5] > 1 ? 's' : ''}, $${e[4]}.`;
+  if (e[7] === 0) return `<span class="oid">Order ${e[0]}</span>Two different orders, <em>${e[2]} days</em> apart, sharing one order number. 15 of the 326 repeated order numbers have copies from different shoppers.`;
+  return `<span class="oid">Order ${e[0]}</span>${day(e[1])}. Recorded ${e[6] === 3 ? 'three times' : 'twice'}, <em>${e[2]} s</em> apart. Same shopper, ${e[5]} item${e[5] > 1 ? 's' : ''}, $${e[4]}.`;
 }
 
 /* ---------- hero: what the agent counted, then each order once ---------- */
-const STORY_AT = [300, 1500, 2100], COPY_DELAY = 600; /* ms after load */
+const PRINT_AT = 900, AUTOPLAY_AT = 2600; /* ms after load, the copy prints, then each order counts once */
 /* revenue per visitor from the two runs: Nov 1.816 counted, 1.571 once; Dec 1.539 counted, 1.524 once */
-const RPV = [{ once: 1.571, cap: 0.245, tip: '<em>284 second copies</em>, $19,479 of November revenue' },
-             { once: 1.524, cap: 0.015, tip: '<em>36 second copies</em>' }];
+const RPV = [{ once: 1.571, cap: 0.245, tip: '<em>$19,479</em> of November revenue was second copies' },
+             { once: 1.524, cap: 0.015, tip: '<em>$1,569</em> of December revenue was second copies' }];
 const TOP = 1.816, LIFT = 28, BARGAP = 56, RULEX = 10, wideBars = matchMedia("(min-width: 1280px)");
 const plot = $('#plot'), axis = $('#axis'), bnum = $('#bnum'), ref = $('#ref'), gapr = $('#gapr'), mons = [$('#monN'), $('#monD')], tip = $('#tip'), live = $('#live'), sw = $('#once');
 const barEls = $$('.bar', plot).map(el => ({ el, base: $('.base', el), cap: $('.capv', el), hit: $('.hit', el), val: $('.val', el) }));
@@ -531,95 +598,97 @@ document.addEventListener('pointerdown', ev => { if (!ev.target.closest('.hit'))
 sw.addEventListener('click', () => { touched = true; setOnce(!on); });
 /* the one load moment: the agent's count first, the caps hold for a beat, then each order once */
 if (reduce) setOnce(true, false);
-else { setOnce(false, false); setTimeout(() => { if (!touched) setOnce(true); }, STORY_AT[2] + 2000); }
+else { setOnce(false, false); setTimeout(() => { if (!touched) setOnce(true); }, AUTOPLAY_AT); }
+const slipB = $('#slipB'), slipNote = $('#slipNote');
+const printCopy = () => { slipB.classList.add('in'); slipNote.classList.add('in'); };
+if (reduce) printCopy(); else setTimeout(printCopy, PRINT_AT);
 let hrz = 0;
 if (document.fonts) document.fonts.ready.then(render);
 addEventListener('resize', () => { cancelAnimationFrame(hrz); hrz = requestAnimationFrame(() => { render(); hideTip(); }); });
 
-/* the story: paragraph 1 with the receipt, the copy prints 0.6 s later, then paragraphs 2 and 3 */
-const slipA = $('#slipA'), slipB = $('#slipB'), slipNote = $('#slipNote');
-const at = (ms, fn) => { if (reduce) fn(); else setTimeout(fn, ms); };
-$$('.story p').forEach((el, k) => at(STORY_AT[k], () => { el.classList.add('in'); if (k === 0) slipA.classList.add('in'); }));
-at(STORY_AT[0] + COPY_DELAY, () => { slipB.classList.add('in'); slipNote.classList.add('in'); });
 
-/* ---------- why: a doubled order meets the glass ---------- */
-const lane = $('#lane'), track = $('#track'), recA = $('#recA'), recB = $('#recB'), dst = $('#dst');
-const dstT = $('#dstT'), dstS = $('#dstS'), gateSub = $('#gateSub'), laneNote = $('#laneNote');
-$('.tk').innerHTML = Array.from({ length: 20 }, (_, i) => `<i${[2, 5, 9].includes(i) ? ' class="m"' : ''}></i>`).join('');
-let approved = false, laneId = 0;
-const COPY_OFFSET = 10; /* px, the copy sits this far right of the original, as in the hero */
-async function runLane() {
-  const id = ++laneId, W = track.clientWidth, rw = recA.offsetWidth, glassX = W / 2 - 8;
-  dst.className = 'zone dst'; dstT.textContent = 'Checking'; dstS.textContent = '';
-  for (const r of [recA, recB]) { if (r.getAnimations) r.getAnimations().forEach(a => a.cancel()); r.style.transform = 'translateX(0)'; r.style.opacity = 1; }
-  await wait(300); if (id !== laneId) return;
-  const end = `translateX(${W - rw - 8 - COPY_OFFSET}px)`;
-  const a = move(recA, [{ transform: 'translateX(0)' }, { transform: end }], 1500);
-  const b = approved
-    ? move(recB, [{ transform: 'translateX(0)' }, { transform: `translateX(${glassX - rw - 10}px)` }], 760).then(() => move(recB, [{ opacity: 1 }, { opacity: 0 }], 320))
-    : move(recB, [{ transform: 'translateX(0)' }, { transform: end }], 1500);
-  await Promise.all([a, b]); if (id !== laneId) return;
-  if (approved) { dst.classList.add('caught'); dstT.textContent = 'Checks catch it'; dstS.textContent = 'the copy stops at the rule'; laneNote.textContent = 'With the rule, the second copy stops at the check.'; }
-  else { dstT.textContent = 'Goes through'; dstS.textContent = 'counted twice'; laneNote.textContent = 'Today both copies go through. Approve the rule and the second one stops at the check.'; }
+/* ---------- the diagrams: each one plays once when it scrolls into view, Replay plays it again ---------- */
+function pause(ms, alive) { return new Promise(r => setTimeout(() => r(alive()), ms)); }
+function diagram(section, d) {
+  const replay = $('.replay', section);
+  let token = 0;
+  const play = async () => { const t = ++token, alive = () => t === token; d.reset(); await pause(250, alive) && d.run(alive); };
+  if (reduce || !('IntersectionObserver' in window)) { d.finish(); return; }
+  d.reset();
+  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); play(); } }, { threshold: 0.4 });
+  io.observe($('.dg', section));
+  if (replay) replay.addEventListener('click', play);
 }
-const approveBtn = $('#approve');
-approveBtn.addEventListener('click', () => {
-  approved = true; lane.classList.add('ruled');
-  gateSub.textContent = 'rule approved'; approveBtn.textContent = 'Approved'; approveBtn.disabled = true;
-  runLane();
-});
-onSeen(lane, runLane, 0.5);
 
-/* ---------- the rules it drafted: 8, then 4, then 1 ---------- */
-const RULES = [['Repeated purchases per order', 3], ['Missing order IDs', 2], ['Item IDs with more than one name', 1], ['Placeholder traffic groups', 2], ['Test-traffic hostnames', 1], ['Purchases with no revenue', 1], ['Refunds', 1], ["Item totals that don't match the order total", 2]];
-const TAG = { 1: 'drafted', 2: 'in the data', 3: 'changed answers' };
-const rulesEl = $('#rules');
-rulesEl.innerHTML = RULES.map(([name, lvl]) => `<li data-l="${lvl}"${lvl === 3 ? ' class="key"' : ''}>${name}<span>${TAG[lvl]}</span></li>`).join('');
-const stages = $$('.stage');
-function setStage(s) {
-  stages.forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.s === s)));
-  $$('li', rulesEl).forEach(li => li.classList.toggle('off', +li.dataset.l < s));
+/* 2. the two copies of order 19875: the agent's exact-duplicate filter, then count each order once */
+{
+  const table = $('#dgWhy .pair'), rows = Object.fromEntries($$('tbody tr', table).map(r => [r.dataset.f, r]));
+  const vd1 = $('#vd1'), vd2 = $('#vd2');
+  const mark = (f, cls, text) => { const r = rows[f]; r.classList.remove('scan', 'same', 'ok', 'diff'); if (cls) r.classList.add(cls); $('.mk', r).textContent = text; };
+  const FIRST = ['shopper', 'session', 'items', 'total'];
+  diagram($('#why'), {
+    reset() { Object.keys(rows).forEach(f => mark(f, '', '')); table.classList.remove('gone'); vd1.classList.add('off'); vd2.classList.add('off'); },
+    finish() { FIRST.forEach(f => mark(f, 'same', 'same')); mark('ts', 'diff', '+0.03 s'); mark('order', 'ok', 'same'); mark('shopper', 'ok', 'same'); table.classList.add('gone'); vd1.classList.remove('off'); vd2.classList.remove('off'); },
+    async run(alive) {
+      for (const f of FIRST) { rows[f].classList.add('scan'); if (!await pause(260, alive)) return; mark(f, 'same', 'same'); }
+      rows.ts.classList.add('scan'); if (!await pause(320, alive)) return; mark('ts', 'diff', '+0.03 s');
+      if (!await pause(450, alive)) return; vd1.classList.remove('off');
+      if (!await pause(1100, alive)) return;
+      for (const f of ['order', 'shopper']) { rows[f].classList.add('scan'); if (!await pause(300, alive)) return; mark(f, 'ok', 'same'); }
+      if (!await pause(400, alive)) return; table.classList.add('gone');
+      if (!await pause(300, alive)) return; vd2.classList.remove('off');
+    }
+  });
 }
-stages.forEach(b => b.addEventListener('click', () => setStage(+b.dataset.s)));
 
-/* ---------- three answers: the glass sweeps as you scroll ---------- */
-const moves = $('#moves'), sweep = $('.sweep', moves), mvs = $$('.mv', moves), ticks = $('#ticks');
-/* a tally of the 36 replayed answers: 6 solid for the three questions above in both runs, 3 outlined for the single-row ranking shifts */
-ticks.insertAdjacentHTML('afterbegin', Array.from({ length: 36 }, (_, i) => `<i${i < 6 ? ' class="m"' : i < 9 ? ' class="m r"' : ''}></i>`).join(''));
-const tickEls = $$('i', ticks), wide = matchMedia('(min-width: 721px)');
-function setMove(mv, on) {
-  if (mv.classList.contains('done') === on) return;
-  mv.classList.toggle('done', on);
-  const mp = $('.mp', mv), a = +mv.dataset.a, b = +mv.dataset.b, neg = mv.dataset.neg ? '−' : '';
-  mp.classList.toggle('once', on);
-  countTo(mp, on ? a : b, on ? b : a, v => setMp(mp, neg + v.toFixed(1) + '%'), 450);
+/* 3. where this fits: data, rules, checks, answer, then rules found in the data feed the rules */
+{
+  const flow = $('#dgFlow'), chain = $$('.na, .nb, .nc, .nd', flow), found = $('.nf', flow);
+  diagram($('#fit'), {
+    reset() { chain.forEach(n => n.classList.add('off', 'noarrow')); found.classList.add('off'); flow.classList.remove('fed'); },
+    finish() { chain.forEach(n => n.classList.remove('off', 'noarrow')); found.classList.remove('off'); flow.classList.add('fed'); },
+    async run(alive) {
+      for (const n of chain) { n.classList.remove('off'); if (!await pause(320, alive)) return; n.classList.remove('noarrow'); if (!await pause(160, alive)) return; }
+      if (!await pause(500, alive)) return; found.classList.remove('off');
+      if (!await pause(450, alive)) return; flow.classList.add('fed');
+    }
+  });
 }
-function sweepFrame() {
-  const r = moves.getBoundingClientRect(), vh = innerHeight, horiz = wide.matches;
-  const prog = reduce ? 1 : clamp((vh * 0.95 - r.top) / (vh * 0.35));
-  const size = horiz ? r.width : r.height, pos = prog * size;
-  sweep.style.transform = horiz ? `translateX(${pos}px)` : `translateY(${pos}px)`;
-  sweep.style.opacity = prog > 0.995 ? 0 : 1;
-  const mid = el => { const b = el.getBoundingClientRect(); return horiz ? b.left - r.left + b.width / 2 : b.top - r.top + b.height / 2; };
-  mvs.forEach(mv => setMove(mv, pos > mid($('.mp', mv))));
-  tickEls.forEach(t => t.classList.toggle('done', pos > mid(t)));
+
+/* 4. one rule out of eight: 13 written down, 8 new, 4 in this data, 1 changes answers */
+{
+  const LISTS = [["Records that are exact copies","Visit IDs that only work paired with the shopper","Dates in universal time, not the store's time","Revenue in local currency vs US dollars","Purchases not tied to a visit","The same order recorded more than once","Purchases with no order number","Products with more than one name","Traffic sources with placeholder labels","Visits from test sites","Purchases with no revenue","Refunds","Item totals that don't match the order total"],["The same order recorded more than once","Purchases with no order number","Products with more than one name","Traffic sources with placeholder labels","Visits from test sites","Purchases with no revenue","Refunds","Item totals that don't match the order total"],["The same order recorded more than once","Purchases with no order number","Traffic sources with placeholder labels","Item totals that don't match the order total"],["The same order recorded more than once"]];
+  const stages = $$('#dgFunnel .stage'), names = $('#names'), ncap = $('#ncap');
+  const pick = i => { stages.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i))); ncap.textContent = stages[i].textContent.trim().replace(/^(\d+)/, '$1 '); names.innerHTML = LISTS[i].map(n => `<li>${n}</li>`).join(''); };
+  stages.forEach((b, i) => { b.addEventListener('click', () => pick(i)); b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !b.classList.contains('off')) pick(i); }); });
+  diagram($('#funnel'), {
+    reset() { stages.forEach(b => b.classList.add('off')); names.parentNode.style.opacity = 0; },
+    finish() { stages.forEach(b => b.classList.remove('off')); names.parentNode.style.opacity = 1; pick(3); },
+    async run(alive) {
+      for (const [i, b] of stages.entries()) { b.classList.remove('off'); pick(i); names.parentNode.style.opacity = 1; if (!await pause(620, alive)) return; }
+    }
+  });
 }
-let sweepRaf = 0;
-const onScroll = () => { if (!sweepRaf) sweepRaf = requestAnimationFrame(() => { sweepRaf = 0; sweepFrame(); }); };
-if ('IntersectionObserver' in window) {
-  new IntersectionObserver(es => { if (es[0].isIntersecting) { addEventListener('scroll', onScroll, { passive: true }); onScroll(); } else removeEventListener('scroll', onScroll); }, { rootMargin: '200px 0px' }).observe(moves);
-} else sweepFrame();
-addEventListener('resize', onScroll);
 
-/* ---------- the rule: copy the test ---------- */
-const copyBtn = $('#copy'), yml = $('#yml');
-copyBtn.addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText(yml.textContent); copyBtn.textContent = 'Copied'; }
-  catch (err) { const rg = document.createRange(); rg.selectNodeContents(yml); const s = getSelection(); s.removeAllRanges(); s.addRange(rg); copyBtn.textContent = 'Selected, press copy'; }
-  setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1800);
-});
+/* 5. three answers: each bar starts at what the agent said and settles at each order once */
+{
+  const rowsA = $$('#dgAns .arow'), LO = -20, HI = 30;
+  const xp = v => (v - LO) / (HI - LO) * 100;
+  const place = (el, v) => { const a = xp(Math.min(0, v)), b = xp(Math.max(0, v)); el.style.left = a + '%'; el.style.width = (b - a) + '%'; };
+  rowsA.forEach(r => { $('.zero', r).style.left = xp(0) + '%'; place($('.ghost', r), +r.dataset.a); });
+  const setRow = (r, atAgent) => { const bar = $('.abar', r); place(bar, atAgent ? +r.dataset.a : +r.dataset.b); bar.classList.toggle('was', atAgent); $('.ghost', r).classList.toggle('off', atAgent); $('.now', r).classList.toggle('off', atAgent); };
+  diagram($('#answers'), {
+    reset() { rowsA.forEach(r => setRow(r, true)); },
+    finish() { rowsA.forEach(r => setRow(r, false)); },
+    async run(alive) {
+      if (!await pause(500, alive)) return;
+      for (const r of rowsA) { setRow(r, false); if (!await pause(450, alive)) return; }
+    }
+  });
+}
 
-/* ---------- the 30 orders read through, how far apart the copies landed ---------- */
+
+/* ---------- 6. the 30 orders read through, how far apart the copies landed ---------- */
 const chart = $('#chart'), out = $('#out');
 const secs = e => (e[3] === 'd' ? e[2] * 86400 : e[2]);
 const byGap = EX.map((e, i) => i).sort((a, b) => secs(EX[a]) - secs(EX[b]));
@@ -631,14 +700,50 @@ function buildChart() {
   const dots = byGap.map(i => { const px = x(secs(EX[i])), bin = Math.round(px / 15); const k = stacks.get(bin) || 0; stacks.set(bin, k + 1); maxK = Math.max(maxK, k); return { i, px, k }; });
   chart.style.height = Math.max(200, (maxK + 1) * 17 + 40) + 'px';
   const marks = [[1, 'a second'], [60, 'a minute'], [86400, 'a day']];
+  const hidden = chart.dataset.hidden === '1';
   chart.innerHTML = marks.map(([s, t]) => `<span class="gl" style="left:${x(s)}px"></span><span class="ax" style="left:${x(s)}px">${t}</span>`).join('')
-    + dots.map(d => `<button type="button" class="dot${EX[d.i][7] === 0 ? ' diff' : ''}" data-i="${d.i}" aria-pressed="${d.i === sel}" aria-label="Order ${EX[d.i][0]}" style="left:${d.px}px;bottom:${8 + d.k * 17}px"></button>`).join('');
+    + dots.map(d => `<button type="button" class="dot${EX[d.i][7] === 0 ? ' diff' : ''}${hidden ? ' off' : ''}" data-i="${d.i}" aria-pressed="${d.i === sel}" aria-label="Order ${EX[d.i][0]}" style="left:${d.px}px;bottom:${8 + d.k * 17}px"></button>`).join('');
 }
 function pick(i) { sel = i; $$('.dot', chart).forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.i === i))); out.innerHTML = orderHTML(EX[i]); }
 chart.addEventListener('click', e => { const b = e.target.closest('.dot'); if (b) pick(+b.dataset.i); });
-chart.addEventListener('pointerover', e => { const b = e.target.closest('.dot'); if (b && e.pointerType === 'mouse') pick(+b.dataset.i); });
+chart.addEventListener('pointerover', e => { const b = e.target.closest('.dot'); if (b && e.pointerType === 'mouse' && !b.classList.contains('off')) pick(+b.dataset.i); });
 buildChart();
 let crz = 0; addEventListener('resize', () => { clearTimeout(crz); crz = setTimeout(buildChart, 120); });
+/* the dots land in order of the gap, shortest first */
+diagram($('#proof'), {
+  reset() { chart.dataset.hidden = '1'; $$('.dot', chart).forEach(d => d.classList.add('off')); },
+  finish() { chart.dataset.hidden = ''; $$('.dot', chart).forEach(d => d.classList.remove('off')); },
+  async run(alive) {
+    const dots = $$('.dot', chart).sort((a, b) => parseFloat(a.style.left) - parseFloat(b.style.left));
+    for (const d of dots) { d.classList.remove('off'); if (!await pause(45, alive)) return; }
+    chart.dataset.hidden = '';
+  }
+});
+
+/* what I'd build next: the loop draws step by step, then the way back to the start */
+{
+  const loop = $('#dgLoop'), lnodes = $$('.lnode', loop), back = $('.back', loop), wideLoop = matchMedia('(min-width: 1000px)');
+  function placeBack() {
+    const r = loop.getBoundingClientRect(), a = lnodes[0].getBoundingClientRect(), z = lnodes[lnodes.length - 1].getBoundingClientRect();
+    if (wideLoop.matches) {
+      const x0 = a.left + a.width / 2 - r.left, x1 = z.left + z.width / 2 - r.left, y0 = Math.max(a.bottom, z.bottom) - r.top;
+      Object.assign(back.style, { left: x0 + 'px', width: (x1 - x0) + 'px', top: y0 + 'px', height: '28px', right: 'auto' });
+    } else {
+      const y0 = a.top + a.height / 2 - r.top, y1 = z.top + z.height / 2 - r.top, x0 = Math.max(a.right, z.right) - r.left;
+      Object.assign(back.style, { left: x0 + 'px', width: '28px', top: y0 + 'px', height: (y1 - y0) + 'px', right: 'auto' });
+    }
+  }
+  placeBack(); addEventListener('resize', placeBack); if (document.fonts) document.fonts.ready.then(placeBack);
+  diagram($('#next'), {
+    reset() { lnodes.forEach(n => n.classList.add('off', 'noarrow')); back.classList.add('off'); },
+    finish() { lnodes.forEach(n => n.classList.remove('off', 'noarrow')); back.classList.remove('off'); placeBack(); },
+    async run(alive) {
+      placeBack();
+      for (const n of lnodes) { n.classList.remove('off'); if (!await pause(300, alive)) return; n.classList.remove('noarrow'); if (!await pause(150, alive)) return; }
+      if (!await pause(250, alive)) return; back.classList.remove('off');
+    }
+  });
+}
 })();
 </script>
 </body>
