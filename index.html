@@ -11,19 +11,17 @@
 <link rel="icon" href="data:,">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/schibsted-grotesk@5.3.0/index.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/big-shoulders-display@5.3.0/index.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.3.0/400.css">
 <style>
 /* One idea all the way down: a pane of glass between the agent and the data.
    Ember is a duplicate. Glass green is a declared rule. Nothing else gets colour.
-   Type scale: num-xl, num-l, h1, h2, h3, body, small, mono. Nothing in between. */
+   Type scale: num-l, h1, h2, h3, body, small, mono. Nothing in between. */
 :root{color-scheme:dark;
   --night:#0a0c0c;--paper:#ece8e1;--ash:#a2a7a4;--dim:#5b615e;--line:#222827;
   --ember:#ff6b3d;--glass:#bfe0d8;--tint:rgba(191,224,216,.08);
   --sans:"Schibsted Grotesk Variable","Schibsted Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-  --num:"Big Shoulders Display Variable","Big Shoulders Display","Arial Narrow",ui-sans-serif,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
-  --t-numxl:clamp(56px,5.5vw,88px);--t-numl:clamp(40px,3.4vw,56px);
+  --t-numl:clamp(40px,3.4vw,56px);
   --t-h1:clamp(28px,2.4vw,38px);--t-h2:clamp(22px,1.9vw,28px);--t-h3:clamp(18px,1.4vw,21px);
   --t-body:clamp(16px,1.1vw,17px);--t-small:14px;--t-mono:13px;
   --wrap:1440px;--gut:clamp(20px,4vw,56px);--colgap:clamp(32px,4.5vw,80px);
@@ -43,7 +41,7 @@ h2{font-size:var(--t-h2);line-height:1.15;letter-spacing:-.03em}
 .body+.body{margin-top:16px}
 .body strong{color:var(--paper);font-weight:600}
 .small{font-size:var(--t-small);line-height:1.5;color:var(--ash)}
-.n{font-family:var(--num);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:0}
+.n{font-family:var(--sans);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .act{font:600 16px/1 var(--sans);color:var(--paper);background:none;border:1px solid var(--dim);border-radius:6px;min-height:44px;padding:0 18px;cursor:pointer;transition:border-color .15s ease,background-color .15s ease,transform .12s ease;touch-action:manipulation}
 .act:hover{border-color:var(--paper)}
 .act:active{transform:scale(.97)}
@@ -64,48 +62,72 @@ section{padding-top:clamp(72px,8vw,112px)}
 }
 
 /* the misprint: a duplicate printed slightly out of register */
-.mp{position:relative;display:inline-block;font-family:var(--num);font-weight:800;line-height:.9;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mp{position:relative;display:inline-block;font-family:var(--sans);font-weight:700;letter-spacing:-.02em;line-height:.9;white-space:nowrap;font-variant-numeric:tabular-nums}
 .mp .g{position:absolute;left:0;top:0;color:var(--ember);transform:translate(.035em,-.03em);transition:transform .45s var(--out),opacity .45s var(--out)}
 .mp .r{position:relative}
 .mp.once .g{transform:none;opacity:0}
 
 /* hero */
-.hero .row{padding-top:22px;grid-template-areas:"mast" "h1" "num" "story" "field" "hint";row-gap:24px}
+.hero .row{padding-top:22px;grid-template-areas:"mast" "h1" "story" "receipt" "bars" "ctl";row-gap:24px}
 .mast{grid-area:mast;display:flex;justify-content:space-between;gap:16px;font-size:var(--t-small);color:var(--ash);padding-bottom:clamp(8px,3vw,28px)}
 .hero h1{grid-area:h1;max-width:32em}
-.readout{grid-area:num}
-.readout .mp{font-size:var(--t-numxl)}
-.js .readout .mp .g{opacity:0;transform:none}
-.js .readout .mp.ready .g{opacity:1;transform:translate(.035em,-.03em)}
-.js .readout .mp.ready.once .g{opacity:0;transform:none}
-.readout .small{margin-top:14px}
-.readout b{font-weight:600;color:var(--paper)}
 .story{grid-area:story}
 .story p{color:var(--paper);max-width:32em}
 .story p+p{margin-top:16px}
 .story b{font-weight:700}
-.js .story p{opacity:0;transform:translateY(10px);transition:opacity .5s var(--out),transform .5s var(--out)}
-.js .story p.in{opacity:1;transform:none}
-.hint{grid-area:hint;align-self:start}
-.hint .say{color:var(--paper);font-weight:600}
-.hint .small{margin-top:8px;max-width:52ch}
-.field{grid-area:field;position:relative;height:420px;touch-action:pan-y;isolation:isolate}
-.field canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.field .fb{position:absolute;left:0;bottom:12px;color:var(--ash);font-size:var(--t-small)}
-.js .field .fb{display:none}
+.js .story p,.js .slip:first-child{opacity:0;transform:translateY(10px);transition:opacity .5s var(--out),transform .5s var(--out)}
+.js .story p.in,.js .slip.in:first-child{opacity:1;transform:none}
+/* the receipt: order 19875, then the same order printed again */
+.receipt{grid-area:receipt;align-self:start;width:max-content}
+.slip{display:grid;gap:2px;width:max-content;padding:10px 14px 11px;font:400 var(--t-mono)/1.45 var(--mono);color:var(--paper);background:var(--night);border:1px solid var(--dim);border-radius:4px}
+.slip b{font-weight:400;color:var(--ash)}
+.slip.copy{margin:6px 0 0 10px;color:var(--ember);border-color:var(--ember)}
+.slip.copy b{color:var(--ember)}
+.js .slip.copy{clip-path:inset(0 0 100% 0);transition:clip-path .28s steps(6,end)}
+.js .slip.copy.in{clip-path:inset(0)}
+.slipnote{margin:8px 0 0 10px;font-size:var(--t-small);line-height:1.4;color:var(--ember);max-width:15ch}
+.js .slipnote{opacity:0;transition:opacity .4s ease .2s}
+.js .slipnote.in{opacity:1}
+/* the two bars */
+.bars{grid-area:bars;margin:0;min-width:0}
+.barhead{font-weight:600;color:var(--paper);font-size:var(--t-body)}
+.plot{position:relative;height:280px;margin:56px 0 36px;isolation:isolate}
+.axis{position:absolute;left:0;bottom:-1px;height:1px;background:var(--dim)}
+.bar{position:absolute;bottom:0}
+.base{position:absolute;left:0;right:0;bottom:0;background:rgba(236,232,225,.16);border-top:2px solid var(--paper);border-radius:4px 4px 0 0}
+.capv{position:absolute;left:0;right:0;background:var(--ember);border-radius:4px 4px 0 0}
+.capv.gone{visibility:hidden}
+.hit{position:absolute;left:0;right:0;padding:0;border:0;background:none;cursor:pointer;z-index:2;border-radius:2px}
+.hit:disabled{display:none}
+.val{position:absolute;left:50%;transform:translateX(-50%);font:600 18px/1 var(--sans);font-variant-numeric:tabular-nums;color:var(--paper);white-space:nowrap}
+.mon{position:absolute;bottom:-28px;text-align:center;font-size:var(--t-small);line-height:1.2;color:var(--ash);white-space:nowrap}
+.ref{position:absolute;left:0;height:1px;background:rgba(236,232,225,.4)}
+.gap{position:absolute;width:2px;margin-left:-1px;background:var(--ember);transition:background-color .3s ease}
+.gap.once{background:var(--glass)}
+.bnum{position:absolute;transform:translateY(50%);font:700 var(--t-numl)/1 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap;color:var(--paper)}
+.heroctl{grid-area:ctl}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
+.switch{display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:0 16px 0 8px;font:600 16px/1 var(--sans);color:var(--paper);background:none;border:1px solid var(--dim);border-radius:22px;cursor:pointer;touch-action:manipulation;transition:border-color .15s ease}
+.switch:hover{border-color:var(--paper)}
+.switch .sw{position:relative;flex:none;width:40px;height:24px;border-radius:12px;background:var(--line);transition:background-color .2s ease}
+.switch .sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--ash);transition:transform .25s var(--out),background-color .2s ease}
+.switch[aria-checked=true] .sw{background:var(--glass)}
+.switch[aria-checked=true] .sw::after{transform:translateX(16px);background:var(--night)}
+.ctl .small{color:var(--paper)}
+.revline{margin-top:14px}
 @media (min-width:1000px){
-  .hero .row{grid-template-areas:"mast mast" "h1 h1" "num field" "story field" "hint field";grid-template-rows:auto auto auto auto 1fr;row-gap:28px}
-  .field{height:auto;min-height:480px}
+  .hero .row{grid-template-areas:"mast mast" "h1 h1" "story bars" "receipt bars" "ctl bars";grid-template-rows:auto auto auto auto 1fr;row-gap:28px}
+  .heroctl{align-self:end}
+  .plot{height:340px}
 }
-.pane{position:absolute;top:0;bottom:0;left:0;width:44px;margin-left:-22px;cursor:ew-resize;touch-action:none;z-index:2;outline:none}
-.pane::before{content:"";position:absolute;top:44px;bottom:0;left:15px;width:14px;background:var(--tint);border-left:1px solid rgba(191,224,216,.6);border-right:1px solid rgba(191,224,216,.2);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
-.pane .knob{position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;background:var(--glass);display:grid;place-items:center;transition:transform .15s ease}
-.pane .knob::before{content:"";width:12px;height:14px;border-left:2px solid var(--night);border-right:2px solid var(--night)}
-.pane:hover .knob,.pane.drag .knob{transform:scale(1.08)}
-.pane:focus-visible .knob{outline:2px solid var(--paper);outline-offset:3px}
-.tip{position:absolute;z-index:3;left:0;top:0;width:min(260px,calc(100% - 16px));padding:12px 14px;background:#111514;border:1px solid var(--dim);border-radius:6px;font-size:var(--t-small);line-height:1.45;color:var(--ash);pointer-events:none;opacity:0;transition:opacity .15s ease}
+@media (min-width:1200px){
+  .hero .row{grid-template-columns:minmax(0,27em) 150px minmax(0,1fr);column-gap:48px;grid-template-areas:"mast mast mast" "h1 h1 h1" "story receipt bars" "ctl receipt bars";grid-template-rows:auto auto auto 1fr}
+  .receipt{grid-row:3/span 2}
+  .receipt{padding-top:4px}
+  .plot{height:360px}
+}
+.tip{position:absolute;z-index:3;left:0;top:0;width:min(240px,calc(100% - 16px));padding:12px 14px;background:#111514;border:1px solid var(--dim);border-radius:6px;font-size:var(--t-small);line-height:1.45;color:var(--ash);pointer-events:none;opacity:0;transition:opacity .15s ease}
 .tip.on{opacity:1}
-.oid{display:block;font:400 var(--t-mono)/1.4 var(--mono);color:var(--paper);margin-bottom:4px}
 .tip em,.out em{font-style:normal;color:var(--paper);font-weight:600}
 
 /* why the checks let it through */
@@ -205,6 +227,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 .codelead{margin-bottom:16px}
 .foot a{flex:none}
 @media (min-width:860px){.foot{flex-direction:row;align-items:flex-start;justify-content:space-between;gap:var(--colgap)}.foot a{align-items:flex-start;line-height:1.6}}
+.pt{font-variant-numeric:proportional-nums}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 @media (max-width:720px){
@@ -232,25 +255,33 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 <header class="hero"><div class="row">
   <div class="mast"><span>Shivani Jagannatham</span><span>Written for Vuon</span></div>
   <h1>An AI agent said revenue per visitor fell 15%. It fell 3%.</h1>
-  <div class="readout" aria-live="polite">
-    <div class="mp" id="big"><span class="g" aria-hidden="true">−15.3%</span><span class="r">−15.3%</span></div>
-    <p class="small">Revenue per visitor, Nov to Dec. <span id="said"></span>November revenue <b id="nov">$144,260</b></p>
-  </div>
   <div class="story">
     <p class="body"><b>Nov 23, 2020.</b> Someone buys two things from Google's public demo store for $37.</p>
     <p class="body">The checkout confirmation page logs it twice, 0.03 seconds apart. The data now holds two $37 purchases.</p>
     <p class="body">In November, 1 in 7 purchase records was a second copy like this. An AI agent counting them saw revenue per visitor fall 15% in December. Nothing flagged it, because nobody had written down a rule to count each order once.</p>
     <p class="body">So I tested a way to find rules like this before anyone writes them down.</p>
   </div>
-  <div class="field" id="field" role="img" aria-label="Every purchase from Nov 2020 to Jan 2021 as a dot. November has 2,054 with 284 repeats, December 2,434 with 36, January 1,204 with 15.">
-    <canvas id="cv"></canvas>
-    <p class="fb">November 2,054 purchases with 284 repeats. December 2,434 with 36. January 1,204 with 15.</p>
-    <div class="pane" id="pane" role="slider" tabindex="0" aria-label="The line. Left of it, purchases count as the agent saw them. Right of it, each order counts once." aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Every purchase counted"><span class="knob" aria-hidden="true"></span></div>
-    <div class="tip" id="tip" aria-hidden="true"></div>
+  <div class="receipt" id="receipt" role="img" aria-label="Order 19875, Nov 23, 2020, 2 items, $37, printed twice, the second copy 0.03 seconds later.">
+    <div class="slip" id="slipA"><span>Order 19875</span><b>Nov 23, 2020</b><b>2 items</b><span>$37</span></div>
+    <div class="slip copy" id="slipB"><span>Order 19875</span><b>Nov 23, 2020</b><b>2 items</b><span>$37</span></div>
+    <p class="slipnote" id="slipNote">printed again 0.03 s later</p>
   </div>
-  <div class="hint">
-    <p class="say">Drag the green line left to see what the agent counted.</p>
-    <p class="small">Every dot is a purchase. Orange ones are second copies. Circled dots are the 30 I checked by hand. Tap one.</p>
+  <figure class="bars" id="bars">
+    <figcaption class="barhead">Revenue per visitor</figcaption>
+    <div class="plot" id="plot">
+      <div class="bar nov"><div class="base"></div><div class="capv"></div><button type="button" class="hit" aria-label="November second copies"></button><span class="val"></span></div>
+      <div class="bar dec"><div class="base"></div><div class="capv"></div><button type="button" class="hit" aria-label="December second copies"></button><span class="val"></span></div>
+      <span class="axis" id="axis"></span><span class="ref" id="ref"></span><span class="gap" id="gapr"></span><span class="bnum" id="bnum">−3.0%</span>
+      <span class="mon" id="monN" aria-hidden="true">Nov 2020</span><span class="mon" id="monD" aria-hidden="true">Dec 2020</span>
+      <div class="tip" id="tip" aria-hidden="true"></div>
+    </div>
+  </figure>
+  <div class="heroctl">
+    <div class="ctl">
+      <button type="button" class="switch" id="once" role="switch" aria-checked="true"><span class="sw" aria-hidden="true"></span>Count each order once</button>
+      <p class="small">Toggle to see what the agent counted.</p>
+    </div>
+    <p class="small revline">November revenue $144,260 with the copies, $124,781 without.</p>
   </div>
   <p class="vh" aria-live="polite" id="live"></p>
 </div></header>
@@ -341,7 +372,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
           config:
             where: "transaction_id not in ('(not set)', '')"</pre>
     </div>
-    <p class="small codenote">dbt-ga4 reads the order ID from event_params, a longer number that ends in the ecommerce ID (55208 is stored as 300055208). On that ID, all 311 repeats from a single shopper share one ID and the 15 shared ecommerce IDs stay apart, so the test keeps them apart as intended.</p>
+    <p class="small codenote">dbt-ga4 reads the order ID from event_params, a longer number that ends in the ecommerce ID (55208 is stored as 300055208). On that ID, all 311 repeats from a single shopper share one ID and the 15 shared ecommerce IDs stay apart, so the test works as intended.</p>
   </div>
   <div class="txt rc">
     <p class="body"><a href="https://github.com/Velir/dbt-ga4/blob/main/models/staging/recommended_events/README.md">dbt-ga4 ships a fix</a> for this, off by default. Switched on, it should catch these repeats. The data docs the agent was given kept the defaults, so the rule was never declared.</p>
@@ -398,12 +429,6 @@ function tween(from, to, ms, cb, done) {
   raf = requestAnimationFrame(f);
   return () => cancelAnimationFrame(raf);
 }
-function tweenInOut(from, to, ms, cb) {
-  let raf = 0; const t0 = performance.now();
-  const f = now => { const k = Math.min(1, (now - t0) / ms), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; cb(from + (to - from) * e); if (k < 1) raf = requestAnimationFrame(f); };
-  raf = requestAnimationFrame(f);
-  return () => cancelAnimationFrame(raf);
-}
 const counters = new WeakMap();
 function countTo(el, from, to, fmt, ms = 500) { const s = counters.get(el); if (s) s(); counters.set(el, tween(from, to, ms, v => fmt(v))); }
 function onSeen(el, fn, threshold = 0.3) {
@@ -416,7 +441,9 @@ function move(el, frames, ms) {
   const a = el.animate(frames, { duration: ms, easing: 'cubic-bezier(.45,0,.2,1)', fill: 'forwards' });
   return a.finished.then(() => { Object.assign(el.style, frames[frames.length - 1]); a.cancel(); }).catch(() => {});
 }
-function setMp(mp, text) { $('.g', mp).textContent = text; $('.r', mp).textContent = text; }
+const numHTML = t => t.replace('.', '<span class="pt">.</span>');
+function setMp(mp, text) { $('.g', mp).innerHTML = numHTML(text); $('.r', mp).innerHTML = numHTML(text); }
+$$('.n, .mp .g, .mp .r').forEach(el => { if (el.textContent.includes('.')) el.innerHTML = numHTML(el.textContent); });
 
 /* the 30 orders checked by hand: id, date, gap, kind, total, items, copies, same shopper, second date */
 const EX=[["129469","20201209",27.72,"s",113,4,3,1,"20201209"],["19875","20201123",0.03,"s",37,2,2,1,"20201123"],["233993","20201121",0.02,"s",452,7,2,1,"20201121"],["256093","20201123",0.02,"s",22,1,2,1,"20201123"],["294187","20201122",0.03,"s",151,3,2,1,"20201122"],["303941","20201124",0.03,"s",97,6,2,1,"20201124"],["361656","20201124",0.05,"s",78,2,2,1,"20201124"],["372598","20201117",29,"d",49,3,2,0,"20201216"],["407708","20201120",0.03,"s",64,3,2,1,"20201120"],["439825","20201120",0.03,"s",23,2,2,1,"20201120"],["462095","20201123",0.05,"s",38,1,2,1,"20201123"],["486815","20201124",0.04,"s",198,4,2,1,"20201124"],["52667","20201123",0,"s",16,1,2,1,"20201123"],["534247","20210120",45.58,"s",44,1,2,1,"20210120"],["554408","20201121",0.04,"s",23,3,2,1,"20201121"],["565562","20201124",0.01,"s",89,1,2,1,"20201124"],["595816","20201120",0.01,"s",8,1,2,1,"20201120"],["601633","20201121",0.02,"s",47,3,2,1,"20201121"],["659515","20201120",0.09,"s",88,3,2,1,"20201120"],["764464","20201122",0.02,"s",18,1,2,1,"20201122"],["766038","20201124",0.03,"s",352,7,2,1,"20201124"],["826163","20201123",0.06,"s",193,5,2,1,"20201123"],["852711","20201123",0.01,"s",48,1,2,1,"20201123"],["858251","20201122",0.03,"s",285,3,2,1,"20201122"],["87482","20210111",62.47,"s",70,1,2,1,"20210111"],["881149","20201121",0.04,"s",44,3,2,1,"20201121"],["882168","20201130",31.94,"s",17,2,3,1,"20201130"],["898715","20201121",0.01,"s",185,5,2,1,"20201121"],["963004","20201120",0.15,"s",177,8,2,1,"20201120"],["979268","20201123",0.02,"s",172,3,2,1,"20201123"]];
@@ -427,147 +454,91 @@ function orderHTML(e) {
   return `<span class="oid">Order ${e[0]}</span>${day(e[1])}. Logged ${e[6] === 3 ? 'three times' : 'twice'}, <em>${e[2]} s</em> apart. Same shopper, ${e[5]} item${e[5] > 1 ? 's' : ''}, $${e[4]}.`;
 }
 
-/* ---------- hero: drag the glass across every purchase ---------- */
-const field = $('#field'), cv = $('#cv'), ctx = cv.getContext && cv.getContext('2d');
-const pane = $('#pane'), tip = $('#tip'), big = $('#big'), nov = $('#nov'), said = $('#said');
-const MONTHS = [{ label: 'Nov 2020', key: '202011', n: 2054, r: 284 }, { label: 'Dec 2020', key: '202012', n: 2434, r: 36 }, { label: 'Jan 2021', key: '202101', n: 1204, r: 15 }];
-let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-const cols = MONTHS.map(m => {
-  const rep = new Set(); while (rep.size < m.r) rep.add(Math.floor(rnd() * m.n));
-  const order = [...rep], mine = EX.filter(e => e[1].startsWith(m.key));
-  return { ...m, rep, ring: new Map(mine.map((e, k) => [order[k], e])), m: new Map(order.map(i => [i, 0])) };
-});
-let G = null, P = 0, grow = reduce ? 1 : 0, introAt = 0, hot = [], raf = 0, passed = [false, false];
-const FOCUS = '19875'; let focusOn = false, focusPt = null, pulseAt = 0; /* the order the story is about */
-const LABEL_FONT = '500 15px "Schibsted Grotesk Variable", system-ui, sans-serif';
-const GUT = 32, HALF = 22; /* the pane is 44px wide, so its centre stays 22px inside either edge */
-
-function layout() {
-  const W = field.clientWidth, H = field.clientHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
-  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const gap = W < 560 ? 14 : 28, cw = (W - GUT * 2 - gap * 2) / 3, top = 60;
-  ctx.font = LABEL_FONT; const oneLine = ctx.measureText('Nov 2020').width + ctx.measureText('284 repeats removed').width + 16 <= cw;
-  const lab = oneLine ? 40 : 58, ah = H - top - lab - 4;
-  let cell = Math.sqrt(cw * ah / 2434), per = Math.max(1, Math.floor(cw / cell));
-  while (Math.ceil(2434 / per) * cell > ah) { cell *= 0.97; per = Math.max(1, Math.floor(cw / cell)); }
-  const x0 = [0, 1, 2].map(i => GUT + i * (cw + gap));
-  G = { W, H, cw, cell, per, x0, end: x0.map(x => x + per * cell), base: top + ah, oneLine };
+/* ---------- hero: what the agent counted, then each order once ---------- */
+/* revenue per visitor from the two runs: Nov 1.816 counted, 1.571 once; Dec 1.539 counted, 1.524 once */
+const RPV = [{ once: 1.571, cap: 0.245, tip: '<em>284 second copies</em>, $19,479 of November revenue' },
+             { once: 1.524, cap: 0.015, tip: '<em>36 second copies</em>' }];
+const TOP = 1.816, LIFT = 28, BARGAP = 56, RULEX = 10, wideBars = matchMedia("(min-width: 1280px)");
+const plot = $('#plot'), axis = $('#axis'), bnum = $('#bnum'), ref = $('#ref'), gapr = $('#gapr'), mons = [$('#monN'), $('#monD')], tip = $('#tip'), live = $('#live'), sw = $('#once');
+const barEls = $$('.bar', plot).map(el => ({ el, base: $('.base', el), cap: $('.capv', el), hit: $('.hit', el), val: $('.val', el) }));
+let on = true, K = 1, stopK = () => {}, touched = false;
+function render() {
+  const h = plot.clientHeight, w = plot.clientWidth, y = v => v / TOP * h;
+  /* room for the change label beside the gap rule, measured at its widest */
+  bnum.innerHTML = numHTML('−15.3%'); const lw = bnum.offsetWidth;
+  const bw = Math.max(48, Math.min(wideBars.matches ? 176 : 120, (w - BARGAP - RULEX - 12 - lw - 8) / 2));
+  const vals = RPV.map((b, i) => {
+    const e = barEls[i], x = i * (bw + BARGAP), baseH = y(b.once), capH = y(b.cap), hitH = Math.max(44, capH);
+    e.el.style.left = x + 'px'; e.el.style.width = bw + 'px'; e.el.style.height = h + 'px';
+    mons[i].style.left = x + 'px'; mons[i].style.width = bw + 'px';
+    e.base.style.height = baseH + 'px';
+    e.cap.style.bottom = (baseH - 2) + 'px'; e.cap.style.height = (capH + 2) + 'px';
+    e.hit.style.bottom = (baseH + capH / 2 - hitH / 2) + 'px'; e.hit.style.height = hitH + 'px';
+    return b.once + b.cap * (1 - K);
+  });
+  const [nov, dec] = vals, yN = y(nov), yD = y(dec), rx = 2 * bw + BARGAP + RULEX;
+  barEls[0].val.style.bottom = (yN + 10) + 'px';
+  /* the Dec value sits on its bar while it fits under the reference line, otherwise just above the line */
+  barEls[1].val.style.bottom = (yD + 10 + 20 <= yN - 4 ? yD + 10 : yN + 10) + 'px';
+  vals.forEach((v, i) => { barEls[i].val.innerHTML = numHTML('$' + v.toFixed(3)); });
+  ref.style.bottom = yN + 'px'; ref.style.width = rx + 'px';
+  gapr.style.left = rx + 'px'; gapr.style.bottom = yD + 'px'; gapr.style.height = Math.max(2, yN - yD) + 'px';
+  gapr.classList.toggle('once', K > .5);
+  axis.style.width = Math.min(w, rx + 12 + lw) + 'px';
+  bnum.style.left = (rx + 12) + 'px'; bnum.style.bottom = ((yN + yD) / 2) + 'px';
+  bnum.innerHTML = numHTML('−' + ((nov - dec) / nov * 100).toFixed(1) + '%');
 }
-const at = (ci, i) => [G.x0[ci] + (i % G.per) * G.cell + G.cell / 2, G.base - Math.floor(i / G.per) * G.cell - G.cell / 2];
-const paneX = () => HALF + P * (G.W - HALF * 2);
-
-function drawCol(c, ci, px) {
-  const { cell } = G, shown = Math.floor(c.n * ease(grow)), sq = Math.max(1.3, cell * 0.55);
-  let busy = false;
-  ctx.fillStyle = `rgba(${PAPER},.22)`;
-  for (let i = 0; i < shown; i++) { if (c.rep.has(i)) continue; const [x, y] = at(ci, i); ctx.fillRect(x - sq / 2, y - sq / 2, sq, sq); }
-  for (const i of c.rep) {
-    if (i >= shown) continue;
-    const [x, y] = at(ci, i), target = x < px ? 1 : 0;
-    let m = c.m.get(i);
-    if (Math.abs(target - m) > 0.01) { m += (target - m) * (reduce ? 1 : 0.22); busy = true; } else m = target;
-    c.m.set(i, m);
-    if (m < 0.98) { ctx.globalAlpha = 1 - m; ctx.fillStyle = EMBER; ctx.beginPath(); ctx.arc(x, y, Math.max(1.8, cell * 0.52) * (1 - 0.7 * m), 0, 6.283); ctx.fill(); ctx.globalAlpha = 1; }
-    if (c.ring.has(i)) {
-      const r0 = Math.max(5.5, cell * 1.35), mine = focusOn && c.ring.get(i)[0] === FOCUS;
-      if (c.ring.get(i)[0] === FOCUS) focusPt = { x, y, r: r0 };
-      ctx.strokeStyle = mine ? `rgb(${PAPER})` : `rgba(${PAPER},${0.3 + 0.6 * (1 - m)})`; ctx.lineWidth = mine ? 2 : 1.2;
-      ctx.beginPath(); ctx.arc(x, y, r0, 0, 6.283); ctx.stroke();
-      hot.push({ x, y, e: c.ring.get(i) });
-    }
-  }
-  const x0 = G.x0[ci], ly = G.base + 14, done = px >= G.end[ci];
-  ctx.font = LABEL_FONT; ctx.textBaseline = 'top';
-  ctx.fillStyle = `rgb(${PAPER})`; ctx.fillText(c.label, x0, ly);
-  const txt = done ? `${c.r} repeats removed` : `${c.r} repeats`, tw = ctx.measureText(txt).width, tx = G.oneLine ? G.end[ci] - tw : x0, ty = G.oneLine ? ly : ly + 20;
-  ctx.fillStyle = done ? '#5b615e' : EMBER; ctx.fillText(txt, tx, ty);
-  return busy;
+function capsAnim(show, animate = true) {
+  barEls.forEach(e => {
+    e.hit.disabled = !show;
+    if (reduce || !animate || !e.cap.animate) { e.cap.classList.toggle('gone', !show); return; }
+    e.cap.getAnimations().forEach(a => a.cancel());
+    e.cap.classList.remove('gone');
+    const up = { transform: `translateY(-${LIFT}px)`, opacity: 0 }, down = { transform: 'none', opacity: 1 };
+    const a = e.cap.animate(show ? [up, down] : [down, up], { duration: show ? 420 : 560, easing: show ? 'cubic-bezier(.2,.8,.2,1)' : 'cubic-bezier(.3,1.5,.55,1)', fill: 'forwards' });
+    a.finished.then(() => { a.cancel(); e.cap.classList.toggle('gone', !show); }).catch(() => {});
+  });
 }
-function draw(now) {
-  if (!ctx) return false;
-  if (!G) layout();
-  if (introAt && grow < 1) grow = Math.min(1, (now - introAt) / 1100);
-  ctx.clearRect(0, 0, G.W, G.H); hot = [];
-  let busy = grow < 1;
-  cols.forEach((c, ci) => { busy = drawCol(c, ci, paneX()) || busy; });
-  if (focusOn && focusPt && !reduce) {
-    if (!pulseAt) pulseAt = now;
-    const k = (now - pulseAt) / 1000;
-    if (k < 1) { ctx.strokeStyle = `rgba(${PAPER},${1 - k})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(focusPt.x, focusPt.y, focusPt.r + ease(k) * 26, 0, 6.283); ctx.stroke(); busy = true; }
-  } else if (focusOn && !reduce) busy = true;
-  return busy;
+function setOnce(v, animate = true) {
+  on = v; sw.setAttribute('aria-checked', String(v)); hideTip(); stopK();
+  capsAnim(!v, animate);
+  const to = v ? 1 : 0;
+  if (!animate || reduce) { K = to; render(); }
+  else setTimeout(() => { stopK = tween(K, to, 700, k => { K = k; render(); }); }, v ? 240 : 0);
+  live.textContent = v ? 'Each order counted once. Revenue per visitor fell 3.0%.' : 'As the agent counted. Revenue per visitor fell 15.3%.';
 }
-function loop(now) { raf = 0; if (draw(now)) raf = requestAnimationFrame(loop); }
-function kick() { if (reduce) { draw(performance.now()); return; } if (!raf) raf = requestAnimationFrame(loop); }
-
-const pct = v => '−' + v.toFixed(1) + '%', usd = v => '$' + Math.round(v).toLocaleString('en-US');
-function setP(v) {
-  P = clamp(v); if (!G) layout();
-  const px = paneX();
-  pane.style.transform = `translateX(${px}px)`;
-  pane.setAttribute('aria-valuenow', Math.round(P * 100));
-  const now = [px >= G.end[0], px >= G.end[1]];
-  if (now[0] !== passed[0]) countTo(nov, now[0] ? 144260 : 124781, now[0] ? 124781 : 144260, v => { nov.textContent = usd(v); });
-  if (now[1] !== passed[1]) {
-    big.classList.toggle('once', now[1]);
-    countTo(big, now[1] ? 15.3 : 3.0, now[1] ? 3.0 : 15.3, v => setMp(big, pct(v)));
-    said.textContent = now[1] ? 'The agent said −15.3%. ' : '';
-  }
-  passed = now;
-  pane.setAttribute('aria-valuetext', now[1] ? 'Each order counted once. Revenue per visitor fell 3.0%' : now[0] ? 'November counted once' : 'Every purchase counted');
-  kick();
-}
-let touched = false, dragging = false, stopNudge = () => {};
-const fromX = e => { const r = field.getBoundingClientRect(); return (e.clientX - r.left - HALF) / (r.width - HALF * 2); };
-pane.addEventListener('pointerdown', e => { e.preventDefault(); touched = true; stopNudge(); dragging = true; pane.classList.add('drag'); pane.setPointerCapture(e.pointerId); hideTip(); });
-pane.addEventListener('pointermove', e => { if (dragging) setP(fromX(e)); });
-const endDrag = () => { dragging = false; pane.classList.remove('drag'); };
-pane.addEventListener('pointerup', endDrag); pane.addEventListener('pointercancel', endDrag);
-pane.addEventListener('keydown', e => {
-  const step = { ArrowRight: 0.05, ArrowUp: 0.05, ArrowLeft: -0.05, ArrowDown: -0.05, PageUp: 0.2, PageDown: -0.2 }[e.key];
-  let to = null;
-  if (step !== undefined) to = P + step; else if (e.key === 'Home') to = 0; else if (e.key === 'End') to = 1;
-  if (to !== null) { e.preventDefault(); touched = true; stopNudge(); setP(to); }
-});
-
-/* rings: hover or tap to read the real order */
-const live = $('#live');
 function hideTip() { tip.classList.remove('on'); }
-function showAt(h) {
-  tip.innerHTML = orderHTML(h.e); live.textContent = tip.textContent;
-  const W = field.clientWidth, H = field.clientHeight, tw = tip.offsetWidth, th = tip.offsetHeight;
-  let x = h.x + 16, y = h.y - th - 12;
-  if (x + tw > W - 8) x = h.x - tw - 16;
-  if (x < 8) x = clamp(h.x - tw / 2, 8, W - tw - 8);
-  if (y < 8) y = Math.min(H - th - 8, h.y + 18);
-  tip.style.left = x + 'px'; tip.style.top = y + 'px'; tip.classList.add('on');
+function showTip(i) {
+  const e = barEls[i], b = RPV[i];
+  tip.innerHTML = b.tip;
+  const pr = plot.getBoundingClientRect(), hr = e.hit.getBoundingClientRect(), W = plot.clientWidth, tw = tip.offsetWidth, th = tip.offsetHeight;
+  const x = clamp(i === 0 ? hr.left - pr.left : hr.right - pr.left - tw, 0, W - tw);
+  tip.style.left = x + 'px'; tip.style.top = Math.max(-th - 8, hr.top - pr.top - th - 8) + 'px'; tip.classList.add('on');
 }
-function nearest(e) {
-  const r = field.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
-  let best = null, bd = 24 * 24;
-  for (const h of hot) { const d = (h.x - px) ** 2 + (h.y - py) ** 2; if (d < bd) { bd = d; best = h; } }
-  return best;
-}
-field.addEventListener('pointermove', e => { if (dragging || e.pointerType !== 'mouse' || pane.contains(e.target)) return; const h = nearest(e); if (h) showAt(h); else hideTip(); });
-field.addEventListener('pointerdown', e => { if (pane.contains(e.target)) return; const h = nearest(e); if (h) showAt(h); else hideTip(); });
-field.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hideTip(); });
+barEls.forEach((e, i) => {
+  e.hit.addEventListener('pointerenter', ev => { if (ev.pointerType === 'mouse') showTip(i); });
+  e.hit.addEventListener('pointerleave', ev => { if (ev.pointerType === 'mouse') hideTip(); });
+  e.hit.addEventListener('click', () => { if (tip.classList.contains('on') && tip.dataset.i === String(i)) hideTip(); else { showTip(i); tip.dataset.i = i; } });
+  e.hit.addEventListener('focus', () => showTip(i));
+  e.hit.addEventListener('blur', hideTip);
+});
+document.addEventListener('pointerdown', ev => { if (!ev.target.closest('.hit')) hideTip(); });
+sw.addEventListener('click', () => { touched = true; setOnce(!on); });
+/* the one load moment: the agent's count first, the caps hold for a beat, then each order once */
+if (reduce) setOnce(true, false);
+else { setOnce(false, false); setTimeout(() => { if (!touched) setOnce(true); }, 2800); }
+let hrz = 0;
+if (document.fonts) document.fonts.ready.then(render);
+addEventListener('resize', () => { cancelAnimationFrame(hrz); hrz = requestAnimationFrame(() => { render(); hideTip(); }); });
 
-if (ctx) {
-  layout(); setP(0);
-  introAt = performance.now(); kick();
-  /* the one load moment: the misprint shows, then the glass crosses once and the number settles */
-  if (!reduce) {
-    requestAnimationFrame(() => big.classList.add('ready'));
-    setTimeout(() => { if (!touched) stopNudge = tweenInOut(0, 1, 2400, setP); }, 2000);
-  } else { big.classList.add('ready'); setP(1); }
-  let rz = 0;
-  addEventListener('resize', () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { layout(); setP(P); hideTip(); }); });
-  if (document.fonts) document.fonts.ready.then(() => { layout(); setP(P); });
-} else { pane.hidden = true; big.classList.add('ready'); }
-
-/* the story: each line in turn, and line 1 points at its order in the field */
+/* the story: each line in turn; lines 1 and 2 print the receipt */
+const slipA = $('#slipA'), slipB = $('#slipB'), slipNote = $('#slipNote');
 $$('.story p').forEach((el, k) => {
-  const show = () => { el.classList.add('in'); if (k === 0) { focusOn = true; kick(); } };
+  const show = () => {
+    el.classList.add('in');
+    if (k === 0) slipA.classList.add('in');
+    if (k === 1) { slipB.classList.add('in'); slipNote.classList.add('in'); }
+  };
   if (reduce) show(); else setTimeout(show, 300 + k * 400);
 });
 
