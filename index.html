@@ -200,9 +200,11 @@ footer{overflow-x:clip;margin-top:clamp(72px,8vw,112px);padding:40px 0 calc(56px
 footer .body b{color:var(--paper);font-weight:700}
 footer a{display:inline-flex;align-items:center;min-height:44px}
 .foot{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
-.foot .body{flex:1 1 0;max-width:30em}
+.foot .body{flex:1 1 0;max-width:32em}
+.foot .body b{display:block;margin-bottom:4px}
+.codelead{margin-bottom:16px}
 .foot a{flex:none}
-@media (min-width:860px){.foot{flex-direction:row;align-items:center;justify-content:space-between;gap:var(--colgap)}.foot .body+.body{margin-top:0}}
+@media (min-width:860px){.foot{flex-direction:row;align-items:flex-start;justify-content:space-between;gap:var(--colgap)}.foot a{align-items:flex-start;line-height:1.6}}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 @media (max-width:720px){
@@ -235,9 +237,10 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
     <p class="small">Revenue per visitor, Nov to Dec. <span id="said"></span>November revenue <b id="nov">$144,260</b></p>
   </div>
   <div class="story">
-    <p class="body"><b>Nov 23, 2020.</b> Someone buys two things from Google's merch store for $37.</p>
+    <p class="body"><b>Nov 23, 2020.</b> Someone buys two things from Google's public demo store for $37.</p>
     <p class="body">The checkout confirmation page logs it twice, 0.03 seconds apart. The data now holds two $37 purchases.</p>
-    <p class="body">In November, 1 in 7 purchase records was a second copy like this. An AI agent counting them saw revenue per visitor fall 15% in December. Its query broke no declared rule, because nobody had written one.</p>
+    <p class="body">In November, 1 in 7 purchase records was a second copy like this. An AI agent counting them saw revenue per visitor fall 15% in December. Nothing flagged it, because nobody had written down a rule to count each order once.</p>
+    <p class="body">So I tested a way to find rules like this before anyone writes them down.</p>
   </div>
   <div class="field" id="field" role="img" aria-label="Every purchase from Nov 2020 to Jan 2021 as a dot. November has 2,054 with 284 repeats, December 2,434 with 36, January 1,204 with 15.">
     <canvas id="cv"></canvas>
@@ -246,8 +249,8 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
     <div class="tip" id="tip" aria-hidden="true"></div>
   </div>
   <div class="hint">
-    <p class="say">Drag the line back to see what the agent counted.</p>
-    <p class="small">Every dot is a purchase. Orange ones are second copies. Rings are the 30 I checked by hand. Tap one.</p>
+    <p class="say">Drag the green line left to see what the agent counted.</p>
+    <p class="small">Every dot is a purchase. Orange ones are second copies. Circled dots are the 30 I checked by hand. Tap one.</p>
   </div>
   <p class="vh" aria-live="polite" id="live"></p>
 </div></header>
@@ -255,10 +258,10 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 <main>
 <section id="why"><div class="row">
   <div class="txt">
-    <h2>Vuon's checks only catch what someone declared.</h2>
+    <h2>Vuon's checks catch what someone has declared. This rule wasn't declared yet.</h2>
     <blockquote class="h3">“It only knows the rules that have been declared”<cite>Vuon, Nov 7, in <a href="https://vuon.ai/blog/how-vuon-checks-agent-sql">Data agents still write subtly wrong SQL. Here's how Vuon checks it.</a></cite></blockquote>
-    <p class="body">Vuon's post lists events logged twice as a risk. But someone has to declare that rule for each dataset first. Until they do, the doubled order passes every check. Nothing fails, so Vuon's Autofix has nothing to start from.</p>
-    <p class="body">So I tried the missing step myself, on Google's public GA4 sample. Draft rules before reading any data. Check which ones show up in the tables. Replay the agent's old answers against them. Then let a person approve.</p>
+    <p class="body">Vuon's post lists events logged twice as a risk. The check turns on once someone declares that rule for a dataset. Until then, the doubled order passes, and Autofix has no failure to start from.</p>
+    <p class="body">I tried a step that comes before declaring. I drafted rules, checked which showed up in Google's public GA4 sample, replayed the agent's old answers, and had a person approve.</p>
   </div>
   <div class="vis">
     <div class="lane" id="lane">
@@ -272,7 +275,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
         <div class="rec" id="recA">19875 <span class="hide-s">Nov 23</span> $37</div>
         <div class="rec copy" id="recB">19875 <span class="hide-s">Nov 23</span> $37</div>
       </div>
-      <p class="small lanenote" id="laneNote" aria-live="polite">Both copies pass. Nothing fails, so nothing gets fixed.</p>
+      <p class="small lanenote" id="laneNote" aria-live="polite">Both copies pass, since no rule asks about repeats yet.</p>
     </div>
     <ol class="steps">
       <li><b>Draft rules</b><span>before reading any data</span></li>
@@ -286,8 +289,8 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 
 <section id="tool"><div class="row">
   <div class="txt">
-    <h2>8 rules drafted. One changed the answers.</h2>
-    <p class="body">These 8 were written down before any query ran. Then each one was checked against the tables and replayed against the agent's old answers. Tap a number to see which ones made it through.</p>
+    <h2>Of 8 rules I drafted, one changed the answers.</h2>
+    <p class="body">I wrote these 8 down before any query ran, then checked each against the tables and replayed the agent's old answers. Tap a number to see which made it through.</p>
     <p class="small rulebar">Each rule had its own bar, between 0.5% and 5% of rows, set before any query ran.</p>
   </div>
   <div class="vis">
@@ -324,6 +327,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
     <div class="glasscard"><p class="h3">Count each purchase once per order. GA4 can log a purchase twice when the confirmation page fires twice or reloads. Keep the first purchase for each order ID and shopper, and treat '(not set)' IDs as separate orders.</p></div>
   </div>
   <div class="vis rb">
+    <p class="body codelead">Here is the rule, ready to drop into a dbt project.</p>
     <div class="code">
       <div class="codebar"><span>The same rule as a dbt test</span><button type="button" class="act" id="copy">Copy</button></div>
 <pre id="yml">models:
@@ -337,10 +341,10 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
           config:
             where: "transaction_id not in ('(not set)', '')"</pre>
     </div>
-    <p class="small codenote">dbt-ga4 reads the order ID from event_params, a longer number that ends in the ecommerce ID (55208 is stored as 300055208). On that ID, all 311 repeats from a single shopper share one ID and the 15 shared ecommerce IDs stay apart, so the test works as written.</p>
+    <p class="small codenote">dbt-ga4 reads the order ID from event_params, a longer number that ends in the ecommerce ID (55208 is stored as 300055208). On that ID, all 311 repeats from a single shopper share one ID and the 15 shared ecommerce IDs stay apart, so the test keeps them apart as intended.</p>
   </div>
   <div class="txt rc">
-    <p class="body"><a href="https://github.com/Velir/dbt-ga4/blob/main/models/staging/recommended_events/README.md">dbt-ga4 ships a fix</a> for this. Switched on, it would have caught these repeats. It's off by default, and the team docs followed the defaults, so the rule was never declared.</p>
+    <p class="body"><a href="https://github.com/Velir/dbt-ga4/blob/main/models/staging/recommended_events/README.md">dbt-ga4 ships a fix</a> for this, off by default. Switched on, it should catch these repeats. The data docs the agent was given kept the defaults, so the rule was never declared.</p>
     <p class="body">In Google's sample the ecommerce order ID is shortened, so 15 different orders share one. The rule also matches on shopper so they stay separate. I added the shopper match after the hand check turned up one of them.</p>
   </div>
 </div></section>
@@ -357,14 +361,14 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   </div>
   <div class="txt pl">
     <details id="limits">
-      <summary>What didn't hold</summary>
+      <summary>Limits of this test</summary>
       <ul>
-        <li>The rules were drafted before reading any data. 4 of the 8 didn't reach their bar in this data.</li>
+        <li>4 of the 8 reached their bar in this data.</li>
         <li>15.5% of purchases have '(not set)' as their order ID. The agent's answers already counted those as separate orders.</li>
-        <li>Hostname is blank on every row, so I couldn't test the test-traffic rule.</li>
-        <li>Only 1 of dbt-ga4's 5 default fixes had anything to fix here.</li>
+        <li>The test-traffic rule needs hostname. This sample leaves it blank, so that rule is untested.</li>
+        <li>1 of dbt-ga4's 5 default fixes applied to this data.</li>
         <li>dbt-ga4's fix groups by order ID, and it can't read one on 883 purchases, so switched on it would fold those together.</li>
-        <li>It's Google's public sample, not a customer's warehouse.</li>
+        <li>The next step is a customer's own data, with their own declarations.</li>
       </ul>
     </details>
   </div>
@@ -372,8 +376,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 </main>
 
 <footer><div class="row foot">
-  <p class="body"><b>Shivani Jagannatham.</b> Finishing a master's in AI and business analytics at USF this December.</p>
-  <p class="body">AI/ML engineering intern at InnovateK12, before that a software engineer at Verizon.</p>
+  <p class="body"><b>Shivani Jagannatham</b>Finishing a master's in AI and business analytics at USF this December. AI/ML engineering intern at InnovateK12, before that a software engineer at Verizon.</p>
   <a href="mailto:shivanijagannatham@gmail.com">shivanijagannatham@gmail.com</a>
 </div></footer>
 
@@ -585,7 +588,7 @@ async function runLane() {
     : move(recB, [{ transform: 'translateX(0)' }, { transform: end }], 1500);
   await Promise.all([a, b]); if (id !== laneId) return;
   if (approved) { dst.classList.add('caught'); dstT.textContent = 'Checks catch it'; dstS.textContent = 'the copy stops at the rule'; laneNote.textContent = 'The copy stops at the rule. One order goes through.'; }
-  else { dstT.textContent = 'Passes'; dstS.textContent = 'nothing fails'; laneNote.textContent = 'Both copies pass. Nothing fails, so nothing gets fixed.'; }
+  else { dstT.textContent = 'Passes'; dstS.textContent = 'nothing fails'; laneNote.textContent = 'Both copies pass, since no rule asks about repeats yet.'; }
 }
 const approveBtn = $('#approve');
 approveBtn.addEventListener('click', () => {
