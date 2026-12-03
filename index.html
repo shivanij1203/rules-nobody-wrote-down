@@ -221,13 +221,13 @@ details ul{list-style:none;margin:0;padding:0 0 16px}
 details li{padding:14px 0;border-top:1px solid var(--line);color:var(--ash)}
 footer{overflow-x:clip;margin-top:clamp(72px,8vw,112px);padding:40px 0 calc(56px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
 footer .body b{color:var(--paper);font-weight:700}
-footer a{display:inline-flex;align-items:center;min-height:44px}
-.foot{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.links{display:flex;flex-wrap:wrap;gap:12px;flex:none}
+.links .act{display:inline-flex;align-items:center;text-decoration:none}
+.foot{display:flex;flex-direction:column;align-items:flex-start;gap:20px}
 .foot .body{flex:1 1 0;max-width:32em}
 .foot .body b{display:block;margin-bottom:4px}
 .codelead{margin-bottom:16px}
-.foot a{flex:none}
-@media (min-width:860px){.foot{flex-direction:row;align-items:flex-start;justify-content:space-between;gap:var(--colgap)}.foot a{align-items:flex-start;line-height:1.6}}
+@media (min-width:860px){.foot{flex-direction:row;align-items:flex-start;justify-content:space-between;gap:var(--colgap)}}
 .pt{font-variant-numeric:proportional-nums}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
@@ -408,7 +408,11 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 
 <footer><div class="row foot">
   <p class="body"><b>Shivani Jagannatham</b>Finishing a master's in AI and business analytics at USF this December. AI/ML engineering intern at InnovateK12, before that a software engineer at Verizon.</p>
-  <a href="mailto:shivanijagannatham@gmail.com">shivanijagannatham@gmail.com</a>
+  <div class="links">
+    <a class="act" href="mailto:shivanijagannatham@gmail.com" title="shivanijagannatham@gmail.com">Email</a>
+    <a class="act" href="https://shivanij1203.github.io/shivanij/" target="_blank" rel="noopener">Portfolio</a>
+    <a class="act" href="https://www.linkedin.com/in/shivani-jagannatham" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
 </div></footer>
 
 <script>
