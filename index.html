@@ -256,10 +256,9 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   <div class="mast"><span>Shivani Jagannatham</span><span>Written for Vuon</span></div>
   <h1>An AI agent said revenue per visitor fell 15%. It fell 3%.</h1>
   <div class="story">
-    <p class="body"><b>Nov 23, 2020.</b> Someone buys two things from Google's public demo store for $37.</p>
-    <p class="body">The checkout confirmation page logs it twice, 0.03 seconds apart. The data now holds two $37 purchases.</p>
-    <p class="body">In November, 1 in 7 purchase records was a second copy like this. An AI agent counting them saw revenue per visitor fall 15% in December. Nothing flagged it, because nobody had written down a rule to count each order once.</p>
-    <p class="body">So I tested a way to find rules like this before anyone writes them down.</p>
+    <p class="body">On Nov 23, 2020, someone bought two things from Google's demo store for $37. The store recorded that purchase twice, 0.03 seconds apart.</p>
+    <p class="body">This happened a lot in November. That month, 1 in 7 purchase records was a second copy, while December had very few. So when an AI agent compared the two months, November looked bigger than it really was, and revenue per visitor seemed to fall 15%. Nothing caught it, because nobody had written down a rule to count each order once.</p>
+    <p class="body">It only took one rule to get the real answer back. The interesting part is that the data could suggest that rule on its own.</p>
   </div>
   <div class="receipt" id="receipt" role="img" aria-label="Order 19875, Nov 23, 2020, 2 items, $37, printed twice, the second copy 0.03 seconds later.">
     <div class="slip" id="slipA"><span>Order 19875</span><b>Nov 23, 2020</b><b>2 items</b><span>$37</span></div>
@@ -455,6 +454,7 @@ function orderHTML(e) {
 }
 
 /* ---------- hero: what the agent counted, then each order once ---------- */
+const STORY_AT = [300, 1500, 2100], COPY_DELAY = 600; /* ms after load */
 /* revenue per visitor from the two runs: Nov 1.816 counted, 1.571 once; Dec 1.539 counted, 1.524 once */
 const RPV = [{ once: 1.571, cap: 0.245, tip: '<em>284 second copies</em>, $19,479 of November revenue' },
              { once: 1.524, cap: 0.015, tip: '<em>36 second copies</em>' }];
@@ -526,21 +526,16 @@ document.addEventListener('pointerdown', ev => { if (!ev.target.closest('.hit'))
 sw.addEventListener('click', () => { touched = true; setOnce(!on); });
 /* the one load moment: the agent's count first, the caps hold for a beat, then each order once */
 if (reduce) setOnce(true, false);
-else { setOnce(false, false); setTimeout(() => { if (!touched) setOnce(true); }, 2800); }
+else { setOnce(false, false); setTimeout(() => { if (!touched) setOnce(true); }, STORY_AT[2] + 2000); }
 let hrz = 0;
 if (document.fonts) document.fonts.ready.then(render);
 addEventListener('resize', () => { cancelAnimationFrame(hrz); hrz = requestAnimationFrame(() => { render(); hideTip(); }); });
 
-/* the story: each line in turn; lines 1 and 2 print the receipt */
+/* the story: paragraph 1 with the receipt, the copy prints 0.6 s later, then paragraphs 2 and 3 */
 const slipA = $('#slipA'), slipB = $('#slipB'), slipNote = $('#slipNote');
-$$('.story p').forEach((el, k) => {
-  const show = () => {
-    el.classList.add('in');
-    if (k === 0) slipA.classList.add('in');
-    if (k === 1) { slipB.classList.add('in'); slipNote.classList.add('in'); }
-  };
-  if (reduce) show(); else setTimeout(show, 300 + k * 400);
-});
+const at = (ms, fn) => { if (reduce) fn(); else setTimeout(fn, ms); };
+$$('.story p').forEach((el, k) => at(STORY_AT[k], () => { el.classList.add('in'); if (k === 0) slipA.classList.add('in'); }));
+at(STORY_AT[0] + COPY_DELAY, () => { slipB.classList.add('in'); slipNote.classList.add('in'); });
 
 /* ---------- why: a doubled order meets the glass ---------- */
 const lane = $('#lane'), track = $('#track'), recA = $('#recA'), recB = $('#recB'), dst = $('#dst');
