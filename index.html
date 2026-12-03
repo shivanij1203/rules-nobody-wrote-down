@@ -212,18 +212,24 @@ section{padding-top:clamp(72px,8vw,112px)}
 .av .now.off{opacity:0}
 
 /* 6. are the copies the same order */
-.chart{position:relative;height:240px;border-bottom:1px solid var(--dim);isolation:isolate}
+.chart{display:grid;row-gap:20px;isolation:isolate}
 #dgGap{overflow-x:clip}
-.chart .ax{position:absolute;bottom:-30px;font-size:14px;color:var(--ash);transform:translateX(-50%);white-space:nowrap}
-.chart .gl{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
-.dot{position:absolute;width:14px;height:14px;margin-left:-7px;padding:0;border:0;border-radius:50%;background:var(--ember);cursor:pointer;transition:transform .15s ease,opacity .25s ease}
-.dot::after{content:"";position:absolute;inset:-15px}
-.dot.diff{background:transparent;border:2px solid var(--paper)}
-.dot:hover,.dot[aria-pressed=true]{transform:scale(1.35)}
-.dot[aria-pressed=true]{box-shadow:0 0 0 3px var(--night),0 0 0 4px var(--paper)}
-.dot.off{opacity:0;transform:translateY(-12px)}
+.grow{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"lab cnt" "dots dots";align-items:center;column-gap:16px;row-gap:4px;padding-bottom:16px;border-bottom:1px solid var(--line);transition:opacity .4s ease}
+.grow.off{opacity:0}
+.glab{grid-area:lab;color:var(--paper);font-weight:600;line-height:1.3}
+.gnote{display:block;font-weight:400;font-size:var(--t-small);color:var(--ash)}
+.gcnt{grid-area:cnt;font:600 18px/1 var(--sans);font-variant-numeric:tabular-nums;color:var(--paper)}
+.gdots{grid-area:dots;display:flex;flex-wrap:wrap}
+@media (min-width:768px){.grow{grid-template-columns:minmax(7em,1fr) minmax(0,440px) 2.5ch;grid-template-areas:"lab dots cnt"}.gcnt{justify-self:end}}
+.dot{position:relative;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer}
+.dot::before{content:"";position:absolute;left:15px;top:15px;width:14px;height:14px;box-sizing:border-box;border-radius:50%;background:var(--ember);transition:transform .2s ease-out,opacity .2s ease-out}
+.dot.diff::before{background:transparent;border:2px solid var(--paper)}
+.dot:hover::before,.dot[aria-pressed=true]::before{transform:scale(1.35)}
+.dot[aria-pressed=true]::before{box-shadow:0 0 0 3px var(--night),0 0 0 4px var(--paper)}
+.dot.off::before{opacity:0;transform:scale(.3)}
+.gkey{margin:16px 0 0;font-size:var(--t-small);color:var(--ash)}
 .charttitle{font-weight:600;margin-bottom:20px}
-.out{margin-top:52px;min-height:5em;font-size:var(--t-small);color:var(--ash);max-width:52ch}
+.out{margin-top:24px;min-height:5em;font-size:var(--t-small);color:var(--ash);max-width:52ch}
 .oid{display:block;color:var(--paper);font-weight:600}
 
 /* 7. the rule */
@@ -352,7 +358,7 @@ footer .body b{color:var(--paper);font-weight:700}
 <section id="fit" class="dsec"><div class="row">
   <div class="txt">
     <h2>Where this fits with Vuon.</h2>
-    <p class="body">Vuon checks an agent's answer against the rules a team has written down. This work looks for rules the data needs that aren't written down yet.</p>
+    <p class="body">Vuon checks an agent's answer against the rules a team has written down. This work looks for rules the data needs that aren't written down yet. Vuon already <a href="https://vuon.ai/product/sql-correctness">checks for duplicate rows</a>, using what a team declares one row to be. In the standard setup for this data, that isn't declared for purchases, so this is the kind of rule this work looks for.</p>
     <blockquote class="qsmall"><p>“It only knows the rules that have been declared”</p><cite><cite><cite>Vuon, Nov 7, in <a href="https://vuon.ai/blog/how-vuon-checks-agent-sql">Data agents still write subtly wrong SQL. Here's how Vuon checks it.</a></cite></cite></blockquote>
     <p class="small">Based on Vuon's docs, not a run of Vuon.</p>
     <button type="button" class="replay" aria-label="Replay the diagram">Replay</button>
@@ -411,8 +417,9 @@ footer .body b{color:var(--paper);font-weight:700}
   </div>
   <div class="vis">
     <figure class="dg" id="dgGap">
-      <figcaption class="charttitle">How far apart the two copies landed, for the 30 orders I read</figcaption>
-      <div class="chart" id="chart" role="group" aria-label="The 30 orders I read, placed by how far apart the two copies were logged"></div>
+      <figcaption class="charttitle">How far apart the two copies were recorded, for the 30 orders I read</figcaption>
+      <div class="chart" id="chart" role="group" aria-label="The 30 orders I read, grouped by how far apart the two copies were recorded"></div>
+      <p class="gkey">Orange is the same shopper and the same order. 29 of 30.</p>
       <div class="out" id="out" aria-live="polite">Tap any dot to see the order.</div>
     </figure>
   </div>
@@ -423,7 +430,7 @@ footer .body b{color:var(--paper);font-weight:700}
     <h2>The rule.</h2>
   </div>
   <div class="vis">
-    <p class="h3 rulesent">Count each purchase once for each order number and shopper. Google Analytics can record the same purchase twice, for example when the order confirmation page loads again.</p>
+    <p class="h3 rulesent">Count each purchase once for each order number and shopper. Google Analytics can record the same purchase twice, for example when the order confirmation page loads again. Google Analytics already counts purchases this way. The raw export an agent queries keeps every copy.</p>
   </div>
 </div></section>
 
@@ -464,6 +471,10 @@ footer .body b{color:var(--paper);font-weight:700}
           <p>dbt-ga4 has a fix for this, off by default. Turned on as written, it would also merge 906 purchases that have no readable order number together. <a href="https://github.com/Velir/dbt-ga4/issues/407">I opened an issue about it</a>.</p>
         </div>
         <div class="dgrp">
+          <h3>Google Analytics</h3>
+          <p>Google Analytics <a href="https://support.google.com/analytics/answer/12313109">removes repeat purchases</a> with the same order number from the same shopper. The BigQuery export still has them, 326 repeated order numbers in this sample, and that export is what an AI agent reads. In engineering terms, the purchase event isn't idempotent, and the order number plus the shopper is the key.</p>
+        </div>
+        <div class="dgrp">
           <h3>Limits</h3>
           <ul>
             <li>4 of the 8 new rules reached their threshold.</li>
@@ -478,6 +489,8 @@ footer .body b{color:var(--paper);font-weight:700}
             <li><a href="https://vuon.ai/blog/how-vuon-checks-agent-sql">Vuon, Data agents still write subtly wrong SQL. Here's how Vuon checks it.</a> Nov 7.</li>
             <li><a href="https://github.com/Velir/dbt-ga4/blob/main/models/staging/recommended_events/README.md">dbt-ga4, recommended events README</a></li>
             <li><a href="https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset">Google, GA4 sample ecommerce dataset</a></li>
+            <li><a href="https://support.google.com/analytics/answer/12313109">Google, Minimize duplicate key events with transaction IDs</a></li>
+            <li><a href="https://vuon.ai/product/sql-correctness">Vuon, SQL correctness</a></li>
             <li>Every number on this page traces to the evidence files from this test.</li>
           </ul>
         </div>
@@ -691,32 +704,33 @@ function diagram(section, d) {
 /* ---------- 6. the 30 orders read through, how far apart the copies landed ---------- */
 const chart = $('#chart'), out = $('#out');
 const secs = e => (e[3] === 'd' ? e[2] * 86400 : e[2]);
-const byGap = EX.map((e, i) => i).sort((a, b) => secs(EX[a]) - secs(EX[b]));
-const L0 = Math.log10(0.006), L1 = Math.log10(29 * 86400 * 1.6);
+const GROUPS = [
+  { label: 'Under 0.2 seconds', test: e => e[3] === 's' && e[2] < 1 },
+  { label: '28 to 62 seconds', test: e => e[3] === 's' && e[2] >= 1 },
+  { label: '29 days', note: 'Two different shoppers, two different orders', test: e => e[3] === 'd' },
+];
 let sel = -1;
 function buildChart() {
-  const W = chart.clientWidth, x = s => 10 + (Math.log10(Math.max(s, 0.006)) - L0) / (L1 - L0) * (W - 20);
-  const stacks = new Map(); let maxK = 0;
-  const dots = byGap.map(i => { const px = x(secs(EX[i])), bin = Math.round(px / 15); const k = stacks.get(bin) || 0; stacks.set(bin, k + 1); maxK = Math.max(maxK, k); return { i, px, k }; });
-  chart.style.height = Math.max(200, (maxK + 1) * 17 + 40) + 'px';
-  const marks = [[1, 'a second'], [60, 'a minute'], [86400, 'a day']];
-  const hidden = chart.dataset.hidden === '1';
-  chart.innerHTML = marks.map(([s, t]) => `<span class="gl" style="left:${x(s)}px"></span><span class="ax" style="left:${x(s)}px">${t}</span>`).join('')
-    + dots.map(d => `<button type="button" class="dot${EX[d.i][7] === 0 ? ' diff' : ''}${hidden ? ' off' : ''}" data-i="${d.i}" aria-pressed="${d.i === sel}" aria-label="Order ${EX[d.i][0]}" style="left:${d.px}px;bottom:${8 + d.k * 17}px"></button>`).join('');
+  chart.innerHTML = GROUPS.map(g => {
+    const idx = EX.map((e, i) => i).filter(i => g.test(EX[i])).sort((a, b) => secs(EX[a]) - secs(EX[b]));
+    const dots = idx.map(i => `<button type="button" class="dot${EX[i][7] === 0 ? ' diff' : ''}" data-i="${i}" aria-pressed="false" aria-label="Order ${EX[i][0]}"></button>`).join('');
+    const note = g.note ? `<span class="gnote">${g.note}</span>` : '';
+    return `<div class="grow"><p class="glab">${g.label}${note}</p><div class="gdots">${dots}</div><b class="gcnt">${idx.length}</b></div>`;
+  }).join('');
 }
 function pick(i) { sel = i; $$('.dot', chart).forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.i === i))); out.innerHTML = orderHTML(EX[i]); }
 chart.addEventListener('click', e => { const b = e.target.closest('.dot'); if (b) pick(+b.dataset.i); });
 chart.addEventListener('pointerover', e => { const b = e.target.closest('.dot'); if (b && e.pointerType === 'mouse' && !b.classList.contains('off')) pick(+b.dataset.i); });
 buildChart();
-let crz = 0; addEventListener('resize', () => { clearTimeout(crz); crz = setTimeout(buildChart, 120); });
-/* the dots land in order of the gap, shortest first */
+/* rows fade in top to bottom, then their dots pop in one by one */
 diagram($('#proof'), {
-  reset() { chart.dataset.hidden = '1'; $$('.dot', chart).forEach(d => d.classList.add('off')); },
-  finish() { chart.dataset.hidden = ''; $$('.dot', chart).forEach(d => d.classList.remove('off')); },
+  reset() { $$('.grow', chart).forEach(r => r.classList.add('off')); $$('.dot', chart).forEach(d => d.classList.add('off')); },
+  finish() { $$('.grow, .dot', chart).forEach(el => el.classList.remove('off')); },
   async run(alive) {
-    const dots = $$('.dot', chart).sort((a, b) => parseFloat(a.style.left) - parseFloat(b.style.left));
-    for (const d of dots) { d.classList.remove('off'); if (!await pause(45, alive)) return; }
-    chart.dataset.hidden = '';
+    for (const row of $$('.grow', chart)) {
+      row.classList.remove('off'); if (!await pause(250, alive)) return;
+      for (const d of $$('.dot', row)) { d.classList.remove('off'); if (!await pause(55, alive)) return; }
+    }
   }
 });
 
