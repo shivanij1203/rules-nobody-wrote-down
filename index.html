@@ -258,6 +258,24 @@ mark.ok{color:var(--glass);box-shadow:inset 0 -2px 0 var(--glass)}
   .back::after{left:-4px;top:0;border-left:1px solid var(--glass);border-top:1px solid var(--glass);border-bottom:0;transform:rotate(45deg)}
 }
 
+/* what one pass produced here */
+.pass{margin:56px 0 0}
+.ptbl{width:100%;border-collapse:collapse}
+.ptbl th,.ptbl td{padding:12px 20px 12px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.4}
+.ptbl thead th{font:600 var(--t-small)/1.2 var(--sans);color:var(--ash);border-bottom-color:var(--dim)}
+.ptbl tbody th{font-weight:600;color:var(--paper);width:30%}
+.ptbl td{color:var(--paper)}
+.ptbl tbody tr{transition:opacity .35s ease,transform .35s var(--out)}
+.ptbl tbody tr.off{opacity:0;transform:translateY(6px)}
+.passnote{margin:20px 0 0;max-width:62ch;font-size:var(--t-small);color:var(--ash);transition:opacity .35s ease}
+.passnote.off{opacity:0}
+@media (max-width:767px){
+  .ptbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .ptbl tbody tr{display:block;padding:14px 0;border-bottom:1px solid var(--line)}
+  .ptbl tbody th,.ptbl td{display:block;width:auto;padding:4px 0 0;border:0}
+  .ptbl td::before{content:attr(data-l);display:block;font-size:var(--t-small);color:var(--ash)}
+}
+
 /* 8. details and sources */
 details{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:64px;font-size:var(--t-h3);font-weight:700;letter-spacing:-.012em}
@@ -386,9 +404,9 @@ footer .body b{color:var(--paper);font-weight:700}
       <button type="button" class="stage" data-s="0" aria-pressed="false" style="--w:1.0000"><span class="sbar"><b class="n">13</b></span><span class="slab">rules I wrote down</span></button>
       <button type="button" class="stage" data-s="1" aria-pressed="false" style="--w:0.6154"><span class="sbar"><b class="n">8</b></span><span class="slab">were new. The other 5 already come with a standard setup</span></button>
       <button type="button" class="stage" data-s="2" aria-pressed="false" style="--w:0.3077"><span class="sbar"><b class="n">4</b></span><span class="slab">actually happen in this data</span></button>
-      <button type="button" class="stage" data-s="3" aria-pressed="true" style="--w:0.0769"><span class="sbar"><b class="n">1</b></span><span class="slab">rule changes the agent's answers</span></button>
+      <button type="button" class="stage" data-s="3" aria-pressed="true" style="--w:0.0769"><span class="sbar"><b class="n">1</b></span><span class="slab">rule changes the agent's numbers</span></button>
       </div>
-      <div class="namebox" aria-live="polite"><p class="ncap" id="ncap">1 rule changes the agent's answers</p><ul class="names" id="names"><li>The same order recorded more than once</li></ul></div>
+      <div class="namebox" aria-live="polite"><p class="ncap" id="ncap">1 rule changes the agent's numbers</p><ul class="names" id="names"><li>The same order recorded more than once</li></ul></div>
     </figure>
   </div>
 </div></section>
@@ -449,6 +467,19 @@ footer .body b{color:var(--paper);font-weight:700}
       <div class="lnode">A person reviews the top rules</div>
       <div class="lnode">Approved rules become checks</div>
       <span class="back" aria-hidden="true"></span>
+    </figure>
+    <figure class="pass" id="dgPass">
+      <figcaption class="charttitle">What one pass produced here</figcaption>
+      <table class="ptbl">
+        <thead><tr><th scope="col">Rule</th><th scope="col">Share of the data</th><th scope="col">What changed in the agent's answers</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">The same order recorded more than once</th><td data-l="Share of the data">6% of purchases over three months, about 1 in 7 in November</td><td data-l="What changed in the agent's answers">9 answers moved 3% or more</td></tr>
+          <tr><th scope="row">Item totals that don't match the order total</th><td data-l="Share of the data">20% of orders over three months</td><td data-l="What changed in the agent's answers">2 answers changed by less than 1%</td></tr>
+          <tr><th scope="row">Traffic sources with placeholder labels</th><td data-l="Share of the data">13% of revenue over three months</td><td data-l="What changed in the agent's answers">Dropped 2 placeholder rows from one ranking, no numbers moved</td></tr>
+          <tr><th scope="row">Purchases with no order number</th><td data-l="Share of the data">15.5% of purchases over three months</td><td data-l="What changed in the agent's answers">No answers changed, the agent already counted these as orders</td></tr>
+        </tbody>
+      </table>
+      <p class="passnote">Rules are ranked by how many answers they change, then a person checks a sample before approving. In this data, 15 of the 326 repeated order numbers turned out to be different shoppers, the kind of thing that check is for.</p>
     </figure>
   </div>
 </div></section>
@@ -733,6 +764,27 @@ diagram($('#proof'), {
     }
   }
 });
+
+/* what one pass produced here: the rows come in one by one, with their own trigger, replayed with the loop */
+{
+  const pass = $('#dgPass'), prows = $$('tbody tr', pass), pnote = $('.passnote', pass);
+  const preset = () => { prows.forEach(r => r.classList.add('off')); pnote.classList.add('off'); };
+  const pfinish = () => { prows.forEach(r => r.classList.remove('off')); pnote.classList.remove('off'); };
+  let ptok = 0;
+  const pplay = async () => {
+    const t = ++ptok, alive = () => t === ptok; preset();
+    if (!await pause(250, alive)) return;
+    for (const r of prows) { r.classList.remove('off'); if (!await pause(220, alive)) return; }
+    pnote.classList.remove('off');
+  };
+  if (reduce || !('IntersectionObserver' in window)) pfinish();
+  else {
+    preset();
+    const pio = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { pio.disconnect(); pplay(); } }, { threshold: 0.4 });
+    pio.observe(pass);
+    $('#next .replay').addEventListener('click', pplay);
+  }
+}
 
 /* what I'd build next: the loop draws step by step, then the way back to the start */
 {
