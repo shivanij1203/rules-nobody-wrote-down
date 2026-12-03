@@ -139,13 +139,14 @@ cite{display:block;margin-top:14px;font-size:var(--t-small);font-style:normal;fo
 .zone.gate{text-align:center}
 .zone.dst{text-align:right}
 .zone.dst.caught b{color:var(--glass)}
-.track{position:relative;height:112px;margin-top:20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);isolation:isolate}
+.track{position:relative;height:150px;margin-top:20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);isolation:isolate}
 .glassbar{position:absolute;top:-1px;bottom:-1px;left:50%;width:16px;margin-left:-8px;background:var(--tint);border-left:1px solid rgba(191,224,216,.5);border-right:1px solid rgba(191,224,216,.18);z-index:2;transition:background-color .3s ease}
-.etch{position:absolute;top:50%;left:50%;writing-mode:vertical-rl;transform:translate(-50%,-50%) rotate(180deg);font-size:11px;line-height:1;white-space:nowrap;color:var(--glass);opacity:0;transition:opacity .4s ease}
+.etch{position:absolute;top:8px;left:50%;writing-mode:vertical-rl;transform:translateX(-50%) rotate(180deg);font-size:10px;line-height:1;white-space:nowrap;color:var(--glass);opacity:0;transition:opacity .4s ease}
 .lane.ruled .etch{opacity:1}
 .lane.ruled .glassbar{background:rgba(191,224,216,.16);border-left-color:var(--glass)}
-.rec{position:absolute;left:0;top:34px;padding:8px 10px;font:400 var(--t-mono)/1 var(--mono);white-space:nowrap;color:var(--paper);background:var(--night);border:1px solid var(--dim);border-radius:4px;z-index:1}
-.rec.copy{top:42px;margin-left:7px;color:var(--ember);border-color:var(--ember);background:transparent;z-index:0}
+.rec{position:absolute;left:0;top:18px;padding:8px 10px;font:400 var(--t-mono)/1 var(--mono);white-space:nowrap;color:var(--paper);background:var(--night);border:1px solid var(--dim);border-radius:4px;z-index:1}
+.rec.copy{top:56px;margin-left:10px;color:var(--ember);border-color:var(--ember);background:var(--night);z-index:0}
+.glab{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);padding:2px 6px;font-size:12px;line-height:1.2;font-weight:600;color:var(--glass);background:var(--night);border:1px solid rgba(191,224,216,.5);border-radius:3px;white-space:nowrap}
 .lanenote{margin-top:16px;min-height:1.5em}
 .steps{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 32px}
 .steps li{padding-top:14px;border-top:1px solid var(--line)}
@@ -288,24 +289,24 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 <main>
 <section id="why"><div class="row">
   <div class="txt">
-    <h2>Vuon's checks catch what someone has declared. This rule wasn't declared yet.</h2>
+    <h2>Vuon's checks work from the rules a team writes down. This helps find the ones nobody has written yet.</h2>
     <blockquote class="h3">“It only knows the rules that have been declared”<cite>Vuon, Nov 7, in <a href="https://vuon.ai/blog/how-vuon-checks-agent-sql">Data agents still write subtly wrong SQL. Here's how Vuon checks it.</a></cite></blockquote>
-    <p class="body">Vuon's post lists events logged twice as a risk. The check turns on once someone declares that rule for a dataset. Until then, the doubled order passes, and Autofix has no failure to start from.</p>
-    <p class="body">I tried a step that comes before declaring. I drafted rules, checked which showed up in Google's public GA4 sample, replayed the agent's old answers, and had a person approve.</p>
+    <p class="body">Vuon's post already names events logged twice as a risk. Once a team writes that rule down, the checks can stop the doubled order. The part I wanted to help with is getting the rule written in the first place.</p>
+    <p class="body">So I added a step before it. I drafted rules, checked which ones show up in Google's public GA4 sample, replayed the agent's earlier answers, and left the final call to a person.</p>
   </div>
   <div class="vis">
     <div class="lane" id="lane">
       <div class="zones">
         <div class="zone"><b>Agent query</b><span>counts every purchase</span></div>
         <div class="zone gate"><b>Checks</b><span id="gateSub">no rule about repeats</span></div>
-        <div class="zone dst" id="dst"><b id="dstT">Passes</b><span id="dstS">nothing fails</span></div>
+        <div class="zone dst" id="dst"><b id="dstT">Goes through</b><span id="dstS">counted twice</span></div>
       </div>
       <div class="track" id="track" aria-hidden="true">
-        <div class="glassbar"><span class="etch">count each order once</span></div>
+        <div class="glassbar"><span class="etch">count each order once</span><span class="glab">Checks</span></div>
         <div class="rec" id="recA">19875 <span class="hide-s">Nov 23</span> $37</div>
         <div class="rec copy" id="recB">19875 <span class="hide-s">Nov 23</span> $37</div>
       </div>
-      <p class="small lanenote" id="laneNote" aria-live="polite">Both copies pass, since no rule asks about repeats yet.</p>
+      <p class="small lanenote" id="laneNote" aria-live="polite">Today both copies go through. Approve the rule and the second one stops at the check.</p>
     </div>
     <ol class="steps">
       <li><b>Draft rules</b><span>before reading any data</span></li>
@@ -313,7 +314,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
       <li><b>Replay old answers</b><span>3 of 20 questions change</span><div class="tk" aria-hidden="true"></div></li>
       <li><b>A person approves</b><span>then the checks can catch it</span><button type="button" class="act glassy" id="approve">Approve the rule</button></li>
     </ol>
-    <p class="small docs">I worked from Vuon's docs for this part. I didn't run Vuon itself.</p>
+    <p class="small docs">This part is based on how Vuon's docs describe the checks, not a run of Vuon itself.</p>
   </div>
 </div></section>
 
@@ -542,19 +543,20 @@ const lane = $('#lane'), track = $('#track'), recA = $('#recA'), recB = $('#recB
 const dstT = $('#dstT'), dstS = $('#dstS'), gateSub = $('#gateSub'), laneNote = $('#laneNote');
 $('.tk').innerHTML = Array.from({ length: 20 }, (_, i) => `<i${[2, 5, 9].includes(i) ? ' class="m"' : ''}></i>`).join('');
 let approved = false, laneId = 0;
+const COPY_OFFSET = 10; /* px, the copy sits this far right of the original, as in the hero */
 async function runLane() {
   const id = ++laneId, W = track.clientWidth, rw = recA.offsetWidth, glassX = W / 2 - 8;
   dst.className = 'zone dst'; dstT.textContent = 'Checking'; dstS.textContent = '';
   for (const r of [recA, recB]) { if (r.getAnimations) r.getAnimations().forEach(a => a.cancel()); r.style.transform = 'translateX(0)'; r.style.opacity = 1; }
   await wait(300); if (id !== laneId) return;
-  const end = `translateX(${W - rw - 8}px)`;
+  const end = `translateX(${W - rw - 8 - COPY_OFFSET}px)`;
   const a = move(recA, [{ transform: 'translateX(0)' }, { transform: end }], 1500);
   const b = approved
     ? move(recB, [{ transform: 'translateX(0)' }, { transform: `translateX(${glassX - rw - 10}px)` }], 760).then(() => move(recB, [{ opacity: 1 }, { opacity: 0 }], 320))
     : move(recB, [{ transform: 'translateX(0)' }, { transform: end }], 1500);
   await Promise.all([a, b]); if (id !== laneId) return;
-  if (approved) { dst.classList.add('caught'); dstT.textContent = 'Checks catch it'; dstS.textContent = 'the copy stops at the rule'; laneNote.textContent = 'The copy stops at the rule. One order goes through.'; }
-  else { dstT.textContent = 'Passes'; dstS.textContent = 'nothing fails'; laneNote.textContent = 'Both copies pass, since no rule asks about repeats yet.'; }
+  if (approved) { dst.classList.add('caught'); dstT.textContent = 'Checks catch it'; dstS.textContent = 'the copy stops at the rule'; laneNote.textContent = 'With the rule, the second copy stops at the check.'; }
+  else { dstT.textContent = 'Goes through'; dstS.textContent = 'counted twice'; laneNote.textContent = 'Today both copies go through. Approve the rule and the second one stops at the check.'; }
 }
 const approveBtn = $('#approve');
 approveBtn.addEventListener('click', () => {
