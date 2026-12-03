@@ -23,10 +23,10 @@
   --sans:"Schibsted Grotesk Variable","Schibsted Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
   --num:"Big Shoulders Display Variable","Big Shoulders Display","Arial Narrow",ui-sans-serif,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
-  --t-numxl:clamp(112px,12.5vw,196px);--t-numl:clamp(72px,7vw,108px);
-  --t-h1:clamp(40px,4.2vw,60px);--t-h2:clamp(34px,3.6vw,52px);--t-h3:clamp(23px,2.1vw,29px);
-  --t-body:clamp(18px,1.5vw,20px);--t-small:15px;--t-mono:14px;
-  --edge:clamp(20px,7vw,112px);--colgap:clamp(40px,5vw,88px);--textw:560px;--bleedpad:32px;
+  --t-numxl:clamp(56px,5.5vw,88px);--t-numl:clamp(40px,3.4vw,56px);
+  --t-h1:clamp(28px,2.4vw,38px);--t-h2:clamp(22px,1.9vw,28px);--t-h3:clamp(18px,1.4vw,21px);
+  --t-body:clamp(16px,1.1vw,17px);--t-small:14px;--t-mono:13px;
+  --wrap:1440px;--gut:clamp(20px,4vw,56px);--colgap:clamp(32px,4.5vw,80px);
   --out:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
@@ -36,10 +36,10 @@ a{color:var(--paper);text-decoration-color:var(--dim);text-underline-offset:4px;
 a:hover{text-decoration-color:var(--glass)}
 :focus-visible{outline:2px solid var(--glass);outline-offset:3px;border-radius:4px}
 h1,h2{margin:0;font-weight:800;text-wrap:balance}
-h1{font-size:var(--t-h1);line-height:1.02;letter-spacing:-.035em}
-h2{font-size:var(--t-h2);line-height:1.04;letter-spacing:-.03em}
-.h3{font-size:var(--t-h3);line-height:1.32;font-weight:500;letter-spacing:-.012em}
-.body{color:var(--ash);max-width:31em}
+h1{font-size:var(--t-h1);line-height:1.15;letter-spacing:-.035em}
+h2{font-size:var(--t-h2);line-height:1.15;letter-spacing:-.03em}
+.h3{font-size:var(--t-h3);line-height:1.35;font-weight:500;letter-spacing:-.012em}
+.body{color:var(--ash);max-width:32em}
 .body+.body{margin-top:16px}
 .body strong{color:var(--paper);font-weight:600}
 .small{font-size:var(--t-small);line-height:1.5;color:var(--ash)}
@@ -52,26 +52,27 @@ h2{font-size:var(--t-h2);line-height:1.04;letter-spacing:-.03em}
 .act.glassy:hover{background:var(--tint)}
 .act.glassy:disabled{border-color:var(--line);color:var(--dim);background:none}
 
-/* the grid: one left edge for every line of text, visuals run out to the right edge */
-.row{display:grid;grid-template-columns:minmax(0,1fr);row-gap:40px;max-width:1680px;margin:0 auto;padding:0 20px}
+/* the grid: up to 1440px wide, text on the left five twelfths, visuals on the right seven */
+.row{display:grid;grid-template-columns:minmax(0,1fr);row-gap:40px;max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
 .txt>*+*{margin-top:24px}
-section{padding-top:clamp(112px,12vw,168px)}
+section{padding-top:clamp(72px,8vw,112px)}
 @media (min-width:1000px){
-  .row{grid-template-columns:minmax(0,var(--textw)) minmax(0,1fr);column-gap:var(--colgap);padding:0 0 0 var(--edge)}
-  .vis{padding-right:var(--bleedpad)}
-  .full{grid-column:1/-1;padding-right:var(--bleedpad)}
+  .row{grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:var(--colgap)}
+  .full{grid-column:1/-1}
+  .split{align-self:end}
+  .rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
 }
 
 /* the misprint: a duplicate printed slightly out of register */
-.mp{position:relative;display:inline-block;font-family:var(--num);font-weight:800;line-height:.84;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mp{position:relative;display:inline-block;font-family:var(--num);font-weight:800;line-height:.9;white-space:nowrap;font-variant-numeric:tabular-nums}
 .mp .g{position:absolute;left:0;top:0;color:var(--ember);transform:translate(.035em,-.03em);transition:transform .45s var(--out),opacity .45s var(--out)}
 .mp .r{position:relative}
 .mp.once .g{transform:none;opacity:0}
 
 /* hero */
-.hero .row{padding-top:22px;grid-template-areas:"mast" "h1" "num" "copy" "field" "lede";row-gap:28px}
+.hero .row{padding-top:22px;grid-template-areas:"mast" "h1" "num" "story" "field" "hint";row-gap:24px}
 .mast{grid-area:mast;display:flex;justify-content:space-between;gap:16px;font-size:var(--t-small);color:var(--ash);padding-bottom:clamp(8px,3vw,28px)}
-.hero h1{grid-area:h1;max-width:15ch}
+.hero h1{grid-area:h1;max-width:32em}
 .readout{grid-area:num}
 .readout .mp{font-size:var(--t-numxl)}
 .js .readout .mp .g{opacity:0;transform:none}
@@ -79,18 +80,22 @@ section{padding-top:clamp(112px,12vw,168px)}
 .js .readout .mp.ready.once .g{opacity:0;transform:none}
 .readout .small{margin-top:14px}
 .readout b{font-weight:600;color:var(--paper)}
-.copy{grid-area:copy}
-.lede{grid-area:lede}
-.copy .say{color:var(--paper);font-weight:600;max-width:40ch}
-.copy .small{margin-top:12px;max-width:52ch}
+.story{grid-area:story}
+.story p{color:var(--paper);max-width:32em}
+.story p+p{margin-top:16px}
+.story b{font-weight:700}
+.js .story p{opacity:0;transform:translateY(10px);transition:opacity .5s var(--out),transform .5s var(--out)}
+.js .story p.in{opacity:1;transform:none}
+.hint{grid-area:hint;align-self:start}
+.hint .say{color:var(--paper);font-weight:600}
+.hint .small{margin-top:8px;max-width:52ch}
 .field{grid-area:field;position:relative;height:420px;touch-action:pan-y;isolation:isolate}
 .field canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .field .fb{position:absolute;left:0;bottom:12px;color:var(--ash);font-size:var(--t-small)}
 .js .field .fb{display:none}
 @media (min-width:1000px){
-  .hero .row{grid-template-areas:"mast mast" "h1 field" "num field" "lede field" "copy field";grid-template-rows:auto auto auto auto 1fr;row-gap:28px}
-  .mast{padding-right:var(--bleedpad)}
-  .field{height:auto;min-height:520px;margin-top:8px;margin-right:16px}
+  .hero .row{grid-template-areas:"mast mast" "h1 h1" "num field" "story field" "hint field";grid-template-rows:auto auto auto auto 1fr;row-gap:28px}
+  .field{height:auto;min-height:480px}
 }
 .pane{position:absolute;top:0;bottom:0;left:0;width:44px;margin-left:-22px;cursor:ew-resize;touch-action:none;z-index:2;outline:none}
 .pane::before{content:"";position:absolute;top:44px;bottom:0;left:15px;width:14px;background:var(--tint);border-left:1px solid rgba(191,224,216,.6);border-right:1px solid rgba(191,224,216,.2);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
@@ -135,7 +140,7 @@ cite{display:block;margin-top:14px;font-size:var(--t-small);font-style:normal;fo
 /* the rules it drafted */
 .sieve{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-bottom:1px solid var(--line)}
 .stage{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:44px;padding:0 0 16px;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;color:var(--ash);font:500 var(--t-small)/1.3 var(--sans);text-align:left;cursor:pointer;transition:color .15s ease,border-color .2s ease}
-.stage .n{font-size:var(--t-numl);line-height:.84;color:var(--dim);transition:color .15s ease}
+.stage .n{font-size:var(--t-numl);line-height:.9;color:var(--dim);transition:color .15s ease}
 .stage:hover .n{color:var(--ash)}
 .stage[aria-pressed=true]{color:var(--paper);border-bottom-color:var(--glass)}
 .stage[aria-pressed=true] .n{color:var(--paper)}
@@ -155,7 +160,7 @@ cite{display:block;margin-top:14px;font-size:var(--t-small);font-style:normal;fo
 .mv .was s{text-decoration-color:var(--ember)}
 .mv.done .was{opacity:1}
 .ticks{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:12px}
-.ticks i{width:8px;height:22px;border-radius:1px;background:var(--line);transition:background-color .2s ease}
+.ticks i{flex:1 1 0;min-width:3px;height:22px;border-radius:1px;background:var(--line);transition:background-color .2s ease}
 .ticks i.m.done{background:var(--ember)}
 .ticks i.m.r.done{background:transparent;box-shadow:inset 0 0 0 2px var(--ember)}
 .ticks::after{content:"";flex-basis:100%;order:1}
@@ -171,7 +176,9 @@ pre{margin:0;padding:18px 16px;overflow-x:auto;font:400 13px/1.75 var(--mono);co
 @media (min-width:1000px){.ruleflow .ra{grid-column:1;grid-row:1}.ruleflow .rc{grid-column:1;grid-row:2;padding-top:16px}.ruleflow .rb{grid-column:2;grid-row:1/span 2}}
 
 /* checked by hand */
-.ledger .n{font-size:1.55em;line-height:.9;vertical-align:-.05em;color:var(--paper)}
+#proof .row{grid-template-areas:"a" "c" "l"}.pa{grid-area:a}.pc{grid-area:c}.pl{grid-area:l}
+@media (min-width:1000px){#proof .row{grid-template-areas:"a c" "l c";grid-template-rows:auto 1fr}.pl{align-self:start}}
+.ledger .n{font-size:1.25em;line-height:.9;vertical-align:-.05em;color:var(--paper)}
 .chart{position:relative;height:240px;border-bottom:1px solid var(--dim);isolation:isolate}
 .chart .ax{position:absolute;bottom:-30px;font-size:14px;color:var(--ash);transform:translateX(-50%);white-space:nowrap}
 .chart .gl{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
@@ -189,9 +196,13 @@ summary::after{content:"";flex:none;width:10px;height:10px;border-right:2px soli
 details[open] summary::after{transform:translateY(3px) rotate(-135deg)}
 details ul{list-style:none;margin:0;padding:0 0 16px}
 details li{padding:14px 0;border-top:1px solid var(--line);color:var(--ash)}
-footer{margin-top:clamp(112px,12vw,168px);padding:40px 0 calc(56px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+footer{overflow-x:clip;margin-top:clamp(72px,8vw,112px);padding:40px 0 calc(56px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
 footer .body b{color:var(--paper);font-weight:700}
-footer a{display:inline-flex;align-items:center;min-height:44px;margin-top:8px}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+.foot{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.foot .body{flex:1 1 0;max-width:30em}
+.foot a{flex:none}
+@media (min-width:860px){.foot{flex-direction:row;align-items:center;justify-content:space-between;gap:var(--colgap)}.foot .body+.body{margin-top:0}}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 @media (max-width:720px){
@@ -223,18 +234,20 @@ footer a{display:inline-flex;align-items:center;min-height:44px;margin-top:8px}
     <div class="mp" id="big"><span class="g" aria-hidden="true">−15.3%</span><span class="r">−15.3%</span></div>
     <p class="small">Revenue per visitor, Nov to Dec. <span id="said"></span>November revenue <b id="nov">$144,260</b></p>
   </div>
-  <div class="lede">
-    <p class="body">The setup is an AI agent given the team's data docs, answering 20 store questions twice, on Google's public GA4 demo store. There, 1 in 7 November purchases is the same order logged twice. Nobody declared a rule about it, so the agent's query had nothing to fail.</p>
-  </div>
-  <div class="copy">
-    <p class="say">The glass is the rule. Behind it, each order counts once. Drag it back to see what the agent counted.</p>
-    <p class="small">Each dot is a purchase. Left of the glass, orange dots reuse an order ID already logged. Rings mark the 30 orders I checked by hand. Hover or tap one.</p>
+  <div class="story">
+    <p class="body"><b>Nov 23, 2020.</b> Someone buys two things from Google's merch store for $37.</p>
+    <p class="body">The checkout confirmation page logs it twice, 0.03 seconds apart. The data now holds two $37 purchases.</p>
+    <p class="body">In November, 1 in 7 purchase records was a second copy like this. An AI agent counting them saw revenue per visitor fall 15% in December. Its query broke no declared rule, because nobody had written one.</p>
   </div>
   <div class="field" id="field" role="img" aria-label="Every purchase from Nov 2020 to Jan 2021 as a dot. November has 2,054 with 284 repeats, December 2,434 with 36, January 1,204 with 15.">
     <canvas id="cv"></canvas>
     <p class="fb">November 2,054 purchases with 284 repeats. December 2,434 with 36. January 1,204 with 15.</p>
-    <div class="pane" id="pane" role="slider" tabindex="0" aria-label="The glass. Left of it, purchases count as the agent saw them. Right of it, each order counts once." aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Every purchase counted"><span class="knob" aria-hidden="true"></span></div>
+    <div class="pane" id="pane" role="slider" tabindex="0" aria-label="The line. Left of it, purchases count as the agent saw them. Right of it, each order counts once." aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Every purchase counted"><span class="knob" aria-hidden="true"></span></div>
     <div class="tip" id="tip" aria-hidden="true"></div>
+  </div>
+  <div class="hint">
+    <p class="say">Drag the line back to see what the agent counted.</p>
+    <p class="small">Every dot is a purchase. Orange ones are second copies. Rings are the 30 I checked by hand. Tap one.</p>
   </div>
   <p class="vh" aria-live="polite" id="live"></p>
 </div></header>
@@ -242,9 +255,10 @@ footer a{display:inline-flex;align-items:center;min-height:44px;margin-top:8px}
 <main>
 <section id="why"><div class="row">
   <div class="txt">
-    <h2>The checks only stop what someone declared.</h2>
-    <blockquote class="h3">“It only knows the rules that have been declared.”<cite>Vuon, in <a href="https://vuon.ai/blog/how-vuon-checks-agent-sql">Data agents still write subtly wrong SQL</a>, Nov 7</cite></blockquote>
-    <p class="body">Vuon's own post names events logged twice as a risk. The gap is that someone has to declare that rule for each dataset first. Until then the doubled order passes the checks. Nothing fails, so Vuon's Autofix has nothing to start from. I tested what a tool could do instead, on Google's public GA4 sample. Draft rules before reading the data, check which ones show up in the tables, replay old answers against them, and wait for a person to approve.</p>
+    <h2>Vuon's checks only catch what someone declared.</h2>
+    <blockquote class="h3">“It only knows the rules that have been declared”<cite>Vuon, Nov 7, in <a href="https://vuon.ai/blog/how-vuon-checks-agent-sql">Data agents still write subtly wrong SQL. Here's how Vuon checks it.</a></cite></blockquote>
+    <p class="body">Vuon's post lists events logged twice as a risk. But someone has to declare that rule for each dataset first. Until they do, the doubled order passes every check. Nothing fails, so Vuon's Autofix has nothing to start from.</p>
+    <p class="body">So I tried the missing step myself, on Google's public GA4 sample. Draft rules before reading any data. Check which ones show up in the tables. Replay the agent's old answers against them. Then let a person approve.</p>
   </div>
   <div class="vis">
     <div class="lane" id="lane">
@@ -273,7 +287,8 @@ footer a{display:inline-flex;align-items:center;min-height:44px;margin-top:8px}
 <section id="tool"><div class="row">
   <div class="txt">
     <h2>8 rules drafted. One changed the answers.</h2>
-    <p class="body">The rules were written down before any query ran, then checked against the tables, then replayed against the agent's old answers. Tap a number to see which rules make it through.</p>
+    <p class="body">These 8 were written down before any query ran. Then each one was checked against the tables and replayed against the agent's old answers. Tap a number to see which ones made it through.</p>
+    <p class="small rulebar">Each rule had its own bar, between 0.5% and 5% of rows, set before any query ran.</p>
   </div>
   <div class="vis">
     <div class="sieve" role="group" aria-label="Filter the drafted rules">
@@ -282,14 +297,15 @@ footer a{display:inline-flex;align-items:center;min-height:44px;margin-top:8px}
       <button type="button" class="stage" data-s="3" aria-pressed="false"><span class="n">1</span>changed answers</button>
     </div>
     <ul class="rules" id="rules" aria-live="polite"></ul>
-    <p class="small rulebar">Each rule had its own bar, between 0.5% and 5% of rows, set before any query ran.</p>
   </div>
 </div></section>
 
 <section id="change"><div class="row">
   <div class="txt">
     <h2>Count each order once and three answers move.</h2>
-    <p class="body">The AI agent answered the same questions in two separate runs. These three moved the same way in both.</p>
+  </div>
+  <div class="vis split">
+    <p class="body">I ran the agent on the same questions twice. These three moved the same way both times.</p>
   </div>
   <div class="full">
     <div class="moves" id="moves">
@@ -304,7 +320,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;margin-top:8px}
 
 <section id="rule"><div class="row ruleflow">
   <div class="txt ra">
-    <h2>What it wrote on the glass.</h2>
+    <h2>The rule it wrote.</h2>
     <div class="glasscard"><p class="h3">Count each purchase once per order. GA4 can log a purchase twice when the confirmation page fires twice or reloads. Keep the first purchase for each order ID and shopper, and treat '(not set)' IDs as separate orders.</p></div>
   </div>
   <div class="vis rb">
@@ -330,22 +346,22 @@ footer a{display:inline-flex;align-items:center;min-height:44px;margin-top:8px}
 </div></section>
 
 <section id="proof"><div class="row">
-  <div class="txt">
+  <div class="txt pa">
     <h2>Checked by hand.</h2>
-    <p class="h3 ledger"><span class="n">326</span> order IDs were logged more than once. <span class="n">95.4%</span> matched on shopper, items and total. I opened 30 by hand and <span class="n">29</span> were real repeats. The copies typically landed <span class="n">0.04 s</span> apart.</p>
+    <p class="h3 ledger"><span class="n">326</span> order IDs showed up more than once. <span class="n">95.4%</span> matched on shopper, items and total. I opened 30 by hand. <span class="n">29</span> were real repeats. The copies typically landed <span class="n">0.04 s</span> apart.</p>
   </div>
-  <div class="vis">
-    <p class="charttitle">How far apart the two copies landed, for the 30 orders</p>
+  <div class="vis pc">
+    <p class="charttitle">How far apart the two copies landed, for the 30 orders I opened</p>
     <div class="chart" id="chart" role="group" aria-label="The 30 orders I checked, placed by how far apart the two copies were logged"></div>
     <div class="out" id="out" aria-live="polite">The hollow dot is one of the 15 orders that share a shortened ID. Tap any dot to see the order.</div>
   </div>
-  <div class="txt">
+  <div class="txt pl">
     <details id="limits">
       <summary>What didn't hold</summary>
       <ul>
         <li>The rules were drafted before reading any data. 4 of the 8 didn't reach their bar in this data.</li>
         <li>15.5% of purchases have '(not set)' as their order ID. The agent's answers already counted those as separate orders.</li>
-        <li>Hostname is blank on every row, so a test-traffic rule couldn't be tested.</li>
+        <li>Hostname is blank on every row, so I couldn't test the test-traffic rule.</li>
         <li>Only 1 of dbt-ga4's 5 default fixes had anything to fix here.</li>
         <li>dbt-ga4's fix groups by order ID, and it can't read one on 883 purchases, so switched on it would fold those together.</li>
         <li>It's Google's public sample, not a customer's warehouse.</li>
@@ -355,10 +371,11 @@ footer a{display:inline-flex;align-items:center;min-height:44px;margin-top:8px}
 </div></section>
 </main>
 
-<footer><div class="row"><div class="txt">
-  <p class="body"><b>Shivani Jagannatham.</b> Finishing a master's in AI and business analytics at USF this December. AI/ML engineering intern at InnovateK12, before that a software engineer at Verizon.</p>
+<footer><div class="row foot">
+  <p class="body"><b>Shivani Jagannatham.</b> Finishing a master's in AI and business analytics at USF this December.</p>
+  <p class="body">AI/ML engineering intern at InnovateK12, before that a software engineer at Verizon.</p>
   <a href="mailto:shivanijagannatham@gmail.com">shivanijagannatham@gmail.com</a>
-</div></div></footer>
+</div></footer>
 
 <script>
 (() => {
@@ -418,16 +435,20 @@ const cols = MONTHS.map(m => {
   return { ...m, rep, ring: new Map(mine.map((e, k) => [order[k], e])), m: new Map(order.map(i => [i, 0])) };
 });
 let G = null, P = 0, grow = reduce ? 1 : 0, introAt = 0, hot = [], raf = 0, passed = [false, false];
+const FOCUS = '19875'; let focusOn = false, focusPt = null, pulseAt = 0; /* the order the story is about */
+const LABEL_FONT = '500 15px "Schibsted Grotesk Variable", system-ui, sans-serif';
 const GUT = 32, HALF = 22; /* the pane is 44px wide, so its centre stays 22px inside either edge */
 
 function layout() {
   const W = field.clientWidth, H = field.clientHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
   cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const gap = W < 560 ? 14 : 28, cw = (W - GUT * 2 - gap * 2) / 3, top = 60, lab = cw > 170 ? 40 : 58, ah = H - top - lab - 4;
+  const gap = W < 560 ? 14 : 28, cw = (W - GUT * 2 - gap * 2) / 3, top = 60;
+  ctx.font = LABEL_FONT; const oneLine = ctx.measureText('Nov 2020').width + ctx.measureText('284 repeats removed').width + 16 <= cw;
+  const lab = oneLine ? 40 : 58, ah = H - top - lab - 4;
   let cell = Math.sqrt(cw * ah / 2434), per = Math.max(1, Math.floor(cw / cell));
   while (Math.ceil(2434 / per) * cell > ah) { cell *= 0.97; per = Math.max(1, Math.floor(cw / cell)); }
   const x0 = [0, 1, 2].map(i => GUT + i * (cw + gap));
-  G = { W, H, cw, cell, per, x0, end: x0.map(x => x + per * cell), base: top + ah };
+  G = { W, H, cw, cell, per, x0, end: x0.map(x => x + per * cell), base: top + ah, oneLine };
 }
 const at = (ci, i) => [G.x0[ci] + (i % G.per) * G.cell + G.cell / 2, G.base - Math.floor(i / G.per) * G.cell - G.cell / 2];
 const paneX = () => HALF + P * (G.W - HALF * 2);
@@ -445,15 +466,17 @@ function drawCol(c, ci, px) {
     c.m.set(i, m);
     if (m < 0.98) { ctx.globalAlpha = 1 - m; ctx.fillStyle = EMBER; ctx.beginPath(); ctx.arc(x, y, Math.max(1.8, cell * 0.52) * (1 - 0.7 * m), 0, 6.283); ctx.fill(); ctx.globalAlpha = 1; }
     if (c.ring.has(i)) {
-      ctx.strokeStyle = `rgba(${PAPER},${0.3 + 0.6 * (1 - m)})`; ctx.lineWidth = 1.2;
-      ctx.beginPath(); ctx.arc(x, y, Math.max(5.5, cell * 1.35), 0, 6.283); ctx.stroke();
+      const r0 = Math.max(5.5, cell * 1.35), mine = focusOn && c.ring.get(i)[0] === FOCUS;
+      if (c.ring.get(i)[0] === FOCUS) focusPt = { x, y, r: r0 };
+      ctx.strokeStyle = mine ? `rgb(${PAPER})` : `rgba(${PAPER},${0.3 + 0.6 * (1 - m)})`; ctx.lineWidth = mine ? 2 : 1.2;
+      ctx.beginPath(); ctx.arc(x, y, r0, 0, 6.283); ctx.stroke();
       hot.push({ x, y, e: c.ring.get(i) });
     }
   }
   const x0 = G.x0[ci], ly = G.base + 14, done = px >= G.end[ci];
-  ctx.font = '500 15px "Schibsted Grotesk Variable", system-ui, sans-serif'; ctx.textBaseline = 'top';
+  ctx.font = LABEL_FONT; ctx.textBaseline = 'top';
   ctx.fillStyle = `rgb(${PAPER})`; ctx.fillText(c.label, x0, ly);
-  const txt = done ? `${c.r} repeats removed` : `${c.r} repeats`, tw = ctx.measureText(txt).width, tx = G.cw > 170 ? G.end[ci] - tw : x0, ty = G.cw > 170 ? ly : ly + 20;
+  const txt = done ? `${c.r} repeats removed` : `${c.r} repeats`, tw = ctx.measureText(txt).width, tx = G.oneLine ? G.end[ci] - tw : x0, ty = G.oneLine ? ly : ly + 20;
   ctx.fillStyle = done ? '#5b615e' : EMBER; ctx.fillText(txt, tx, ty);
   return busy;
 }
@@ -464,6 +487,11 @@ function draw(now) {
   ctx.clearRect(0, 0, G.W, G.H); hot = [];
   let busy = grow < 1;
   cols.forEach((c, ci) => { busy = drawCol(c, ci, paneX()) || busy; });
+  if (focusOn && focusPt && !reduce) {
+    if (!pulseAt) pulseAt = now;
+    const k = (now - pulseAt) / 1000;
+    if (k < 1) { ctx.strokeStyle = `rgba(${PAPER},${1 - k})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(focusPt.x, focusPt.y, focusPt.r + ease(k) * 26, 0, 6.283); ctx.stroke(); busy = true; }
+  } else if (focusOn && !reduce) busy = true;
   return busy;
 }
 function loop(now) { raf = 0; if (draw(now)) raf = requestAnimationFrame(loop); }
@@ -527,12 +555,18 @@ if (ctx) {
   /* the one load moment: the misprint shows, then the glass crosses once and the number settles */
   if (!reduce) {
     requestAnimationFrame(() => big.classList.add('ready'));
-    setTimeout(() => { if (!touched) stopNudge = tweenInOut(0, 1, 2400, setP); }, 1500);
+    setTimeout(() => { if (!touched) stopNudge = tweenInOut(0, 1, 2400, setP); }, 2000);
   } else { big.classList.add('ready'); setP(1); }
   let rz = 0;
   addEventListener('resize', () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { layout(); setP(P); hideTip(); }); });
   if (document.fonts) document.fonts.ready.then(() => { layout(); setP(P); });
 } else { pane.hidden = true; big.classList.add('ready'); }
+
+/* the story: each line in turn, and line 1 points at its order in the field */
+$$('.story p').forEach((el, k) => {
+  const show = () => { el.classList.add('in'); if (k === 0) { focusOn = true; kick(); } };
+  if (reduce) show(); else setTimeout(show, 300 + k * 400);
+});
 
 /* ---------- why: a doubled order meets the glass ---------- */
 const lane = $('#lane'), track = $('#track'), recA = $('#recA'), recB = $('#recB'), dst = $('#dst');
@@ -550,7 +584,7 @@ async function runLane() {
     ? move(recB, [{ transform: 'translateX(0)' }, { transform: `translateX(${glassX - rw - 10}px)` }], 760).then(() => move(recB, [{ opacity: 1 }, { opacity: 0 }], 320))
     : move(recB, [{ transform: 'translateX(0)' }, { transform: end }], 1500);
   await Promise.all([a, b]); if (id !== laneId) return;
-  if (approved) { dst.classList.add('caught'); dstT.textContent = 'Checks catch it'; dstS.textContent = 'the copy stops at the glass'; laneNote.textContent = 'The copy stops at the glass. One order goes through.'; }
+  if (approved) { dst.classList.add('caught'); dstT.textContent = 'Checks catch it'; dstS.textContent = 'the copy stops at the rule'; laneNote.textContent = 'The copy stops at the rule. One order goes through.'; }
   else { dstT.textContent = 'Passes'; dstS.textContent = 'nothing fails'; laneNote.textContent = 'Both copies pass. Nothing fails, so nothing gets fixed.'; }
 }
 const approveBtn = $('#approve');
