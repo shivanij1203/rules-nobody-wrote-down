@@ -128,7 +128,7 @@ section{padding-top:clamp(72px,8vw,112px)}
 .dg{margin:0}
 .replay{display:inline-flex;align-items:center;min-height:44px;padding:0;margin-top:8px;font:500 var(--t-small)/1 var(--sans);color:var(--ash);background:none;border:0;text-decoration:underline;text-decoration-color:var(--dim);text-underline-offset:4px;cursor:pointer}
 .replay:hover{color:var(--paper);text-decoration-color:var(--glass)}
-.txt>.replay{margin-top:8px}
+.txt>.replay,.vis>.replay{margin-top:8px}
 @media (prefers-reduced-motion:reduce){.replay{display:none}}
 .data{font-variant-numeric:tabular-nums}
 
@@ -488,11 +488,10 @@ footer .body b{color:var(--paper);font-weight:700}
 <section id="second" class="dsec"><div class="row">
   <div class="txt">
     <h2>Same loop, second store.</h2>
-    <p class="body">TheLook is a public practice store that Looker's open-source LookML is built on. Same kind of AI agent, same steps, 10 questions, run twice. A different rule came out on top. Revenue counted cancelled and returned items, and leaving them out cut November revenue by 25%. The team docs the agent had say nothing about order status, so it had no way to know which the team wanted. By share of the data each rule looks at, it ranked fourth.</p>
-    <p class="body">TheLook is generated data, and two other flags look like quirks of how it was made. Two traffic-source columns use different labels, and there are as many purchase events as order items, not orders. Those are the kind a person rejects before a rule becomes a check. So the 25% says more about the method than about real stores.</p>
-    <button type="button" class="replay" aria-label="Replay the table">Replay</button>
+    <p class="body">TheLook is a public practice store that Looker's open-source LookML is built on. Same agent setup, 10 questions, run twice. A different rule came out on top. Revenue counted cancelled and returned items, and the team docs never said whether it should. Leaving them out cut November revenue by 25%. By share of the data each rule looks at, it ranked fourth.</p>
+    <p class="body">TheLook is generated data, so the 25% says more about the method than about real stores. Two other flags look like quirks of how it was made, the kind a person rejects before a rule becomes a check.</p>
   </div>
-  <div class="full">
+  <div class="vis">
     <figure class="pass pass2" id="dgPass2">
       <figcaption class="charttitle">What one pass produced on TheLook</figcaption>
       <table class="ptbl">
@@ -506,6 +505,7 @@ footer .body b{color:var(--paper);font-weight:700}
         </tbody>
       </table>
     </figure>
+    <button type="button" class="replay" aria-label="Replay the table">Replay</button>
   </div>
 </div></section>
 
@@ -832,7 +832,7 @@ diagram($('#proof'), {
   if (reduce || !('IntersectionObserver' in window)) show2();
   else {
     hide2();
-    const io2 = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io2.disconnect(); play2(); } }, { threshold: 0.4 });
+    const io2 = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io2.disconnect(); play2(); } }, { threshold: 0.2 });
     io2.observe(pass2);
     $('#second .replay').addEventListener('click', play2);
   }
