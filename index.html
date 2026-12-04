@@ -131,19 +131,6 @@ section{padding-top:clamp(72px,8vw,112px)}
 .data{font-variant-numeric:tabular-nums}
 
 /* 2. the two copies of order 19875 */
-.pair{width:100%;border-collapse:collapse;font:400 var(--t-mono)/1.4 var(--mono)}
-.pair th,.pair td{padding:10px 10px 10px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
-.pair thead th{font:600 var(--t-small)/1.2 var(--sans);color:var(--ash);border-bottom-color:var(--dim)}
-.pair tbody th{font:500 var(--t-small)/1.2 var(--sans);color:var(--ash);white-space:nowrap}
-.pair td{color:var(--paper);overflow-wrap:anywhere;transition:color .25s ease,opacity .3s ease}
-.pair .mk{width:5.5em;padding-right:0;font:600 var(--t-small)/1.2 var(--sans);text-align:right;white-space:nowrap;color:var(--ash)}
-.pair tr{transition:background-color .25s ease}
-.pair tr.scan{background:var(--tint)}
-.pair tr.same .mk{color:var(--ash)}
-.pair tr.ok td,.pair tr.ok .mk{color:var(--glass)}
-.pair tr.diff td,.pair tr.diff .mk{color:var(--ember)}
-.pair.gone .c2{opacity:.3;text-decoration:line-through;text-decoration-color:var(--dim)}
-.pair.gone td.c2{color:var(--ash)}
 .verdicts{display:grid;gap:10px;margin-top:20px}
 .vd{display:flex;align-items:center;gap:10px;font-weight:600;transition:opacity .35s ease,transform .35s var(--out)}
 .vd::before{content:"";flex:none;width:10px;height:10px;border-radius:50%}
@@ -288,7 +275,7 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"";flex:none;width:10px;height:10px;border-right:2px solid var(--ash);border-bottom:2px solid var(--ash);transform:translateY(-3px) rotate(45deg);transition:transform .2s var(--out)}
 details[open] summary::after{transform:translateY(3px) rotate(-135deg)}
 .dbody{display:grid;gap:36px;padding:8px 0 40px;font-size:var(--t-small);color:var(--ash)}
-@media (min-width:1000px){.dbody{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--colgap)}.dgrp:first-child{grid-column:1/-1}}
+@media (min-width:1000px){.dbody{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--colgap)}.dgrp{grid-column:1}}
 .dgrp>*+*{margin-top:12px}
 .dgrp h3{margin:0;font-size:var(--t-body);font-weight:700;color:var(--paper)}
 .dgrp p{max-width:68ch}
@@ -311,7 +298,6 @@ footer .body b{color:var(--paper);font-weight:700}
 @media (min-width:860px){.foot{flex-direction:row;align-items:flex-start;justify-content:space-between;gap:var(--colgap)}}
 .pt{font-variant-numeric:proportional-nums}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media (max-width:480px){.pair{font-size:12px}.pair .mk{width:4.6em}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
@@ -389,7 +375,6 @@ footer .body b{color:var(--paper);font-weight:700}
 .hrow span{color:var(--ash)}
 @media (max-width:560px){.hrow{grid-template-columns:minmax(0,1fr)}}
 #build .snip+.small{margin-top:12px}
-.dtbl{margin-top:8px}
 </style>
 </head>
 <body>
@@ -596,70 +581,12 @@ def rank(rules, past_queries, run):
 <section id="more"><div class="row">
   <div class="full">
     <details id="details">
-      <summary>How I checked this</summary>
+      <summary>Limits and sources</summary>
       <div class="dbody">
-        <div class="dgrp">
-          <h3>Setup</h3>
-          <p>For each store, a fresh AI agent got only the table schema, the field docs, a short team-docs file listing what the team's model already handles, and the questions. It wrote one SQL query per question without seeing any results, and I ran the agent twice. The rules were written down and frozen before any query read the data. I did each step of the loop myself, on two public stores.</p>
-        </div>
-        <div class="dgrp">
-          <h3>Rules</h3>
-          <p>I wrote 13 rules before running any query. 5 already come with dbt-ga4, a popular open-source package for this data. 8 were new. Each new rule had a threshold, from 0.5% to 5% of the data it looks at, to count as present. 4 of the 8 new rules showed up in the data, and 1 moved the agent's numbers 3% or more.</p>
-          <p>The 8 new rules were the same order recorded more than once, purchases with no order number, products with more than one name, traffic sources with placeholder labels, visits from test sites, purchases with no revenue, refunds, and item totals that don't match the order total.</p>
-        </div>
-        <div class="dgrp">
-          <h3>Answers</h3>
-          <p>The rule applied to 18 of 20 questions, 36 answers across two runs. Counting only the value each question asked for, 7 moved 3% or more, across 4 questions, 6 of them the three shown above. The seventh kept the same top row, and one country's revenue per visitor fell 18%. One more, a tie for the top December promotion, broke by a single purchase. Across all 326 repeated order numbers, the typical gap between copies was 0.04 seconds. November revenue was $144,260 with the copies and $124,781 without.</p>
-        </div>
-        <div class="dgrp">
-          <h3>dbt-ga4</h3>
-          <p>dbt-ga4, a popular open-source package for this data, has a fix for this that is off by default. The dbt snippet in What I would build assumes dbt-ga4's purchase model is turned on. It ships off by default.</p>
-        </div>
-        <div class="dgrp">
-          <h3>The two copies</h3>
-          <p>I read 30 repeated orders record by record, and 29 were the same order. In 25 the copies were saved under 0.2 seconds apart, in 4 they were 28 to 62 seconds apart, and in 1 they were two different shoppers 29 days apart. The example on the page is order 19875 from Nov 23, 2020. The agent only removed records that matched exactly, and these differ in the time.</p>
-          <table class="pair data dtbl"><thead><tr><th scope="col"><span class="vh">Field</span></th><th scope="col">Copy 1</th><th scope="col">Copy 2</th></tr></thead><tbody><tr><th scope="row">Order ID</th><td>19875</td><td>19875</td></tr><tr><th scope="row">Shopper</th><td>7653885.<wbr>7449557450</td><td>7653885.<wbr>7449557450</td></tr><tr><th scope="row">Visit</th><td>5820994744</td><td>5820994744</td></tr><tr><th scope="row">Items</th><td>2</td><td>2</td></tr><tr><th scope="row">Total</th><td>$37</td><td>$37</td></tr><tr><th scope="row">Time recorded</th><td>03:29:42.<wbr>517588</td><td>03:29:42.<wbr>552326</td></tr></tbody></table>
-        </div>
-        <div class="dgrp">
-          <h3>Vuon</h3>
-          <p>Vuon's <a href="https://vuon.ai/product/sql-correctness">duplicate-rows check</a> needs a declared row identity, and dbt-ga4's default setup doesn't declare one for purchases. <a href="https://vuon.ai/product/root-cause-fixes">Autofix</a> starts from wrong queries that monitoring groups into issues. On a customer, the ranker would need read-only warehouse access, the semantic layer and a month of the agent's SQL, and it would return a short ranked list of rules as pull requests.</p>
-        </div>
-        <div class="dgrp">
-          <h3>Google Analytics</h3>
-          <p>Google Analytics can record the same purchase twice, for example when a tag fires twice, or the order confirmation page loads again. It <a href="https://support.google.com/analytics/answer/12313109">removes these repeats</a> when they share an order number and shopper. In this sample's raw export, which is what an agent queries, every copy is still there, 326 repeated order numbers in all. In engineering terms, the purchase event isn't idempotent, and the order number plus the shopper is the key. Teams usually fix this once, after the data lands, in a model or a declaration. When neither is there, the agent guesses.</p>
-        </div>
-        <div class="dgrp">
-          <h3>Second store</h3>
-          <p>Rules are ranked by how many answers they change, then a person checks a sample before approving. In Google's GA4 sample, 15 of the 326 repeated order numbers turned out to be different shoppers, the kind of thing that check is for.</p>
-          <p>TheLook is a public practice store that Looker's open-source LookML is built on. Same agent setup, 10 questions, run twice. A different rule came out on top. Revenue counted cancelled and returned items, and the team docs never said whether it should. Leaving them out cut November revenue by 25%. By share of the data each rule looks at, it ranked fourth.</p>
-          <p>Two other flags look like quirks of how it was made, the kind a person rejects before a rule becomes a check. If the team means net revenue, this is the LookML it would add.</p>
-          <div class="snip"><div class="sniphead"><span>LookML</span><button type="button" class="copy" aria-label="Copy the LookML snippet">Copy</button></div><pre tabindex="0" aria-label="LookML snippet"><code>view: +order_items {
-  dimension: status {
-    type: string
-    sql: ${TABLE}.status ;;
-  }
-
-  measure: total_net_revenue {
-    type: sum
-    sql: ${sale_price} ;;
-    filters: [status: "-Cancelled,-Returned"]
-    value_format_name: usd
-  }
-}</code></pre></div>
-          <table class="ptbl dtbl">
-        <thead><tr><th scope="col">Rule</th><th scope="col">Share of the data</th><th scope="col">What changed in the agent's answers</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Cancelled and returned items counted as revenue</th><td data-l="Share of the data">25% of revenue</td><td data-l="What changed in the agent's answers">Every revenue answer changed, total down 25%</td></tr>
-          <tr><th scope="row">Fulfilment timestamps out of order</th><td data-l="Share of the data">19% of order items</td><td data-l="What changed in the agent's answers">Delivery time moved under 2%</td></tr>
-          <tr><th scope="row">Two traffic-source columns use different labels</th><td data-l="Share of the data">96% of signed-in sessions</td><td data-l="What changed in the agent's answers">Flagged for a person, labels don't match</td></tr>
-          <tr><th scope="row">Purchase events match the item count, not orders</th><td data-l="Share of the data">45% more purchase events than orders</td><td data-l="What changed in the agent's answers">Flagged for a person, depends on how orders link to sessions</td></tr>
-          <tr><th scope="row">Events with no user ID</th><td data-l="Share of the data">46% of events</td><td data-l="What changed in the agent's answers">No answers changed, the agent already handled it</td></tr>
-        </tbody>
-      </table>
-        </div>
         <div class="dgrp">
           <h3>Limits</h3>
           <ul>
+            <li>Rules were written and frozen before any query read the data. I read 30 repeated orders record by record, and 29 were the same order.</li>
             <li>15.5% of purchases have no usable order number, marked '(not set)'.</li>
             <li>The sample leaves the website name blank, so the test-site rule couldn't be tested.</li>
             <li>The ranker is the evaluation step only. It measures answers the agent already gave. Today each candidate rule, and each rewritten query, is written by hand from the frozen rule text. Writing those automatically is the real build.</li>
@@ -681,7 +608,6 @@ def rank(rules, past_queries, run):
             <li><a href="https://vuon.ai/product/root-cause-fixes">Vuon, Root-cause fixes</a></li>
             <li><a href="https://github.com/shivanij1203/undeclared-rules/tree/main/ranker">rank_rules.py, with the saved answers for both stores</a></li>
             <li>Every number on this page traces to the evidence files from this test.</li>
-            <li>The TheLook evidence, with the frozen rules, questions, agent prompt, agent SQL, rewrites and results, is in the same evidence folder.</li>
           </ul>
         </div>
       </div>
