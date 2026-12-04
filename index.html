@@ -350,10 +350,10 @@ footer .body b{color:var(--paper);font-weight:700}
 #dgPass{margin:0}
 
 /* what I would build: my lane, Vuon's lane, one pull request */
-.fl{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"l1 ." "fa ." "fb ." "fc l2" "fd fg" "fe fh" "ff ff";gap:28px 24px;margin:0}
+.fl{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"l1 ." "fa ." "fb l2" "fc fg" "fd fh" "ff ff";gap:28px 24px;margin:0}
 .flab{align-self:end;margin-bottom:-14px;font-size:var(--t-small);font-weight:600;transition:opacity .35s ease}
 .l1{grid-area:l1;color:var(--glass)}.l2{grid-area:l2;color:var(--ash)}
-.fa{grid-area:fa}.fb{grid-area:fb}.fc{grid-area:fc}.fd{grid-area:fd}.fe{grid-area:fe}.ff{grid-area:ff}.fg{grid-area:fg}.fh{grid-area:fh}
+.fa{grid-area:fa}.fb{grid-area:fb}.fc{grid-area:fc}.fd{grid-area:fd}.ff{grid-area:ff}.fg{grid-area:fg}.fh{grid-area:fh}
 .fn{position:relative;display:flex;align-items:center;justify-content:center;min-height:56px;padding:10px 12px;text-align:center;font-weight:600;line-height:1.25;color:var(--ash);border:1px solid var(--dim);border-radius:6px;background:var(--night);transition:opacity .4s ease}
 .fn.mine{color:var(--paper);border-color:var(--glass)}
 .fn.end{color:var(--glass);border-color:var(--glass);background:var(--tint)}
@@ -361,7 +361,7 @@ footer .body b{color:var(--paper);font-weight:700}
 .fn:not(.end)::before{content:"";position:absolute;left:50%;top:calc(100% + 20px);width:7px;height:7px;margin-left:-3.5px;border-right:1px solid var(--ash);border-bottom:1px solid var(--ash);transform:rotate(45deg);transition:opacity .4s ease}
 .fn.off,.fn.off::after,.fn.off::before,.fn.noarrow::after,.fn.noarrow::before,.flab.off{opacity:0}
 @media (min-width:1000px){
-  .fl{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-areas:"l1 l1 . . . ." "fa fb fc fd fe ff" ". . . l2 l2 ff" ". . . fg fh ff";row-gap:24px}
+  .fl{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-areas:"l1 l1 . . ." "fa fb fc fd ff" ". . l2 l2 ff" ". . fg fh ff";row-gap:24px}
   .flab{margin-bottom:-8px}
   .fn:not(.end)::after{left:100%;top:50%;width:24px;height:1px}
   .fn:not(.end)::before{left:calc(100% + 16px);top:50%;margin:-3.5px 0 0;transform:rotate(-45deg)}
@@ -512,19 +512,18 @@ footer .body b{color:var(--paper);font-weight:700}
 <section id="build" class="dsec"><div class="row">
   <div class="full phead">
     <h2>What I would build.</h2>
-    <p class="body">A ranker that runs before Autofix. Autofix starts from a wrong answer someone flagged. These answers ran without errors and looked normal.</p>
+    <p class="body">A ranker that runs before Autofix. Autofix starts from queries that fail a check. A rule nobody declared never fails one, so these answers pass and look normal.</p>
   </div>
   <div class="full">
-    <figure class="dg fl" id="dgFlow" role="img" aria-label="This work. Agent's past queries, then candidate rules, then rerun with each rule, then rank by answers moved, then a person approves, then a pull request to the semantic layer. Vuon today. A wrong answer someone flags, then Autofix, then the same pull request.">
-      <p class="flab l1">This work</p>
-      <div class="fn fa mine">Agent's past queries</div>
+    <figure class="dg fl" id="dgFlow" role="img" aria-label="Before anything fails. Answers that passed every check, then candidate rules, then rerun with each rule, then rank by answers moved, then a pull request a person approves. After a check fails. A query fails a check, then Autofix, then the same pull request.">
+      <p class="flab l1">Before anything fails</p>
+      <div class="fn fa mine">Answers that passed every check</div>
       <div class="fn fb mine">Candidate rules</div>
       <div class="fn fc mine">Rerun with each rule</div>
       <div class="fn fd mine">Rank by answers moved</div>
-      <div class="fn fe mine">A person approves</div>
-      <div class="fn ff end">Pull request to the semantic layer</div>
-      <p class="flab l2">Vuon today</p>
-      <div class="fn fg">Wrong answer someone flags</div>
+      <div class="fn ff end">Pull request a person approves</div>
+      <p class="flab l2">After a check fails</p>
+      <div class="fn fg">A query fails a check</div>
       <div class="fn fh">Autofix</div>
     </figure>
     <button type="button" class="replay" aria-label="Replay the diagram">Replay</button>
