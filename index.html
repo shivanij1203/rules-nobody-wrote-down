@@ -260,6 +260,7 @@ mark.ok{color:var(--glass);box-shadow:inset 0 -2px 0 var(--glass)}
 
 /* what one pass produced here */
 .pass{margin:56px 0 0}
+.pass2{margin:0}
 .ptbl{width:100%;border-collapse:collapse}
 .ptbl th,.ptbl td{padding:12px 20px 12px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.4}
 .ptbl thead th{font:600 var(--t-small)/1.2 var(--sans);color:var(--ash);border-bottom-color:var(--dim)}
@@ -484,6 +485,29 @@ footer .body b{color:var(--paper);font-weight:700}
   </div>
 </div></section>
 
+<section id="second" class="dsec"><div class="row">
+  <div class="txt">
+    <h2>Same loop, second store.</h2>
+    <p class="body">TheLook is a public practice store that Looker's open-source LookML is built on. Same kind of AI agent, same steps, 10 questions, run twice. A different rule came out on top. Revenue counted cancelled and returned items, and leaving them out cut November revenue by 25%. The team docs the agent had say nothing about order status, so it had no way to know. By share of the data each rule looks at, it ranked fourth.</p>
+    <p class="body">TheLook is generated data, and two other flags look like quirks of how it was made. Two traffic-source columns use different labels, and there are as many purchase events as order items, not orders. Those are the kind a person rejects before a rule becomes a check.</p>
+    <button type="button" class="replay" aria-label="Replay the table">Replay</button>
+  </div>
+  <div class="full">
+    <figure class="pass pass2" id="dgPass2">
+      <figcaption class="charttitle">What one pass produced on TheLook</figcaption>
+      <table class="ptbl">
+        <thead><tr><th scope="col">Rule</th><th scope="col">Share of the data</th><th scope="col">What changed in the agent's answers</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Cancelled and returned items counted as revenue</th><td data-l="Share of the data">25% of revenue</td><td data-l="What changed in the agent's answers">Every revenue answer changed, total down 25%</td></tr>
+          <tr><th scope="row">Fulfilment timestamps out of order</th><td data-l="Share of the data">19% of order items</td><td data-l="What changed in the agent's answers">Delivery time moved under 2%</td></tr>
+          <tr><th scope="row">Two traffic-source columns use different labels</th><td data-l="Share of the data">96% of signed-in sessions</td><td data-l="What changed in the agent's answers">Flagged for a person, labels don't match</td></tr>
+          <tr><th scope="row">Purchase events match the item count, not orders</th><td data-l="Share of the data">45% more purchase events than orders</td><td data-l="What changed in the agent's answers">Flagged for a person, depends on how orders link to sessions</td></tr>
+        </tbody>
+      </table>
+    </figure>
+  </div>
+</div></section>
+
 <section id="more"><div class="row">
   <div class="full">
     <details id="details">
@@ -522,7 +546,10 @@ footer .body b{color:var(--paper);font-weight:700}
             <li><a href="https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset">Google, GA4 sample ecommerce dataset</a></li>
             <li><a href="https://support.google.com/analytics/answer/12313109">Google, Minimize duplicate key events with transaction IDs</a></li>
             <li><a href="https://vuon.ai/product/sql-correctness">Vuon, SQL correctness</a></li>
+            <li><a href="https://console.cloud.google.com/marketplace/product/bigquery-public-data/thelook-ecommerce">Google, TheLook ecommerce dataset</a></li>
+            <li><a href="https://github.com/looker-open-source/looker-skills/tree/7d77ba7">Looker, looker-skills LookML for TheLook, commit 7d77ba7</a></li>
             <li>Every number on this page traces to the evidence files from this test.</li>
+            <li>The TheLook evidence, with the frozen rules, questions, agent prompt, agent SQL, rewrites and results, is in the same evidence folder.</li>
           </ul>
         </div>
       </div>
@@ -783,6 +810,26 @@ diagram($('#proof'), {
     const pio = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { pio.disconnect(); pplay(); } }, { threshold: 0.4 });
     pio.observe(pass);
     $('#next .replay').addEventListener('click', pplay);
+  }
+}
+
+/* what one pass produced on TheLook: the same row reveal as the table above, with its own Replay */
+{
+  const pass2 = $('#dgPass2'), rows2 = $$('tbody tr', pass2);
+  const hide2 = () => rows2.forEach(r => r.classList.add('off'));
+  const show2 = () => rows2.forEach(r => r.classList.remove('off'));
+  let tok2 = 0;
+  const play2 = async () => {
+    const t = ++tok2, alive = () => t === tok2; hide2();
+    if (!await pause(250, alive)) return;
+    for (const r of rows2) { r.classList.remove('off'); if (!await pause(220, alive)) return; }
+  };
+  if (reduce || !('IntersectionObserver' in window)) show2();
+  else {
+    hide2();
+    const io2 = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io2.disconnect(); play2(); } }, { threshold: 0.4 });
+    io2.observe(pass2);
+    $('#second .replay').addEventListener('click', play2);
   }
 }
 
