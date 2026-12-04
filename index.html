@@ -173,24 +173,6 @@ section{padding-top:clamp(72px,8vw,112px)}
 .qsmall p{color:var(--paper);font-weight:500}
 .qsmall cite{display:block;margin-top:4px;font-style:normal}
 
-/* 4. one rule out of eight */
-.stages{display:grid;gap:8px}
-.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:16px;min-height:48px;padding:0;background:none;border:0;color:var(--ash);font:500 var(--t-small)/1.3 var(--sans);text-align:left;cursor:pointer}
-.sbar{display:flex;align-items:center;height:40px;width:calc(var(--w) * 100%);min-width:36px;padding:0 10px;border-radius:4px;background:rgba(236,232,225,.16);border-left:2px solid var(--paper);transform-origin:left;transition:transform .5s var(--out),background-color .2s ease}
-.sbar .n{font-size:20px;color:var(--paper)}
-.stage:hover .slab{color:var(--paper)}
-.stage[aria-pressed=true] .slab{color:var(--paper);font-weight:600}
-.stage[aria-pressed=true] .sbar{background:rgba(191,224,216,.22);border-left-color:var(--glass)}
-.stage[data-s="3"] .sbar{background:rgba(191,224,216,.22);border-left-color:var(--glass)}
-.stage.off .sbar{transform:scaleX(0)}
-.stage .slab{transition:opacity .3s ease}
-.stage.off .slab{opacity:0}
-.namebox{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
-.ncap{font-size:var(--t-small);font-weight:600;color:var(--paper)}
-.names{list-style:none;margin:8px 0 0;padding:0;columns:2;column-gap:24px;font-size:var(--t-small);color:var(--ash)}
-.names li{padding:3px 0;break-inside:avoid}
-@media (max-width:560px){.names{columns:1}}
-
 /* 5. three answers change */
 .akey{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:var(--t-small);color:var(--ash);margin-bottom:8px}
 .akey span{display:inline-flex;align-items:center;gap:8px}
@@ -277,6 +259,28 @@ mark.ok{color:var(--glass);box-shadow:inset 0 -2px 0 var(--glass)}
   .ptbl td::before{content:attr(data-l);display:block;font-size:var(--t-small);color:var(--ash)}
 }
 
+/* two rules to declare: one card per store, the snippet a team would add */
+.dhead>*+*{margin-top:16px}
+.cards{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+@media (min-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{display:flex;flex-direction:column;gap:16px;padding:24px;border:1px solid var(--line);border-radius:6px}
+.cstore{margin:0;font-size:var(--t-small);font-weight:600;color:var(--ash)}
+.crule{color:var(--paper);max-width:28em}
+.clabel{margin-bottom:-8px}
+.snip{border:1px solid var(--line);border-radius:6px;background:var(--tint)}
+.sniphead{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 4px 0 16px;border-bottom:1px solid var(--line);font-size:var(--t-small);color:var(--ash)}
+.copy{min-height:44px;padding:0 12px;font:500 var(--t-small)/1 var(--sans);color:var(--ash);background:none;border:0;border-radius:4px;cursor:pointer;transition:color .15s ease}
+.copy:hover{color:var(--paper)}
+.copy.done{color:var(--glass)}
+.snip pre{margin:0;padding:16px;overflow-x:auto;font:400 var(--t-mono)/1.6 var(--mono);color:var(--paper);tab-size:2}
+.cnotes>*+*{margin-top:8px}
+.ceff{margin-top:auto;font-weight:600}
+.ceff .was{color:var(--ember)}
+.ceff .now{color:var(--glass)}
+.cnote{color:var(--ash)}
+#found .lookt{margin-top:32px}
+@media (min-width:1000px){#found .lookv{margin-top:32px}}
+
 /* 8. details and sources */
 details{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:64px;font-size:var(--t-h3);font-weight:700;letter-spacing:-.012em}
@@ -347,6 +351,63 @@ footer .body b{color:var(--paper);font-weight:700}
 </div></header>
 
 <main>
+<section id="declare" class="dsec"><div class="row">
+  <div class="full dhead">
+    <h2>Two rules to declare.</h2>
+    <p class="body">What a team would add to its semantic layer, from the two stores I tested.</p>
+  </div>
+  <div class="full cards">
+    <article class="card">
+      <h3 class="cstore">Google's GA4 sample</h3>
+      <p class="h3 crule">Count each purchase once per order number and shopper.</p>
+      <div class="snip"><div class="sniphead"><span>dbt semantic model</span><button type="button" class="copy" aria-label="Copy the dbt snippet">Copy</button></div><pre tabindex="0" aria-label="dbt snippet"><code>semantic_models:
+  - name: purchases
+    model: ref('stg_ga4__event_purchase')
+    defaults:
+      agg_time_dimension: event_date_dt
+    entities:
+      - name: purchase
+        type: primary
+        expr: transaction_id || '|' || user_pseudo_id
+    dimensions:
+      - name: event_date_dt
+        type: time
+        type_params:
+          time_granularity: day</code></pre></div>
+      <div class="cnotes"><p class="small">Assumes dbt-ga4's purchase model is turned on. It ships off by default.</p><p class="small">On this data the key isn't unique yet. That failure is what a uniqueness test or a duplicate-rows check would catch once the rule is declared.</p></div>
+      <p class="ceff">Revenue per visitor, Nov to Dec, goes from <span class="was">−15.3%</span> to <span class="now">−3.0%</span>.</p>
+    </article>
+    <article class="card">
+      <h3 class="cstore">TheLook</h3>
+      <p class="h3 crule">Decide whether revenue counts cancelled and returned items, then write it down.</p>
+      <p class="small clabel">If the team means net revenue</p>
+      <div class="snip"><div class="sniphead"><span>LookML</span><button type="button" class="copy" aria-label="Copy the LookML snippet">Copy</button></div><pre tabindex="0" aria-label="LookML snippet"><code>view: +order_items {
+  dimension: status {
+    type: string
+    sql: ${TABLE}.status ;;
+  }
+
+  measure: total_net_revenue {
+    type: sum
+    sql: ${sale_price} ;;
+    filters: [status: "-Cancelled,-Returned"]
+    value_format_name: usd
+  }
+}</code></pre></div>
+      <p class="ceff">November revenue goes down 25%.</p>
+    </article>
+  </div>
+  <p class="full small cnote">Written from these two stores, not tested inside Vuon.</p>
+  <p class="vh" aria-live="polite" id="copyLive"></p>
+</div></section>
+
+
+
+
+
+
+
+
 <section id="why" class="dsec"><div class="row">
   <div class="txt">
     <h2>Why the agent kept both copies.</h2>
@@ -373,7 +434,36 @@ footer .body b{color:var(--paper);font-weight:700}
     </figure>
   </div>
 </div></section>
-
+<section id="answers" class="dsec"><div class="row">
+  <div class="txt">
+    <h2>What it did to the agent's answers.</h2>
+    <p class="body">I ran the agent twice. Both runs gave the same result.</p>
+    <button type="button" class="replay" aria-label="Replay the diagram">Replay</button>
+  </div>
+  <div class="vis">
+    <figure class="dg" id="dgAns">
+      <div class="akey"><span class="kg">Agent said</span><span class="kb">Counting each order once</span></div>
+      <div class="arow" data-a="-15.3" data-b="-3.0"><p class="aq">Change in revenue per visitor, Nov to Dec</p><div class="atrack"><span class="zero"></span><span class="ghost"></span><span class="abar"></span></div><p class="av"><s class="n">−15.3%</s> <span class="n now">−3.0%</span></p></div>
+      <div class="arow" data-a="28.5" data-b="15.2"><p class="aq">November buyers who bought again</p><div class="atrack"><span class="zero"></span><span class="ghost"></span><span class="abar"></span></div><p class="av"><s class="n">28.5%</s> <span class="n now">15.2%</span></p></div>
+      <div class="arow" data-a="12.6" data-b="8.6"><p class="aq">Buyers with exactly two purchases</p><div class="atrack"><span class="zero"></span><span class="ghost"></span><span class="abar"></span></div><p class="av"><s class="n">12.6%</s> <span class="n now">8.6%</span></p></div>
+    </figure>
+  </div>
+</div></section>
+<section id="proof" class="dsec"><div class="row">
+  <div class="txt">
+    <h2>Are the two copies really the same order?</h2>
+    <p class="body">I read 30 of them record by record, and 29 were. Across all 326 repeated order numbers, the typical gap between copies was 0.04 seconds.</p>
+    <button type="button" class="replay" aria-label="Replay the diagram">Replay</button>
+  </div>
+  <div class="vis">
+    <figure class="dg" id="dgGap">
+      <figcaption class="charttitle">How far apart the two copies were recorded, for the 30 orders I read</figcaption>
+      <div class="chart" id="chart" role="group" aria-label="The 30 orders I read, grouped by how far apart the two copies were recorded"></div>
+      <p class="gkey">Orange is the same shopper and the same order. 29 of 30.</p>
+      <div class="out" id="out" aria-live="polite">Tap any dot to see the order.</div>
+    </figure>
+  </div>
+</div></section>
 <section id="fit" class="dsec"><div class="row">
   <div class="txt">
     <h2>Where this fits with Vuon.</h2>
@@ -392,71 +482,10 @@ footer .body b{color:var(--paper);font-weight:700}
     </figure>
   </div>
 </div></section>
-
-<section id="funnel" class="dsec"><div class="row">
-  <div class="txt">
-    <h2>One rule out of eight.</h2>
-    <p class="body">I wrote these rules down before running anything, then tested each one on the data.</p>
-    <button type="button" class="replay" aria-label="Replay the diagram">Replay</button>
-  </div>
-  <div class="vis">
-    <figure class="dg" id="dgFunnel">
-      <div class="stages" role="group" aria-label="Rules at each stage, tap a stage to list them">
-      <button type="button" class="stage" data-s="0" aria-pressed="false" style="--w:1.0000"><span class="sbar"><b class="n">13</b></span><span class="slab">rules I wrote down</span></button>
-      <button type="button" class="stage" data-s="1" aria-pressed="false" style="--w:0.6154"><span class="sbar"><b class="n">8</b></span><span class="slab">were new. The other 5 already come with a standard setup</span></button>
-      <button type="button" class="stage" data-s="2" aria-pressed="false" style="--w:0.3077"><span class="sbar"><b class="n">4</b></span><span class="slab">actually happen in this data</span></button>
-      <button type="button" class="stage" data-s="3" aria-pressed="true" style="--w:0.0769"><span class="sbar"><b class="n">1</b></span><span class="slab">rule moves the agent's numbers 3% or more</span></button>
-      </div>
-      <div class="namebox" aria-live="polite"><p class="ncap" id="ncap">1 rule moves the agent's numbers 3% or more</p><ul class="names" id="names"><li>The same order recorded more than once</li></ul></div>
-    </figure>
-  </div>
-</div></section>
-
-<section id="answers" class="dsec"><div class="row">
-  <div class="txt">
-    <h2>Three answers change.</h2>
-    <p class="body">I ran the agent twice. Both runs gave the same result.</p>
-    <button type="button" class="replay" aria-label="Replay the diagram">Replay</button>
-  </div>
-  <div class="vis">
-    <figure class="dg" id="dgAns">
-      <div class="akey"><span class="kg">Agent said</span><span class="kb">Counting each order once</span></div>
-      <div class="arow" data-a="-15.3" data-b="-3.0"><p class="aq">Change in revenue per visitor, Nov to Dec</p><div class="atrack"><span class="zero"></span><span class="ghost"></span><span class="abar"></span></div><p class="av"><s class="n">−15.3%</s> <span class="n now">−3.0%</span></p></div>
-      <div class="arow" data-a="28.5" data-b="15.2"><p class="aq">November buyers who bought again</p><div class="atrack"><span class="zero"></span><span class="ghost"></span><span class="abar"></span></div><p class="av"><s class="n">28.5%</s> <span class="n now">15.2%</span></p></div>
-      <div class="arow" data-a="12.6" data-b="8.6"><p class="aq">Buyers with exactly two purchases</p><div class="atrack"><span class="zero"></span><span class="ghost"></span><span class="abar"></span></div><p class="av"><s class="n">12.6%</s> <span class="n now">8.6%</span></p></div>
-    </figure>
-  </div>
-</div></section>
-
-<section id="proof" class="dsec"><div class="row">
-  <div class="txt">
-    <h2>Are the two copies really the same order?</h2>
-    <p class="body">I read 30 of them record by record, and 29 were. Across all 326 repeated order numbers, the typical gap between copies was 0.04 seconds.</p>
-    <button type="button" class="replay" aria-label="Replay the diagram">Replay</button>
-  </div>
-  <div class="vis">
-    <figure class="dg" id="dgGap">
-      <figcaption class="charttitle">How far apart the two copies were recorded, for the 30 orders I read</figcaption>
-      <div class="chart" id="chart" role="group" aria-label="The 30 orders I read, grouped by how far apart the two copies were recorded"></div>
-      <p class="gkey">Orange is the same shopper and the same order. 29 of 30.</p>
-      <div class="out" id="out" aria-live="polite">Tap any dot to see the order.</div>
-    </figure>
-  </div>
-</div></section>
-
-<section id="rule" class="dsec"><div class="row">
-  <div class="txt">
-    <h2>The rule.</h2>
-  </div>
-  <div class="vis">
-    <p class="h3 rulesent">Count each purchase once for each order number and shopper. Google Analytics can record the same purchase twice, for example when a tag fires twice, or the order confirmation page loads again. Google Analytics removes these repeats using the same rule, but in this sample's raw export, which is what an agent queries, every copy is still there.</p>
-  </div>
-</div></section>
-
 <section id="next" class="dsec"><div class="row">
   <div class="txt">
-    <h2>What I'd build next</h2>
-    <p class="body">Here I did each step myself, on one public dataset. Next is making these steps run on a team's own data.</p>
+    <h2>Running it on one customer.</h2>
+    <p class="body">Here I did each step myself, on two public stores. On a customer, it would take read-only access to the warehouse, the semantic layer, and a month of the agent's past questions and SQL. What comes out is a short ranked list of rules, each one a pull request to the semantic layer for a person to approve.</p>
     <button type="button" class="replay" aria-label="Replay the diagram">Replay</button>
   </div>
   <div class="full">
@@ -469,8 +498,15 @@ footer .body b{color:var(--paper);font-weight:700}
       <div class="lnode">Approved rules become checks</div>
       <span class="back" aria-hidden="true"></span>
     </figure>
+  </div>
+</div></section>
+<section id="found" class="dsec"><div class="row">
+  <div class="full">
+    <h2>What the loop found on two stores.</h2>
+  </div>
+  <div class="full">
     <figure class="pass" id="dgPass">
-      <figcaption class="charttitle">What one pass produced here</figcaption>
+      <figcaption class="charttitle">What one pass produced on Google's GA4 sample</figcaption>
       <table class="ptbl">
         <thead><tr><th scope="col">Rule</th><th scope="col">Share of the data</th><th scope="col">What changed in the agent's answers</th></tr></thead>
         <tbody>
@@ -482,16 +518,13 @@ footer .body b{color:var(--paper);font-weight:700}
       </table>
       <p class="passnote">Rules are ranked by how many answers they change, then a person checks a sample before approving. In this data, 15 of the 326 repeated order numbers turned out to be different shoppers, the kind of thing that check is for.</p>
     </figure>
+    <button type="button" class="replay" id="replayPass" aria-label="Replay the Google Analytics table">Replay</button>
   </div>
-</div></section>
-
-<section id="second" class="dsec"><div class="row">
-  <div class="txt">
-    <h2>Same loop, second store.</h2>
+  <div class="txt lookt">
     <p class="body">TheLook is a public practice store that Looker's open-source LookML is built on. Same agent setup, 10 questions, run twice. A different rule came out on top. Revenue counted cancelled and returned items, and the team docs never said whether it should. Leaving them out cut November revenue by 25%. By share of the data each rule looks at, it ranked fourth.</p>
     <p class="body">TheLook is generated data, so the 25% says more about the method than about real stores. Two other flags look like quirks of how it was made, the kind a person rejects before a rule becomes a check.</p>
   </div>
-  <div class="vis">
+  <div class="vis lookv">
     <figure class="pass pass2" id="dgPass2">
       <figcaption class="charttitle">What one pass produced on TheLook</figcaption>
       <table class="ptbl">
@@ -505,10 +538,9 @@ footer .body b{color:var(--paper);font-weight:700}
         </tbody>
       </table>
     </figure>
-    <button type="button" class="replay" aria-label="Replay the table">Replay</button>
+    <button type="button" class="replay" id="replayPass2" aria-label="Replay the TheLook table">Replay</button>
   </div>
 </div></section>
-
 <section id="more"><div class="row">
   <div class="full">
     <details id="details">
@@ -520,7 +552,8 @@ footer .body b{color:var(--paper);font-weight:700}
         </div>
         <div class="dgrp">
           <h3>Rules</h3>
-          <p>I wrote 13 rules before running any query. 5 already come with dbt-ga4, a popular open-source package for this data. 8 were new. Each new rule had a threshold, from 0.5% to 5% of the data it looks at, to count as present.</p>
+          <p>I wrote 13 rules before running any query. 5 already come with dbt-ga4, a popular open-source package for this data. 8 were new. Each new rule had a threshold, from 0.5% to 5% of the data it looks at, to count as present. 4 of the 8 new rules showed up in the data, and 1 moved the agent's numbers 3% or more.</p>
+          <p>The 8 new rules were the same order recorded more than once, purchases with no order number, products with more than one name, traffic sources with placeholder labels, visits from test sites, purchases with no revenue, refunds, and item totals that don't match the order total.</p>
         </div>
         <div class="dgrp">
           <h3>Answers</h3>
@@ -532,12 +565,11 @@ footer .body b{color:var(--paper);font-weight:700}
         </div>
         <div class="dgrp">
           <h3>Google Analytics</h3>
-          <p>Google Analytics <a href="https://support.google.com/analytics/answer/12313109">removes repeat purchases</a> with the same order number from the same shopper. The BigQuery export still has them, 326 repeated order numbers in this sample, and that export is what an AI agent reads. In engineering terms, the purchase event isn't idempotent, and the order number plus the shopper is the key. Teams usually fix this once, after the data lands, in a model or a declaration. When neither is there, the agent guesses.</p>
+          <p>Google Analytics can record the same purchase twice, for example when a tag fires twice, or the order confirmation page loads again. It <a href="https://support.google.com/analytics/answer/12313109">removes these repeats</a> when they share an order number and shopper. In this sample's raw export, which is what an agent queries, every copy is still there, 326 repeated order numbers in all. In engineering terms, the purchase event isn't idempotent, and the order number plus the shopper is the key. Teams usually fix this once, after the data lands, in a model or a declaration. When neither is there, the agent guesses.</p>
         </div>
         <div class="dgrp">
           <h3>Limits</h3>
           <ul>
-            <li>4 of the 8 new rules reached their threshold.</li>
             <li>15.5% of purchases have no usable order number, marked '(not set)'.</li>
             <li>The sample leaves the website name blank, so the test-site rule couldn't be tested.</li>
             <li>Google scrambled parts of this sample to keep it anonymous, so some quirks, like purchases with no order number, wouldn't show up in a normal setup. I can't tell how much of the 1 in 7 comes from that scrambling. Repeat purchase events do happen in live stores, which is why Google Analytics removes them. A team's own data is the real test.</li>
@@ -553,6 +585,8 @@ footer .body b{color:var(--paper);font-weight:700}
             <li><a href="https://vuon.ai/product/sql-correctness">Vuon, SQL correctness</a></li>
             <li><a href="https://console.cloud.google.com/marketplace/product/bigquery-public-data/thelook-ecommerce">Google, TheLook ecommerce dataset</a></li>
             <li><a href="https://github.com/looker-open-source/looker-skills/tree/7d77ba7">Looker, looker-skills LookML for TheLook, commit 7d77ba7</a></li>
+            <li><a href="https://docs.getdbt.com/docs/build/entities">dbt, Entities</a> and <a href="https://docs.getdbt.com/docs/build/semantic-models">Semantic models</a></li>
+            <li><a href="https://cloud.google.com/looker/docs/reference/param-field-filters">Looker, filters for measures</a> and <a href="https://cloud.google.com/looker/docs/filter-expressions">Looker filter expressions</a></li>
             <li>Every number on this page traces to the evidence files from this test.</li>
             <li>The TheLook evidence, with the frozen rules, questions, agent prompt, agent SQL, rewrites and results, is in the same evidence folder.</li>
           </ul>
@@ -683,6 +717,26 @@ if (document.fonts) document.fonts.ready.then(render);
 addEventListener('resize', () => { cancelAnimationFrame(hrz); hrz = requestAnimationFrame(() => { render(); hideTip(); }); });
 
 
+/* ---------- copy buttons on the two snippets ---------- */
+{
+  const copyLive = $('#copyLive');
+  $$('.snip').forEach(sn => {
+    const b = $('.copy', sn), code = $('code', sn).textContent;
+    let t = 0;
+    b.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(code);
+        b.textContent = 'Copied'; b.classList.add('done'); copyLive.textContent = 'Snippet copied.';
+      } catch (e) {
+        const r = document.createRange(); r.selectNodeContents($('code', sn));
+        const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+        b.textContent = 'Selected'; copyLive.textContent = 'Copy was blocked, the snippet is selected.';
+      }
+      clearTimeout(t); t = setTimeout(() => { b.textContent = 'Copy'; b.classList.remove('done'); }, 1600);
+    });
+  });
+}
+
 /* ---------- the diagrams: each one plays once when it scrolls into view, Replay plays it again ---------- */
 function pause(ms, alive) { return new Promise(r => setTimeout(() => r(alive()), ms)); }
 function diagram(section, d) {
@@ -727,21 +781,6 @@ function diagram(section, d) {
       for (const n of chain) { n.classList.remove('off'); if (!await pause(320, alive)) return; n.classList.remove('noarrow'); if (!await pause(160, alive)) return; }
       if (!await pause(500, alive)) return; found.classList.remove('off');
       if (!await pause(450, alive)) return; flow.classList.add('fed');
-    }
-  });
-}
-
-/* 4. one rule out of eight: 13 written down, 8 new, 4 in this data, 1 changes answers */
-{
-  const LISTS = [["Records that are exact copies","Visit IDs that only work paired with the shopper","Dates in universal time, not the store's time","Revenue in local currency vs US dollars","Purchases not tied to a visit","The same order recorded more than once","Purchases with no order number","Products with more than one name","Traffic sources with placeholder labels","Visits from test sites","Purchases with no revenue","Refunds","Item totals that don't match the order total"],["The same order recorded more than once","Purchases with no order number","Products with more than one name","Traffic sources with placeholder labels","Visits from test sites","Purchases with no revenue","Refunds","Item totals that don't match the order total"],["The same order recorded more than once","Purchases with no order number","Traffic sources with placeholder labels","Item totals that don't match the order total"],["The same order recorded more than once"]];
-  const stages = $$('#dgFunnel .stage'), names = $('#names'), ncap = $('#ncap');
-  const pick = i => { stages.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i))); ncap.textContent = stages[i].textContent.trim().replace(/^(\d+)/, '$1 '); names.innerHTML = LISTS[i].map(n => `<li>${n}</li>`).join(''); };
-  stages.forEach((b, i) => { b.addEventListener('click', () => pick(i)); b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !b.classList.contains('off')) pick(i); }); });
-  diagram($('#funnel'), {
-    reset() { stages.forEach(b => b.classList.add('off')); names.parentNode.style.opacity = 0; },
-    finish() { stages.forEach(b => b.classList.remove('off')); names.parentNode.style.opacity = 1; pick(3); },
-    async run(alive) {
-      for (const [i, b] of stages.entries()) { b.classList.remove('off'); pick(i); names.parentNode.style.opacity = 1; if (!await pause(620, alive)) return; }
     }
   });
 }
@@ -814,7 +853,7 @@ diagram($('#proof'), {
     preset();
     const pio = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { pio.disconnect(); pplay(); } }, { threshold: 0.4 });
     pio.observe(pass);
-    $('#next .replay').addEventListener('click', pplay);
+    $('#replayPass').addEventListener('click', pplay);
   }
 }
 
@@ -834,7 +873,7 @@ diagram($('#proof'), {
     hide2();
     const io2 = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io2.disconnect(); play2(); } }, { threshold: 0.2 });
     io2.observe(pass2);
-    $('#second .replay').addEventListener('click', play2);
+    $('#replayPass2').addEventListener('click', play2);
   }
 }
 
