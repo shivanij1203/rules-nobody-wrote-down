@@ -449,7 +449,7 @@ footer .body b{color:var(--paper);font-weight:700}
     <h2>The rule.</h2>
   </div>
   <div class="vis">
-    <p class="h3 rulesent">Count each purchase once for each order number and shopper. Google Analytics can record the same purchase twice, for example when a tag fires twice, or the order confirmation page loads again. Google Analytics removes these repeats using the same rule, but the raw export an agent queries keeps every copy.</p>
+    <p class="h3 rulesent">Count each purchase once for each order number and shopper. Google Analytics can record the same purchase twice, for example when a tag fires twice, or the order confirmation page loads again. Google Analytics removes these repeats using the same rule, but in this sample's raw export, which is what an agent queries, every copy is still there.</p>
   </div>
 </div></section>
 
@@ -532,7 +532,7 @@ footer .body b{color:var(--paper);font-weight:700}
         </div>
         <div class="dgrp">
           <h3>Google Analytics</h3>
-          <p>Google Analytics <a href="https://support.google.com/analytics/answer/12313109">removes repeat purchases</a> with the same order number from the same shopper. The BigQuery export still has them, 326 repeated order numbers in this sample, and that export is what an AI agent reads. In engineering terms, the purchase event isn't idempotent, and the order number plus the shopper is the key.</p>
+          <p>Google Analytics <a href="https://support.google.com/analytics/answer/12313109">removes repeat purchases</a> with the same order number from the same shopper. The BigQuery export still has them, 326 repeated order numbers in this sample, and that export is what an AI agent reads. In engineering terms, the purchase event isn't idempotent, and the order number plus the shopper is the key. Teams usually fix this once, after the data lands, in a model or a declaration. When neither is there, the agent guesses.</p>
         </div>
         <div class="dgrp">
           <h3>Limits</h3>
