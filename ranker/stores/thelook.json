@@ -1,0 +1,750 @@
+{
+ "store": "TheLook public ecommerce data (generated), read as of 2026-12-04",
+ "answers": {
+  "T01": [
+   "revenue_nov_2026",
+   "total_revenue_nov_2026"
+  ],
+  "T02": [
+   "revenue_oct_2026",
+   "revenue"
+  ],
+  "T03": [
+   "avg_order_value_nov_2026"
+  ],
+  "T04": [
+   "returned_share_sep_2026",
+   "returned_order_share_sep_2026"
+  ],
+  "T05": [
+   "revenue_nov_2026",
+   "revenue"
+  ],
+  "T06": [
+   "avg_days_order_to_delivery"
+  ],
+  "T07": [
+   "session_conversion_rate_nov_2026"
+  ],
+  "T08": [
+   "new_customers_oct_2026"
+  ],
+  "T09": [
+   "mean_items_per_order",
+   "median_items_per_order"
+  ],
+  "T10": [
+   "repeat_purchase_rate",
+   "repeat_purchase_rate_sep_2026_buyers"
+  ]
+ },
+ "rules": {
+  "D8": {
+   "name": "Two traffic-source columns use different labels",
+   "share": 96.47,
+   "share_label": "96% of signed-in sessions"
+  },
+  "D7": {
+   "name": "Events with no user ID",
+   "share": 46.49,
+   "share_label": "46% of events"
+  },
+  "D9": {
+   "name": "Purchase events match the item count, not orders",
+   "share": 44.59,
+   "share_label": "45% more purchase events than orders"
+  },
+  "D1": {
+   "name": "Cancelled and returned items counted as revenue",
+   "share": 25.14,
+   "share_label": "25% of revenue"
+  },
+  "D5": {
+   "name": "Fulfilment timestamps out of order",
+   "share": 19.48,
+   "share_label": "19% of order items"
+  }
+ },
+ "originals": {
+  "run1__T01": [
+   {
+    "revenue_nov_2026": "657083.47"
+   }
+  ],
+  "run1__T02": [
+   {
+    "acquisition_source": "Search",
+    "revenue_oct_2026": "322181.36",
+    "share_of_revenue": "0.6825"
+   },
+   {
+    "acquisition_source": "Organic",
+    "revenue_oct_2026": "71850.23",
+    "share_of_revenue": "0.1522"
+   },
+   {
+    "acquisition_source": "Facebook",
+    "revenue_oct_2026": "34235.3",
+    "share_of_revenue": "0.0725"
+   },
+   {
+    "acquisition_source": "Email",
+    "revenue_oct_2026": "25866.36",
+    "share_of_revenue": "0.0548"
+   },
+   {
+    "acquisition_source": "Display",
+    "revenue_oct_2026": "17902.09",
+    "share_of_revenue": "0.0379"
+   }
+  ],
+  "run1__T03": [
+   {
+    "avg_order_value_nov_2026": "86.68",
+    "orders": "7581",
+    "revenue": "657083.47"
+   }
+  ],
+  "run1__T04": [
+   {
+    "orders": "4552",
+    "returned_orders": "461",
+    "returned_share_sep_2026": "0.1013"
+   }
+  ],
+  "run1__T05": [
+   {
+    "product_category": "Outerwear & Coats",
+    "revenue_nov_2026": "82113.76",
+    "share_of_revenue": "0.125"
+   },
+   {
+    "product_category": "Jeans",
+    "revenue_nov_2026": "79232.16",
+    "share_of_revenue": "0.1206"
+   },
+   {
+    "product_category": "Sweaters",
+    "revenue_nov_2026": "52324.11",
+    "share_of_revenue": "0.0796"
+   },
+   {
+    "product_category": "Fashion Hoodies & Sweatshirts",
+    "revenue_nov_2026": "39240.87",
+    "share_of_revenue": "0.0597"
+   },
+   {
+    "product_category": "Suits & Sport Coats",
+    "revenue_nov_2026": "39067.76",
+    "share_of_revenue": "0.0595"
+   },
+   {
+    "product_category": "Swim",
+    "revenue_nov_2026": "37007.02",
+    "share_of_revenue": "0.0563"
+   },
+   {
+    "product_category": "Sleep & Lounge",
+    "revenue_nov_2026": "35631.38",
+    "share_of_revenue": "0.0542"
+   },
+   {
+    "product_category": "Tops & Tees",
+    "revenue_nov_2026": "31786.19",
+    "share_of_revenue": "0.0484"
+   },
+   {
+    "product_category": "Active",
+    "revenue_nov_2026": "29639.41",
+    "share_of_revenue": "0.0451"
+   },
+   {
+    "product_category": "Intimates",
+    "revenue_nov_2026": "29481.49",
+    "share_of_revenue": "0.0449"
+   },
+   {
+    "product_category": "Shorts",
+    "revenue_nov_2026": "28487.13",
+    "share_of_revenue": "0.0434"
+   },
+   {
+    "product_category": "Pants",
+    "revenue_nov_2026": "26538.04",
+    "share_of_revenue": "0.0404"
+   },
+   {
+    "product_category": "Accessories",
+    "revenue_nov_2026": "24279.47",
+    "share_of_revenue": "0.037"
+   },
+   {
+    "product_category": "Dresses",
+    "revenue_nov_2026": "22940.76",
+    "share_of_revenue": "0.0349"
+   },
+   {
+    "product_category": "Maternity",
+    "revenue_nov_2026": "17220.33",
+    "share_of_revenue": "0.0262"
+   },
+   {
+    "product_category": "Blazers & Jackets",
+    "revenue_nov_2026": "16751.74",
+    "share_of_revenue": "0.0255"
+   },
+   {
+    "product_category": "Plus",
+    "revenue_nov_2026": "11944.28",
+    "share_of_revenue": "0.0182"
+   },
+   {
+    "product_category": "Underwear",
+    "revenue_nov_2026": "10854.46",
+    "share_of_revenue": "0.0165"
+   },
+   {
+    "product_category": "Pants & Capris",
+    "revenue_nov_2026": "9907.99",
+    "share_of_revenue": "0.0151"
+   },
+   {
+    "product_category": "Socks",
+    "revenue_nov_2026": "7661.37",
+    "share_of_revenue": "0.0117"
+   },
+   {
+    "product_category": "Skirts",
+    "revenue_nov_2026": "6849.78",
+    "share_of_revenue": "0.0104"
+   },
+   {
+    "product_category": "Suits",
+    "revenue_nov_2026": "6475.15",
+    "share_of_revenue": "0.0099"
+   },
+   {
+    "product_category": "Leggings",
+    "revenue_nov_2026": "4350.76",
+    "share_of_revenue": "0.0066"
+   },
+   {
+    "product_category": "Socks & Hosiery",
+    "revenue_nov_2026": "4182.43",
+    "share_of_revenue": "0.0064"
+   },
+   {
+    "product_category": "Jumpsuits & Rompers",
+    "revenue_nov_2026": "2409.71",
+    "share_of_revenue": "0.0037"
+   },
+   {
+    "product_category": "Clothing Sets",
+    "revenue_nov_2026": "705.92",
+    "share_of_revenue": "0.0011"
+   }
+  ],
+  "run1__T06": [
+   {
+    "avg_days_order_to_delivery": "4.06",
+    "delivered_orders": "1921"
+   }
+  ],
+  "run1__T07": [
+   {
+    "purchasing_sessions": "10840",
+    "session_conversion_rate_nov_2026": "0.6725",
+    "sessions": "16120"
+   }
+  ],
+  "run1__T08": [
+   {
+    "new_customers_oct_2026": "2739"
+   }
+  ],
+  "run1__T09": [
+   {
+    "mean_items_per_order": "1.44",
+    "median_items_per_order": "1.0",
+    "orders": "17554"
+   }
+  ],
+  "run1__T10": [
+   {
+    "repeat_customers": "896",
+    "repeat_purchase_rate": "0.2062",
+    "sep_2026_customers": "4346"
+   }
+  ],
+  "run2__T01": [
+   {
+    "total_revenue_nov_2026": "649294.62"
+   }
+  ],
+  "run2__T02": [
+   {
+    "revenue": "322181.36",
+    "revenue_rank": "1",
+    "traffic_source": "Search"
+   },
+   {
+    "revenue": "71850.23",
+    "revenue_rank": "2",
+    "traffic_source": "Organic"
+   },
+   {
+    "revenue": "34235.3",
+    "revenue_rank": "3",
+    "traffic_source": "Facebook"
+   },
+   {
+    "revenue": "25866.36",
+    "revenue_rank": "4",
+    "traffic_source": "Email"
+   },
+   {
+    "revenue": "17902.09",
+    "revenue_rank": "5",
+    "traffic_source": "Display"
+   }
+  ],
+  "run2__T03": [
+   {
+    "avg_order_value_nov_2026": "85.79"
+   }
+  ],
+  "run2__T04": [
+   {
+    "returned_order_share_sep_2026": "0.1013"
+   }
+  ],
+  "run2__T05": [
+   {
+    "category": "Outerwear & Coats",
+    "revenue": "81722.76",
+    "revenue_rank": "1"
+   },
+   {
+    "category": "Jeans",
+    "revenue": "78257.46",
+    "revenue_rank": "2"
+   },
+   {
+    "category": "Sweaters",
+    "revenue": "51298.12",
+    "revenue_rank": "3"
+   },
+   {
+    "category": "Fashion Hoodies & Sweatshirts",
+    "revenue": "38829.13",
+    "revenue_rank": "4"
+   },
+   {
+    "category": "Suits & Sport Coats",
+    "revenue": "38114.32",
+    "revenue_rank": "5"
+   },
+   {
+    "category": "Swim",
+    "revenue": "36449.75",
+    "revenue_rank": "6"
+   },
+   {
+    "category": "Sleep & Lounge",
+    "revenue": "35217.91",
+    "revenue_rank": "7"
+   },
+   {
+    "category": "Tops & Tees",
+    "revenue": "31496.8",
+    "revenue_rank": "8"
+   },
+   {
+    "category": "Active",
+    "revenue": "29415.98",
+    "revenue_rank": "9"
+   },
+   {
+    "category": "Intimates",
+    "revenue": "29267.05",
+    "revenue_rank": "10"
+   }
+  ],
+  "run2__T06": [
+   {
+    "avg_days_order_to_delivery": "4.06",
+    "delivered_orders": "1921"
+   }
+  ],
+  "run2__T07": [
+   {
+    "purchase_sessions": "10840",
+    "session_conversion_rate_nov_2026": "0.6725",
+    "sessions": "16120"
+   }
+  ],
+  "run2__T08": [
+   {
+    "new_customers_oct_2026": "2739"
+   }
+  ],
+  "run2__T09": [
+   {
+    "mean_items_per_order": "1.44",
+    "median_items_per_order": "1.0",
+    "orders": "17541"
+   }
+  ],
+  "run2__T10": [
+   {
+    "repeat_customers": "896",
+    "repeat_purchase_rate_sep_2026_buyers": "0.2062",
+    "september_customers": "4346"
+   }
+  ]
+ },
+ "rewrites": {
+  "run1__T01__D1": [
+   {
+    "revenue_nov_2026": "492804.33"
+   }
+  ],
+  "run1__T02__D1": [
+   {
+    "acquisition_source": "Search",
+    "revenue_oct_2026": "238084.93",
+    "share_of_revenue": "0.6817"
+   },
+   {
+    "acquisition_source": "Organic",
+    "revenue_oct_2026": "56322.6",
+    "share_of_revenue": "0.1613"
+   },
+   {
+    "acquisition_source": "Facebook",
+    "revenue_oct_2026": "24044.64",
+    "share_of_revenue": "0.0689"
+   },
+   {
+    "acquisition_source": "Email",
+    "revenue_oct_2026": "18501.28",
+    "share_of_revenue": "0.053"
+   },
+   {
+    "acquisition_source": "Display",
+    "revenue_oct_2026": "12274.31",
+    "share_of_revenue": "0.0351"
+   }
+  ],
+  "run1__T03__D1": [
+   {
+    "avg_order_value_nov_2026": "65.01",
+    "orders": "7581",
+    "revenue": "492804.33"
+   }
+  ],
+  "run1__T05__D1": [
+   {
+    "product_category": "Outerwear & Coats",
+    "revenue_nov_2026": "62397.79",
+    "share_of_revenue": "0.1266"
+   },
+   {
+    "product_category": "Jeans",
+    "revenue_nov_2026": "62025.07",
+    "share_of_revenue": "0.1259"
+   },
+   {
+    "product_category": "Sweaters",
+    "revenue_nov_2026": "39943.77",
+    "share_of_revenue": "0.0811"
+   },
+   {
+    "product_category": "Fashion Hoodies & Sweatshirts",
+    "revenue_nov_2026": "29328.51",
+    "share_of_revenue": "0.0595"
+   },
+   {
+    "product_category": "Swim",
+    "revenue_nov_2026": "28129.98",
+    "share_of_revenue": "0.0571"
+   },
+   {
+    "product_category": "Suits & Sport Coats",
+    "revenue_nov_2026": "27795.73",
+    "share_of_revenue": "0.0564"
+   },
+   {
+    "product_category": "Sleep & Lounge",
+    "revenue_nov_2026": "27420.21",
+    "share_of_revenue": "0.0556"
+   },
+   {
+    "product_category": "Tops & Tees",
+    "revenue_nov_2026": "22343.27",
+    "share_of_revenue": "0.0453"
+   },
+   {
+    "product_category": "Intimates",
+    "revenue_nov_2026": "21456.56",
+    "share_of_revenue": "0.0435"
+   },
+   {
+    "product_category": "Active",
+    "revenue_nov_2026": "21335.45",
+    "share_of_revenue": "0.0433"
+   },
+   {
+    "product_category": "Shorts",
+    "revenue_nov_2026": "21217.68",
+    "share_of_revenue": "0.0431"
+   },
+   {
+    "product_category": "Pants",
+    "revenue_nov_2026": "19449.81",
+    "share_of_revenue": "0.0395"
+   },
+   {
+    "product_category": "Accessories",
+    "revenue_nov_2026": "18773.13",
+    "share_of_revenue": "0.0381"
+   },
+   {
+    "product_category": "Dresses",
+    "revenue_nov_2026": "17830.62",
+    "share_of_revenue": "0.0362"
+   },
+   {
+    "product_category": "Maternity",
+    "revenue_nov_2026": "12626.78",
+    "share_of_revenue": "0.0256"
+   },
+   {
+    "product_category": "Blazers & Jackets",
+    "revenue_nov_2026": "12023.74",
+    "share_of_revenue": "0.0244"
+   },
+   {
+    "product_category": "Plus",
+    "revenue_nov_2026": "8302.66",
+    "share_of_revenue": "0.0168"
+   },
+   {
+    "product_category": "Underwear",
+    "revenue_nov_2026": "8149.06",
+    "share_of_revenue": "0.0165"
+   },
+   {
+    "product_category": "Pants & Capris",
+    "revenue_nov_2026": "7412.88",
+    "share_of_revenue": "0.015"
+   },
+   {
+    "product_category": "Socks",
+    "revenue_nov_2026": "5537.43",
+    "share_of_revenue": "0.0112"
+   },
+   {
+    "product_category": "Suits",
+    "revenue_nov_2026": "5306.22",
+    "share_of_revenue": "0.0108"
+   },
+   {
+    "product_category": "Skirts",
+    "revenue_nov_2026": "5131.03",
+    "share_of_revenue": "0.0104"
+   },
+   {
+    "product_category": "Socks & Hosiery",
+    "revenue_nov_2026": "3246.73",
+    "share_of_revenue": "0.0066"
+   },
+   {
+    "product_category": "Leggings",
+    "revenue_nov_2026": "2918.41",
+    "share_of_revenue": "0.0059"
+   },
+   {
+    "product_category": "Jumpsuits & Rompers",
+    "revenue_nov_2026": "1995.89",
+    "share_of_revenue": "0.0041"
+   },
+   {
+    "product_category": "Clothing Sets",
+    "revenue_nov_2026": "705.92",
+    "share_of_revenue": "0.0014"
+   }
+  ],
+  "run2__T01__D1": [
+   {
+    "total_revenue_nov_2026": "487165.64"
+   }
+  ],
+  "run2__T02__D1": [
+   {
+    "revenue": "238084.93",
+    "revenue_rank": "1",
+    "traffic_source": "Search"
+   },
+   {
+    "revenue": "56322.6",
+    "revenue_rank": "2",
+    "traffic_source": "Organic"
+   },
+   {
+    "revenue": "24044.64",
+    "revenue_rank": "3",
+    "traffic_source": "Facebook"
+   },
+   {
+    "revenue": "18501.28",
+    "revenue_rank": "4",
+    "traffic_source": "Email"
+   },
+   {
+    "revenue": "12274.31",
+    "revenue_rank": "5",
+    "traffic_source": "Display"
+   }
+  ],
+  "run2__T03__D1": [
+   {
+    "avg_order_value_nov_2026": "64.37"
+   }
+  ],
+  "run2__T05__D1": [
+   {
+    "category": "Outerwear & Coats",
+    "revenue": "62112.35",
+    "revenue_rank": "1"
+   },
+   {
+    "category": "Jeans",
+    "revenue": "61181.15",
+    "revenue_rank": "2"
+   },
+   {
+    "category": "Sweaters",
+    "revenue": "39147.76",
+    "revenue_rank": "3"
+   },
+   {
+    "category": "Fashion Hoodies & Sweatshirts",
+    "revenue": "28971.72",
+    "revenue_rank": "4"
+   },
+   {
+    "category": "Swim",
+    "revenue": "27692.65",
+    "revenue_rank": "5"
+   },
+   {
+    "category": "Sleep & Lounge",
+    "revenue": "27216.74",
+    "revenue_rank": "6"
+   },
+   {
+    "category": "Suits & Sport Coats",
+    "revenue": "27153.94",
+    "revenue_rank": "7"
+   },
+   {
+    "category": "Tops & Tees",
+    "revenue": "22145.37",
+    "revenue_rank": "8"
+   },
+   {
+    "category": "Intimates",
+    "revenue": "21407.57",
+    "revenue_rank": "9"
+   },
+   {
+    "category": "Active",
+    "revenue": "21137.02",
+    "revenue_rank": "10"
+   }
+  ],
+  "run1__T06__D5": [
+   {
+    "avg_days_order_to_delivery": "4.12",
+    "delivered_orders": "1459",
+    "left_out_backwards": "462"
+   }
+  ],
+  "run2__T06__D5": [
+   {
+    "avg_days_order_to_delivery": "4.12",
+    "delivered_orders": "1459",
+    "left_out_backwards": "462"
+   }
+  ],
+  "run1__T02__D8": [
+   {
+    "acquisition_source": "Email",
+    "revenue_oct_2026": "215360.52",
+    "share_of_revenue": "0.4562"
+   },
+   {
+    "acquisition_source": "Adwords",
+    "revenue_oct_2026": "137631.72",
+    "share_of_revenue": "0.2916"
+   },
+   {
+    "acquisition_source": "Facebook",
+    "revenue_oct_2026": "47768.88",
+    "share_of_revenue": "0.1012"
+   },
+   {
+    "acquisition_source": "YouTube",
+    "revenue_oct_2026": "46692.96",
+    "share_of_revenue": "0.0989"
+   },
+   {
+    "acquisition_source": "Organic",
+    "revenue_oct_2026": "24581.26",
+    "share_of_revenue": "0.0521"
+   }
+  ],
+  "run2__T02__D8": [
+   {
+    "revenue": "215360.52",
+    "revenue_rank": "1",
+    "traffic_source": "Email"
+   },
+   {
+    "revenue": "137631.72",
+    "revenue_rank": "2",
+    "traffic_source": "Adwords"
+   },
+   {
+    "revenue": "47768.88",
+    "revenue_rank": "3",
+    "traffic_source": "Facebook"
+   },
+   {
+    "revenue": "46692.96",
+    "revenue_rank": "4",
+    "traffic_source": "YouTube"
+   },
+   {
+    "revenue": "24581.26",
+    "revenue_rank": "5",
+    "traffic_source": "Organic"
+   }
+  ],
+  "run1__T07__D9": [
+   {
+    "purchasing_sessions": "7644",
+    "session_conversion_rate_nov_2026": "0.4742",
+    "sessions": "16120"
+   }
+  ],
+  "run2__T07__D9": [
+   {
+    "purchase_sessions": "7644",
+    "session_conversion_rate_nov_2026": "0.4742",
+    "sessions": "16120"
+   }
+  ]
+ }
+}

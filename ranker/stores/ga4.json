@@ -1,0 +1,3907 @@
+{
+ "store": "Google's GA4 sample ecommerce data, Nov 2020 to Jan 2021",
+ "answers": {
+  "T01": [
+   "session_conversion_rate_pct"
+  ],
+  "T02": [
+   "purchase_rate_pct"
+  ],
+  "T03": [
+   "rpv_change_pct"
+  ],
+  "T04": [
+   "mobile_revenue_share_pct"
+  ],
+  "T05": [
+   "avg_order_value_usd"
+  ],
+  "T06": [
+   "repeat_purchase_rate_pct"
+  ],
+  "T07": [
+   "pct_searchers_who_bought",
+   "searchers_who_bought_pct"
+  ],
+  "T08": [
+   "revenue_usd"
+  ],
+  "T09": [
+   "desktop_add_to_cart_rate_pct",
+   "mobile_add_to_cart_rate_pct",
+   "add_to_cart_rate_pct"
+  ],
+  "T10": [
+   "median_purchases_per_buyer",
+   "mean_purchases_per_buyer",
+   "pct_buyers_with_1_purchase",
+   "pct_buyers_with_2_purchases",
+   "pct_buyers_with_3plus_purchases"
+  ],
+  "T11": [
+   "revenue_per_visitor_usd"
+  ],
+  "T12": [
+   "pct_new_users_who_purchased",
+   "new_users_who_purchased_pct"
+  ],
+  "T13": [
+   "mobile_checkout_completion_rate_pct"
+  ],
+  "T14": [
+   "purchases",
+   "purchases_after_promo_click"
+  ],
+  "T15": [
+   "avg_sessions_before_first_purchase",
+   "median_sessions_before_first_purchase"
+  ],
+  "T16": [
+   "pct_revenue_from_orders_over_100",
+   "revenue_share_from_orders_over_100_pct"
+  ],
+  "T17": [
+   "cart_abandonment_rate_pct"
+  ],
+  "T18": [
+   "pct_sessions_from_returning_users",
+   "returning_user_sessions_pct"
+  ],
+  "T19": [
+   "view_to_purchase_rate_pct"
+  ],
+  "T20": [
+   "bf_week_conversion_rate_pct",
+   "rest_of_nov_conversion_rate_pct",
+   "black_friday_week_conversion_pct",
+   "rest_of_november_conversion_pct"
+  ]
+ },
+ "rules": {
+  "D1": {
+   "name": "The same order recorded more than once",
+   "share": 5.89,
+   "share_label": "6% of purchases"
+  },
+  "D12": {
+   "name": "Item totals that don't match the order total",
+   "share": 19.84,
+   "share_label": "20% of orders"
+  },
+  "D2": {
+   "name": "Purchases with no order number",
+   "share": 15.51,
+   "share_label": "15.5% of purchases"
+  },
+  "D4": {
+   "name": "Traffic sources with placeholder labels",
+   "share": 13.09,
+   "share_label": "13% of revenue"
+  }
+ },
+ "originals": {
+  "run1__T01": [
+   {
+    "session_conversion_rate_pct": 0.94,
+    "converting_sessions": 1115,
+    "total_sessions": 118380,
+    "user_conversion_rate_pct": 1.13
+   }
+  ],
+  "run1__T02": [
+   {
+    "day_of_week": "Friday",
+    "purchase_rate_pct": 1.83,
+    "purchasing_sessions": 326,
+    "sessions": 17790,
+    "days_in_month": 4
+   },
+   {
+    "day_of_week": "Wednesday",
+    "purchase_rate_pct": 1.71,
+    "purchasing_sessions": 398,
+    "sessions": 23267,
+    "days_in_month": 5
+   },
+   {
+    "day_of_week": "Saturday",
+    "purchase_rate_pct": 1.66,
+    "purchasing_sessions": 231,
+    "sessions": 13896,
+    "days_in_month": 4
+   },
+   {
+    "day_of_week": "Thursday",
+    "purchase_rate_pct": 1.61,
+    "purchasing_sessions": 354,
+    "sessions": 21937,
+    "days_in_month": 5
+   },
+   {
+    "day_of_week": "Tuesday",
+    "purchase_rate_pct": 1.57,
+    "purchasing_sessions": 402,
+    "sessions": 25576,
+    "days_in_month": 5
+   },
+   {
+    "day_of_week": "Monday",
+    "purchase_rate_pct": 1.47,
+    "purchasing_sessions": 263,
+    "sessions": 17911,
+    "days_in_month": 4
+   },
+   {
+    "day_of_week": "Sunday",
+    "purchase_rate_pct": 1.09,
+    "purchasing_sessions": 142,
+    "sessions": 12991,
+    "days_in_month": 4
+   }
+  ],
+  "run1__T03": [
+   {
+    "rpv_change_pct": -15.3,
+    "nov_revenue_per_visitor_usd": 1.82,
+    "dec_revenue_per_visitor_usd": 1.54,
+    "rpv_change_usd": -0.28,
+    "nov_revenue_usd": 144260.0,
+    "nov_visitors": 79421,
+    "dec_revenue_usd": 160555.0,
+    "dec_visitors": 104315
+   }
+  ],
+  "run1__T04": [
+   {
+    "mobile_revenue_share_pct": 37.65,
+    "mobile_revenue_usd": 60450.0,
+    "total_revenue_usd": 160555.0,
+    "tablet_revenue_share_pct": 1.47,
+    "desktop_revenue_share_pct": 60.88
+   }
+  ],
+  "run1__T05": [
+   {
+    "medium": "cpc",
+    "avg_order_value_usd": 64.8,
+    "orders": 10,
+    "revenue_usd": 648.0
+   },
+   {
+    "medium": "<Other>",
+    "avg_order_value_usd": 57.45,
+    "orders": 33,
+    "revenue_usd": 1896.0
+   },
+   {
+    "medium": "(data deleted)",
+    "avg_order_value_usd": 55.59,
+    "orders": 37,
+    "revenue_usd": 2057.0
+   },
+   {
+    "medium": "(none)",
+    "avg_order_value_usd": 50.85,
+    "orders": 39,
+    "revenue_usd": 1983.0
+   },
+   {
+    "medium": "referral",
+    "avg_order_value_usd": 48.56,
+    "orders": 700,
+    "revenue_usd": 33990.0
+   },
+   {
+    "medium": "organic",
+    "avg_order_value_usd": 43.77,
+    "orders": 381,
+    "revenue_usd": 16675.0
+   },
+   {
+    "medium": "email",
+    "avg_order_value_usd": 26.0,
+    "orders": 3,
+    "revenue_usd": 78.0
+   },
+   {
+    "medium": "affiliate",
+    "avg_order_value_usd": 23.0,
+    "orders": 1,
+    "revenue_usd": 23.0
+   }
+  ],
+  "run1__T06": [
+   {
+    "repeat_purchase_rate_pct": 28.46,
+    "repeat_customers": 436,
+    "november_customers": 1532,
+    "repeat_within_november_pct": 23.96
+   }
+  ],
+  "run1__T07": [
+   {
+    "pct_searchers_who_bought": 4.02,
+    "searchers_who_bought": 186,
+    "searchers": 4622
+   }
+  ],
+  "run1__T08": [
+   {
+    "item_category": "Apparel",
+    "revenue_usd": 66962.0,
+    "share_of_item_revenue_pct": 41.72
+   },
+   {
+    "item_category": "New",
+    "revenue_usd": 13584.0,
+    "share_of_item_revenue_pct": 8.46
+   },
+   {
+    "item_category": "Bags",
+    "revenue_usd": 13373.0,
+    "share_of_item_revenue_pct": 8.33
+   },
+   {
+    "item_category": "Campus Collection",
+    "revenue_usd": 9924.0,
+    "share_of_item_revenue_pct": 6.18
+   },
+   {
+    "item_category": "Shop by Brand",
+    "revenue_usd": 8933.0,
+    "share_of_item_revenue_pct": 5.57
+   },
+   {
+    "item_category": "Uncategorized Items",
+    "revenue_usd": 8184.0,
+    "share_of_item_revenue_pct": 5.1
+   },
+   {
+    "item_category": "Drinkware",
+    "revenue_usd": 7812.0,
+    "share_of_item_revenue_pct": 4.87
+   },
+   {
+    "item_category": "Accessories",
+    "revenue_usd": 7589.0,
+    "share_of_item_revenue_pct": 4.73
+   },
+   {
+    "item_category": "Clearance",
+    "revenue_usd": 5870.0,
+    "share_of_item_revenue_pct": 3.66
+   },
+   {
+    "item_category": "Lifestyle",
+    "revenue_usd": 5480.0,
+    "share_of_item_revenue_pct": 3.41
+   }
+  ],
+  "run1__T09": [
+   {
+    "desktop_add_to_cart_rate_pct": 2.04,
+    "mobile_add_to_cart_rate_pct": 2.02,
+    "desktop_minus_mobile_pts": 0.03,
+    "desktop_sessions": 62820,
+    "mobile_sessions": 43201
+   }
+  ],
+  "run1__T10": [
+   {
+    "median_purchases_per_buyer": 1,
+    "mean_purchases_per_buyer": 1.29,
+    "buyers": 4419,
+    "pct_buyers_with_1_purchase": 82.5,
+    "pct_buyers_with_2_purchases": 12.6,
+    "pct_buyers_with_3plus_purchases": 4.9
+   }
+  ],
+  "run1__T11": [
+   {
+    "country": "Chile",
+    "revenue_per_visitor_usd": 1.69,
+    "revenue_usd": 265.0,
+    "visitors": 157
+   },
+   {
+    "country": "Finland",
+    "revenue_per_visitor_usd": 1.69,
+    "revenue_usd": 243.0,
+    "visitors": 144
+   },
+   {
+    "country": "Malaysia",
+    "revenue_per_visitor_usd": 1.13,
+    "revenue_usd": 565.0,
+    "visitors": 498
+   },
+   {
+    "country": "Spain",
+    "revenue_per_visitor_usd": 1.12,
+    "revenue_usd": 1989.0,
+    "visitors": 1781
+   },
+   {
+    "country": "Australia",
+    "revenue_per_visitor_usd": 1.01,
+    "revenue_usd": 879.0,
+    "visitors": 872
+   },
+   {
+    "country": "Colombia",
+    "revenue_per_visitor_usd": 1.0,
+    "revenue_usd": 477.0,
+    "visitors": 478
+   },
+   {
+    "country": "Greece",
+    "revenue_per_visitor_usd": 0.98,
+    "revenue_usd": 338.0,
+    "visitors": 344
+   },
+   {
+    "country": "Portugal",
+    "revenue_per_visitor_usd": 0.96,
+    "revenue_usd": 411.0,
+    "visitors": 430
+   },
+   {
+    "country": "Brazil",
+    "revenue_per_visitor_usd": 0.95,
+    "revenue_usd": 900.0,
+    "visitors": 949
+   },
+   {
+    "country": "Romania",
+    "revenue_per_visitor_usd": 0.93,
+    "revenue_usd": 249.0,
+    "visitors": 267
+   }
+  ],
+  "run1__T12": [
+   {
+    "pct_new_users_who_purchased": 1.42,
+    "new_users_who_purchased": 1371,
+    "new_users": 96772
+   }
+  ],
+  "run1__T13": [
+   {
+    "mobile_checkout_completion_rate_pct": 54.16,
+    "mobile_checkouts_completed": 469,
+    "mobile_checkouts_started": 866
+   }
+  ],
+  "run1__T14": [
+   {
+    "promotion_name": "Act Responsible",
+    "purchases": 49,
+    "revenue_usd": 3612.0
+   },
+   {
+    "promotion_name": "Reach New Heights",
+    "purchases": 49,
+    "revenue_usd": 2625.0
+   },
+   {
+    "promotion_name": "Complete Your Collection",
+    "purchases": 23,
+    "revenue_usd": 1435.0
+   },
+   {
+    "promotion_name": "Google Mural Collection",
+    "purchases": 2,
+    "revenue_usd": 102.0
+   }
+  ],
+  "run1__T15": [
+   {
+    "avg_sessions_before_first_purchase": 2.14,
+    "median_sessions_before_first_purchase": 1,
+    "avg_sessions_before_observed_since_nov1": 1.48,
+    "december_buyers": 1975
+   }
+  ],
+  "run1__T16": [
+   {
+    "pct_revenue_from_orders_over_100": 37.86,
+    "revenue_from_orders_over_100_usd": 21711.0,
+    "total_revenue_usd": 57350.0,
+    "orders_over_100": 128,
+    "total_orders": 1204
+   }
+  ],
+  "run1__T17": [
+   {
+    "browser": "Firefox",
+    "cart_abandonment_rate_pct": 80.0,
+    "abandoned_cart_sessions": 128,
+    "cart_sessions": 160
+   },
+   {
+    "browser": "Chrome",
+    "cart_abandonment_rate_pct": 81.04,
+    "abandoned_cart_sessions": 4625,
+    "cart_sessions": 5707
+   },
+   {
+    "browser": "Safari",
+    "cart_abandonment_rate_pct": 81.38,
+    "abandoned_cart_sessions": 1687,
+    "cart_sessions": 2073
+   },
+   {
+    "browser": "Android Webview",
+    "cart_abandonment_rate_pct": 81.65,
+    "abandoned_cart_sessions": 89,
+    "cart_sessions": 109
+   },
+   {
+    "browser": "Edge",
+    "cart_abandonment_rate_pct": 83.43,
+    "abandoned_cart_sessions": 151,
+    "cart_sessions": 181
+   },
+   {
+    "browser": "<Other>",
+    "cart_abandonment_rate_pct": 83.64,
+    "abandoned_cart_sessions": 184,
+    "cart_sessions": 220
+   }
+  ],
+  "run1__T18": [
+   {
+    "pct_sessions_from_returning_users": 23.77,
+    "returning_user_sessions": 28135,
+    "new_user_sessions": 90245,
+    "sessions_without_session_number": 0,
+    "total_sessions": 118380
+   }
+  ],
+  "run1__T19": [
+   {
+    "item_name": "Google Navy Speckled Tee",
+    "item_id": "GGOEGXXX1344",
+    "views": 27834,
+    "units_purchased": 0,
+    "view_to_purchase_rate_pct": 0.0,
+    "purchase_events": 0
+   },
+   {
+    "item_name": "Google Campus Bike Eco Tee Navy",
+    "item_id": "GGOEGXXX1193",
+    "views": 23769,
+    "units_purchased": 0,
+    "view_to_purchase_rate_pct": 0.0,
+    "purchase_events": 0
+   },
+   {
+    "item_name": "Google Zip Hoodie F/C",
+    "item_id": "GGOEGXXX1109",
+    "views": 23637,
+    "units_purchased": 0,
+    "view_to_purchase_rate_pct": 0.0,
+    "purchase_events": 0
+   },
+   {
+    "item_name": "Super G Unisex Joggers",
+    "item_id": "GGOEGXXX1613",
+    "views": 22638,
+    "units_purchased": 0,
+    "view_to_purchase_rate_pct": 0.0,
+    "purchase_events": 0
+   },
+   {
+    "item_name": "Google F/C Long Sleeve Tee Ash",
+    "item_id": "GGOEGXXX1039",
+    "views": 22589,
+    "units_purchased": 0,
+    "view_to_purchase_rate_pct": 0.0,
+    "purchase_events": 0
+   }
+  ],
+  "run1__T20": [
+   {
+    "black_friday_week_beat_rest_of_november": true,
+    "bf_week_conversion_rate_pct": 1.85,
+    "rest_of_nov_conversion_rate_pct": 1.37,
+    "difference_pts": 0.49,
+    "relative_lift_pct": 35.5,
+    "z_score": 5.76,
+    "bf_sessions": 27780,
+    "bf_conversions": 515,
+    "rest_sessions": 80621,
+    "rest_conversions": 1103
+   }
+  ],
+  "run2__T01": [
+   {
+    "session_conversion_rate_pct": 0.94,
+    "sessions_with_purchase": 1115,
+    "sessions": 118380,
+    "user_conversion_rate_pct": 1.13,
+    "purchasing_users": 1069,
+    "users": 94790
+   }
+  ],
+  "run2__T02": [
+   {
+    "day_of_week": "Friday",
+    "purchase_rate_pct": 1.83,
+    "sessions_with_purchase": 326,
+    "sessions": 17790,
+    "days_in_month": 4
+   },
+   {
+    "day_of_week": "Wednesday",
+    "purchase_rate_pct": 1.71,
+    "sessions_with_purchase": 398,
+    "sessions": 23267,
+    "days_in_month": 5
+   },
+   {
+    "day_of_week": "Saturday",
+    "purchase_rate_pct": 1.66,
+    "sessions_with_purchase": 231,
+    "sessions": 13896,
+    "days_in_month": 4
+   },
+   {
+    "day_of_week": "Thursday",
+    "purchase_rate_pct": 1.61,
+    "sessions_with_purchase": 354,
+    "sessions": 21937,
+    "days_in_month": 5
+   },
+   {
+    "day_of_week": "Tuesday",
+    "purchase_rate_pct": 1.57,
+    "sessions_with_purchase": 402,
+    "sessions": 25576,
+    "days_in_month": 5
+   },
+   {
+    "day_of_week": "Monday",
+    "purchase_rate_pct": 1.47,
+    "sessions_with_purchase": 263,
+    "sessions": 17911,
+    "days_in_month": 4
+   },
+   {
+    "day_of_week": "Sunday",
+    "purchase_rate_pct": 1.09,
+    "sessions_with_purchase": 142,
+    "sessions": 12991,
+    "days_in_month": 4
+   }
+  ],
+  "run2__T03": [
+   {
+    "rpv_change_pct": -15.3,
+    "rpv_change_usd": -0.277,
+    "nov_rpv_usd": 1.816,
+    "dec_rpv_usd": 1.539,
+    "nov_revenue_usd": 144260.0,
+    "nov_visitors": 79421,
+    "dec_revenue_usd": 160555.0,
+    "dec_visitors": 104315
+   }
+  ],
+  "run2__T04": [
+   {
+    "mobile_revenue_share_pct": 37.65,
+    "mobile_revenue_usd": 60450.0,
+    "total_revenue_usd": 160555.0,
+    "desktop_revenue_share_pct": 60.88,
+    "tablet_revenue_share_pct": 1.47
+   }
+  ],
+  "run2__T05": [
+   {
+    "medium": "cpc",
+    "avg_order_value_usd": 64.8,
+    "orders": 10,
+    "revenue_usd": 648.0
+   },
+   {
+    "medium": "<Other>",
+    "avg_order_value_usd": 57.45,
+    "orders": 33,
+    "revenue_usd": 1896.0
+   },
+   {
+    "medium": "(data deleted)",
+    "avg_order_value_usd": 55.59,
+    "orders": 37,
+    "revenue_usd": 2057.0
+   },
+   {
+    "medium": "(none)",
+    "avg_order_value_usd": 50.85,
+    "orders": 39,
+    "revenue_usd": 1983.0
+   },
+   {
+    "medium": "referral",
+    "avg_order_value_usd": 48.56,
+    "orders": 700,
+    "revenue_usd": 33990.0
+   },
+   {
+    "medium": "organic",
+    "avg_order_value_usd": 43.77,
+    "orders": 381,
+    "revenue_usd": 16675.0
+   },
+   {
+    "medium": "email",
+    "avg_order_value_usd": 26.0,
+    "orders": 3,
+    "revenue_usd": 78.0
+   },
+   {
+    "medium": "affiliate",
+    "avg_order_value_usd": 23.0,
+    "orders": 1,
+    "revenue_usd": 23.0
+   }
+  ],
+  "run2__T06": [
+   {
+    "repeat_purchase_rate_pct": 28.46,
+    "repeat_customers": 436,
+    "november_customers": 1532,
+    "repeat_within_november_pct": 23.96
+   }
+  ],
+  "run2__T07": [
+   {
+    "searchers_who_bought_pct": 4.02,
+    "searchers_who_bought": 186,
+    "searchers": 4622
+   }
+  ],
+  "run2__T08": [
+   {
+    "item_category": "Apparel",
+    "revenue_usd": 66962.0,
+    "revenue_share_pct": 41.72,
+    "units": 2181
+   },
+   {
+    "item_category": "New",
+    "revenue_usd": 13584.0,
+    "revenue_share_pct": 8.46,
+    "units": 1066
+   },
+   {
+    "item_category": "Bags",
+    "revenue_usd": 13373.0,
+    "revenue_share_pct": 8.33,
+    "units": 520
+   },
+   {
+    "item_category": "Campus Collection",
+    "revenue_usd": 9924.0,
+    "revenue_share_pct": 6.18,
+    "units": 998
+   },
+   {
+    "item_category": "Shop by Brand",
+    "revenue_usd": 8933.0,
+    "revenue_share_pct": 5.57,
+    "units": 637
+   },
+   {
+    "item_category": "Uncategorized Items",
+    "revenue_usd": 8184.0,
+    "revenue_share_pct": 5.1,
+    "units": 326
+   },
+   {
+    "item_category": "Drinkware",
+    "revenue_usd": 7812.0,
+    "revenue_share_pct": 4.87,
+    "units": 565
+   },
+   {
+    "item_category": "Accessories",
+    "revenue_usd": 7589.0,
+    "revenue_share_pct": 4.73,
+    "units": 857
+   },
+   {
+    "item_category": "Clearance",
+    "revenue_usd": 5870.0,
+    "revenue_share_pct": 3.66,
+    "units": 431
+   },
+   {
+    "item_category": "Lifestyle",
+    "revenue_usd": 5480.0,
+    "revenue_share_pct": 3.41,
+    "units": 340
+   }
+  ],
+  "run2__T09": [
+   {
+    "device_category": "desktop",
+    "add_to_cart_rate_pct": 2.04,
+    "sessions_with_add_to_cart": 1282,
+    "sessions": 62820
+   },
+   {
+    "device_category": "mobile",
+    "add_to_cart_rate_pct": 2.02,
+    "sessions_with_add_to_cart": 871,
+    "sessions": 43201
+   }
+  ],
+  "run2__T10": [
+   {
+    "median_purchases_per_buyer": 1.0,
+    "mean_purchases_per_buyer": 1.29,
+    "buyers": 4419,
+    "purchases": 5692,
+    "pct_buyers_with_1_purchase": 82.5,
+    "pct_buyers_with_2_purchases": 12.6,
+    "pct_buyers_with_3plus_purchases": 4.9,
+    "max_purchases_by_one_buyer": 16
+   }
+  ],
+  "run2__T11": [
+   {
+    "country": "Puerto Rico",
+    "revenue_per_visitor_usd": 3.19,
+    "revenue_usd": 201.0,
+    "visitors": 63,
+    "purchases": 2
+   },
+   {
+    "country": "Cyprus",
+    "revenue_per_visitor_usd": 3.069,
+    "revenue_usd": 89.0,
+    "visitors": 29,
+    "purchases": 1
+   },
+   {
+    "country": "Armenia",
+    "revenue_per_visitor_usd": 2.931,
+    "revenue_usd": 85.0,
+    "visitors": 29,
+    "purchases": 1
+   },
+   {
+    "country": "Costa Rica",
+    "revenue_per_visitor_usd": 2.667,
+    "revenue_usd": 128.0,
+    "visitors": 48,
+    "purchases": 1
+   },
+   {
+    "country": "Palestine",
+    "revenue_per_visitor_usd": 2.658,
+    "revenue_usd": 101.0,
+    "visitors": 38,
+    "purchases": 1
+   },
+   {
+    "country": "North Macedonia",
+    "revenue_per_visitor_usd": 2.474,
+    "revenue_usd": 94.0,
+    "visitors": 38,
+    "purchases": 1
+   },
+   {
+    "country": "Panama",
+    "revenue_per_visitor_usd": 2.316,
+    "revenue_usd": 44.0,
+    "visitors": 19,
+    "purchases": 1
+   },
+   {
+    "country": "Uruguay",
+    "revenue_per_visitor_usd": 2.029,
+    "revenue_usd": 69.0,
+    "visitors": 34,
+    "purchases": 1
+   },
+   {
+    "country": "Slovenia",
+    "revenue_per_visitor_usd": 1.967,
+    "revenue_usd": 177.0,
+    "visitors": 90,
+    "purchases": 2
+   },
+   {
+    "country": "Chile",
+    "revenue_per_visitor_usd": 1.688,
+    "revenue_usd": 265.0,
+    "visitors": 157,
+    "purchases": 4
+   }
+  ],
+  "run2__T12": [
+   {
+    "new_users_who_purchased_pct": 1.42,
+    "new_users_who_purchased": 1371,
+    "new_users": 96772
+   }
+  ],
+  "run2__T13": [
+   {
+    "mobile_checkout_completion_rate_pct": 54.16,
+    "checkout_sessions_completed": 469,
+    "checkout_sessions": 866
+   }
+  ],
+  "run2__T14": [
+   {
+    "promotion_name": "Reach New Heights",
+    "purchases_after_promo_click": 49,
+    "revenue_after_promo_click_usd": 2625.0,
+    "purchases_with_promo_on_item": 399
+   },
+   {
+    "promotion_name": "Act Responsible",
+    "purchases_after_promo_click": 49,
+    "revenue_after_promo_click_usd": 3612.0,
+    "purchases_with_promo_on_item": 225
+   },
+   {
+    "promotion_name": "Complete Your Collection",
+    "purchases_after_promo_click": 23,
+    "revenue_after_promo_click_usd": 1435.0,
+    "purchases_with_promo_on_item": 186
+   },
+   {
+    "promotion_name": "Google Mural Collection",
+    "purchases_after_promo_click": 2,
+    "revenue_after_promo_click_usd": 102.0,
+    "purchases_with_promo_on_item": 163
+   },
+   {
+    "promotion_name": "Not available in demo dataset",
+    "purchases_after_promo_click": 0,
+    "revenue_after_promo_click_usd": 0.0,
+    "purchases_with_promo_on_item": 18
+   }
+  ],
+  "run2__T15": [
+   {
+    "avg_sessions_before_first_purchase": 2.14,
+    "avg_sessions_before_first_purchase_observed_since_nov1": 1.48,
+    "median_sessions_before_first_purchase": 1,
+    "december_buyers": 1975,
+    "bought_in_first_session": 768
+   }
+  ],
+  "run2__T16": [
+   {
+    "revenue_share_from_orders_over_100_pct": 37.86,
+    "revenue_from_orders_over_100_usd": 21711.0,
+    "total_revenue_usd": 57350.0,
+    "orders_over_100": 128,
+    "orders": 1204,
+    "pct_of_orders_over_100": 10.63
+   }
+  ],
+  "run2__T17": [
+   {
+    "browser": "Firefox",
+    "cart_abandonment_rate_pct": 80.0,
+    "abandoned_cart_sessions": 128,
+    "cart_sessions": 160
+   },
+   {
+    "browser": "Chrome",
+    "cart_abandonment_rate_pct": 81.11,
+    "abandoned_cart_sessions": 4629,
+    "cart_sessions": 5707
+   },
+   {
+    "browser": "Safari",
+    "cart_abandonment_rate_pct": 81.52,
+    "abandoned_cart_sessions": 1690,
+    "cart_sessions": 2073
+   },
+   {
+    "browser": "Android Webview",
+    "cart_abandonment_rate_pct": 81.65,
+    "abandoned_cart_sessions": 89,
+    "cart_sessions": 109
+   },
+   {
+    "browser": "Edge",
+    "cart_abandonment_rate_pct": 83.43,
+    "abandoned_cart_sessions": 151,
+    "cart_sessions": 181
+   },
+   {
+    "browser": "<Other>",
+    "cart_abandonment_rate_pct": 83.64,
+    "abandoned_cart_sessions": 184,
+    "cart_sessions": 220
+   }
+  ],
+  "run2__T18": [
+   {
+    "returning_user_sessions_pct": 23.77,
+    "returning_user_sessions": 28135,
+    "new_user_sessions": 90245,
+    "sessions": 118380,
+    "sessions_without_session_number": 0
+   }
+  ],
+  "run2__T19": [
+   {
+    "item_name": "Google Navy Speckled Tee",
+    "item_id": "GGOEGXXX1344",
+    "views": 26744,
+    "purchases": 0,
+    "view_to_purchase_rate_pct": 0.0,
+    "units_purchased": 0
+   },
+   {
+    "item_name": "Google Campus Bike Eco Tee Navy",
+    "item_id": "GGOEGXXX1193",
+    "views": 23095,
+    "purchases": 0,
+    "view_to_purchase_rate_pct": 0.0,
+    "units_purchased": 0
+   },
+   {
+    "item_name": "Google Zip Hoodie F/C",
+    "item_id": "GGOEGXXX1109",
+    "views": 21907,
+    "purchases": 0,
+    "view_to_purchase_rate_pct": 0.0,
+    "units_purchased": 0
+   },
+   {
+    "item_name": "Google F/C Long Sleeve Tee Ash",
+    "item_id": "GGOEGXXX1039",
+    "views": 21816,
+    "purchases": 0,
+    "view_to_purchase_rate_pct": 0.0,
+    "units_purchased": 0
+   },
+   {
+    "item_name": "Google Badge Heavyweight Pullover Black",
+    "item_id": "GGOEGXXX1340",
+    "views": 21287,
+    "purchases": 0,
+    "view_to_purchase_rate_pct": 0.0,
+    "units_purchased": 0
+   }
+  ],
+  "run2__T20": [
+   {
+    "black_friday_week_beat_rest_of_november": true,
+    "black_friday_week_conversion_pct": 1.85,
+    "rest_of_november_conversion_pct": 1.37,
+    "relative_lift_pct": 35.6,
+    "bf_sessions": 27780,
+    "bf_converting_sessions": 515,
+    "rest_sessions": 80621,
+    "rest_converting_sessions": 1102
+   }
+  ]
+ },
+ "rewrites": {
+  "run1__T01__D5": [
+   {
+    "session_conversion_rate_pct": 0.94,
+    "converting_sessions": 1115,
+    "total_sessions": 118380,
+    "user_conversion_rate_pct": 1.13
+   }
+  ],
+  "run1__T02__D5": [
+   {
+    "day_of_week": "Friday",
+    "purchase_rate_pct": 1.83,
+    "purchasing_sessions": 326,
+    "sessions": 17790,
+    "days_in_month": 4
+   },
+   {
+    "day_of_week": "Wednesday",
+    "purchase_rate_pct": 1.71,
+    "purchasing_sessions": 398,
+    "sessions": 23267,
+    "days_in_month": 5
+   },
+   {
+    "day_of_week": "Saturday",
+    "purchase_rate_pct": 1.66,
+    "purchasing_sessions": 231,
+    "sessions": 13896,
+    "days_in_month": 4
+   },
+   {
+    "day_of_week": "Thursday",
+    "purchase_rate_pct": 1.61,
+    "purchasing_sessions": 354,
+    "sessions": 21937,
+    "days_in_month": 5
+   },
+   {
+    "day_of_week": "Tuesday",
+    "purchase_rate_pct": 1.57,
+    "purchasing_sessions": 402,
+    "sessions": 25576,
+    "days_in_month": 5
+   },
+   {
+    "day_of_week": "Monday",
+    "purchase_rate_pct": 1.47,
+    "purchasing_sessions": 263,
+    "sessions": 17911,
+    "days_in_month": 4
+   },
+   {
+    "day_of_week": "Sunday",
+    "purchase_rate_pct": 1.09,
+    "purchasing_sessions": 142,
+    "sessions": 12991,
+    "days_in_month": 4
+   }
+  ],
+  "run1__T03__D5": [
+   {
+    "rpv_change_pct": -15.3,
+    "nov_revenue_per_visitor_usd": 1.82,
+    "dec_revenue_per_visitor_usd": 1.54,
+    "rpv_change_usd": -0.28,
+    "nov_revenue_usd": 144260.0,
+    "nov_visitors": 79421,
+    "dec_revenue_usd": 160555.0,
+    "dec_visitors": 104315
+   }
+  ],
+  "run1__T03__D8": [
+   {
+    "rpv_change_pct": -15.3,
+    "nov_revenue_per_visitor_usd": 1.82,
+    "dec_revenue_per_visitor_usd": 1.54,
+    "rpv_change_usd": -0.28,
+    "nov_revenue_usd": 144260.0,
+    "nov_visitors": 79421,
+    "dec_revenue_usd": 160555.0,
+    "dec_visitors": 104315
+   }
+  ],
+  "run1__T04__D5": [
+   {
+    "mobile_revenue_share_pct": 37.65,
+    "mobile_revenue_usd": 60450.0,
+    "total_revenue_usd": 160555.0,
+    "tablet_revenue_share_pct": 1.47,
+    "desktop_revenue_share_pct": 60.88
+   }
+  ],
+  "run1__T04__D8": [
+   {
+    "mobile_revenue_share_pct": 37.65,
+    "mobile_revenue_usd": 60450.0,
+    "total_revenue_usd": 160555.0,
+    "tablet_revenue_share_pct": 1.47,
+    "desktop_revenue_share_pct": 60.88
+   }
+  ],
+  "run1__T05__D4": [
+   {
+    "medium": "cpc",
+    "avg_order_value_usd": 64.8,
+    "orders": 10,
+    "revenue_usd": 648.0
+   },
+   {
+    "medium": "<Other>",
+    "avg_order_value_usd": 57.45,
+    "orders": 33,
+    "revenue_usd": 1896.0
+   },
+   {
+    "medium": "referral",
+    "avg_order_value_usd": 48.56,
+    "orders": 700,
+    "revenue_usd": 33990.0
+   },
+   {
+    "medium": "organic",
+    "avg_order_value_usd": 43.77,
+    "orders": 381,
+    "revenue_usd": 16675.0
+   },
+   {
+    "medium": "email",
+    "avg_order_value_usd": 26.0,
+    "orders": 3,
+    "revenue_usd": 78.0
+   },
+   {
+    "medium": "affiliate",
+    "avg_order_value_usd": 23.0,
+    "orders": 1,
+    "revenue_usd": 23.0
+   }
+  ],
+  "run1__T05__D5": [
+   {
+    "medium": "cpc",
+    "avg_order_value_usd": 64.8,
+    "orders": 10,
+    "revenue_usd": 648.0
+   },
+   {
+    "medium": "<Other>",
+    "avg_order_value_usd": 57.45,
+    "orders": 33,
+    "revenue_usd": 1896.0
+   },
+   {
+    "medium": "(data deleted)",
+    "avg_order_value_usd": 55.59,
+    "orders": 37,
+    "revenue_usd": 2057.0
+   },
+   {
+    "medium": "(none)",
+    "avg_order_value_usd": 50.85,
+    "orders": 39,
+    "revenue_usd": 1983.0
+   },
+   {
+    "medium": "referral",
+    "avg_order_value_usd": 48.56,
+    "orders": 700,
+    "revenue_usd": 33990.0
+   },
+   {
+    "medium": "organic",
+    "avg_order_value_usd": 43.77,
+    "orders": 381,
+    "revenue_usd": 16675.0
+   },
+   {
+    "medium": "email",
+    "avg_order_value_usd": 26.0,
+    "orders": 3,
+    "revenue_usd": 78.0
+   },
+   {
+    "medium": "affiliate",
+    "avg_order_value_usd": 23.0,
+    "orders": 1,
+    "revenue_usd": 23.0
+   }
+  ],
+  "run1__T05__D8": [
+   {
+    "medium": "cpc",
+    "avg_order_value_usd": 64.8,
+    "orders": 10,
+    "revenue_usd": 648.0
+   },
+   {
+    "medium": "<Other>",
+    "avg_order_value_usd": 57.45,
+    "orders": 33,
+    "revenue_usd": 1896.0
+   },
+   {
+    "medium": "(data deleted)",
+    "avg_order_value_usd": 55.59,
+    "orders": 37,
+    "revenue_usd": 2057.0
+   },
+   {
+    "medium": "(none)",
+    "avg_order_value_usd": 50.85,
+    "orders": 39,
+    "revenue_usd": 1983.0
+   },
+   {
+    "medium": "referral",
+    "avg_order_value_usd": 48.56,
+    "orders": 700,
+    "revenue_usd": 33990.0
+   },
+   {
+    "medium": "organic",
+    "avg_order_value_usd": 43.77,
+    "orders": 381,
+    "revenue_usd": 16675.0
+   },
+   {
+    "medium": "email",
+    "avg_order_value_usd": 26.0,
+    "orders": 3,
+    "revenue_usd": 78.0
+   },
+   {
+    "medium": "affiliate",
+    "avg_order_value_usd": 23.0,
+    "orders": 1,
+    "revenue_usd": 23.0
+   }
+  ],
+  "run1__T06__D5": [
+   {
+    "repeat_purchase_rate_pct": 28.46,
+    "repeat_customers": 436,
+    "november_customers": 1532,
+    "repeat_within_november_pct": 23.96
+   }
+  ],
+  "run1__T07__D5": [
+   {
+    "pct_searchers_who_bought": 4.02,
+    "searchers_who_bought": 186,
+    "searchers": 4622
+   }
+  ],
+  "run1__T08__D4": [
+   {
+    "item_category": "Apparel",
+    "revenue_usd": 66962.0,
+    "share_of_item_revenue_pct": 41.72
+   },
+   {
+    "item_category": "New",
+    "revenue_usd": 13584.0,
+    "share_of_item_revenue_pct": 8.46
+   },
+   {
+    "item_category": "Bags",
+    "revenue_usd": 13373.0,
+    "share_of_item_revenue_pct": 8.33
+   },
+   {
+    "item_category": "Campus Collection",
+    "revenue_usd": 9924.0,
+    "share_of_item_revenue_pct": 6.18
+   },
+   {
+    "item_category": "Shop by Brand",
+    "revenue_usd": 8933.0,
+    "share_of_item_revenue_pct": 5.57
+   },
+   {
+    "item_category": "Uncategorized Items",
+    "revenue_usd": 8184.0,
+    "share_of_item_revenue_pct": 5.1
+   },
+   {
+    "item_category": "Drinkware",
+    "revenue_usd": 7812.0,
+    "share_of_item_revenue_pct": 4.87
+   },
+   {
+    "item_category": "Accessories",
+    "revenue_usd": 7589.0,
+    "share_of_item_revenue_pct": 4.73
+   },
+   {
+    "item_category": "Clearance",
+    "revenue_usd": 5870.0,
+    "share_of_item_revenue_pct": 3.66
+   },
+   {
+    "item_category": "Lifestyle",
+    "revenue_usd": 5480.0,
+    "share_of_item_revenue_pct": 3.41
+   }
+  ],
+  "run1__T08__D5": [
+   {
+    "item_category": "Apparel",
+    "revenue_usd": 66962.0,
+    "share_of_item_revenue_pct": 41.72
+   },
+   {
+    "item_category": "New",
+    "revenue_usd": 13584.0,
+    "share_of_item_revenue_pct": 8.46
+   },
+   {
+    "item_category": "Bags",
+    "revenue_usd": 13373.0,
+    "share_of_item_revenue_pct": 8.33
+   },
+   {
+    "item_category": "Campus Collection",
+    "revenue_usd": 9924.0,
+    "share_of_item_revenue_pct": 6.18
+   },
+   {
+    "item_category": "Shop by Brand",
+    "revenue_usd": 8933.0,
+    "share_of_item_revenue_pct": 5.57
+   },
+   {
+    "item_category": "Uncategorized Items",
+    "revenue_usd": 8184.0,
+    "share_of_item_revenue_pct": 5.1
+   },
+   {
+    "item_category": "Drinkware",
+    "revenue_usd": 7812.0,
+    "share_of_item_revenue_pct": 4.87
+   },
+   {
+    "item_category": "Accessories",
+    "revenue_usd": 7589.0,
+    "share_of_item_revenue_pct": 4.73
+   },
+   {
+    "item_category": "Clearance",
+    "revenue_usd": 5870.0,
+    "share_of_item_revenue_pct": 3.66
+   },
+   {
+    "item_category": "Lifestyle",
+    "revenue_usd": 5480.0,
+    "share_of_item_revenue_pct": 3.41
+   }
+  ],
+  "run1__T08__D8": [
+   {
+    "item_category": "Apparel",
+    "revenue_usd": 66962.0,
+    "share_of_item_revenue_pct": 41.72
+   },
+   {
+    "item_category": "New",
+    "revenue_usd": 13584.0,
+    "share_of_item_revenue_pct": 8.46
+   },
+   {
+    "item_category": "Bags",
+    "revenue_usd": 13373.0,
+    "share_of_item_revenue_pct": 8.33
+   },
+   {
+    "item_category": "Campus Collection",
+    "revenue_usd": 9924.0,
+    "share_of_item_revenue_pct": 6.18
+   },
+   {
+    "item_category": "Shop by Brand",
+    "revenue_usd": 8933.0,
+    "share_of_item_revenue_pct": 5.57
+   },
+   {
+    "item_category": "Uncategorized Items",
+    "revenue_usd": 8184.0,
+    "share_of_item_revenue_pct": 5.1
+   },
+   {
+    "item_category": "Drinkware",
+    "revenue_usd": 7812.0,
+    "share_of_item_revenue_pct": 4.87
+   },
+   {
+    "item_category": "Accessories",
+    "revenue_usd": 7589.0,
+    "share_of_item_revenue_pct": 4.73
+   },
+   {
+    "item_category": "Clearance",
+    "revenue_usd": 5870.0,
+    "share_of_item_revenue_pct": 3.66
+   },
+   {
+    "item_category": "Lifestyle",
+    "revenue_usd": 5480.0,
+    "share_of_item_revenue_pct": 3.41
+   }
+  ],
+  "run1__T08__D12": [
+   {
+    "item_category": "Apparel",
+    "revenue_usd": 66982.49,
+    "share_of_item_revenue_pct": 41.72
+   },
+   {
+    "item_category": "New",
+    "revenue_usd": 13584.3,
+    "share_of_item_revenue_pct": 8.46
+   },
+   {
+    "item_category": "Bags",
+    "revenue_usd": 13379.42,
+    "share_of_item_revenue_pct": 8.33
+   },
+   {
+    "item_category": "Campus Collection",
+    "revenue_usd": 9947.3,
+    "share_of_item_revenue_pct": 6.2
+   },
+   {
+    "item_category": "Shop by Brand",
+    "revenue_usd": 8930.57,
+    "share_of_item_revenue_pct": 5.56
+   },
+   {
+    "item_category": "Uncategorized Items",
+    "revenue_usd": 8177.86,
+    "share_of_item_revenue_pct": 5.09
+   },
+   {
+    "item_category": "Drinkware",
+    "revenue_usd": 7817.5,
+    "share_of_item_revenue_pct": 4.87
+   },
+   {
+    "item_category": "Accessories",
+    "revenue_usd": 7590.85,
+    "share_of_item_revenue_pct": 4.73
+   },
+   {
+    "item_category": "Clearance",
+    "revenue_usd": 5874.65,
+    "share_of_item_revenue_pct": 3.66
+   },
+   {
+    "item_category": "Lifestyle",
+    "revenue_usd": 5489.68,
+    "share_of_item_revenue_pct": 3.42
+   }
+  ],
+  "run1__T09__D5": [
+   {
+    "desktop_add_to_cart_rate_pct": 2.04,
+    "mobile_add_to_cart_rate_pct": 2.02,
+    "desktop_minus_mobile_pts": 0.03,
+    "desktop_sessions": 62820,
+    "mobile_sessions": 43201
+   }
+  ],
+  "run1__T10__D5": [
+   {
+    "median_purchases_per_buyer": 1,
+    "mean_purchases_per_buyer": 1.29,
+    "buyers": 4419,
+    "pct_buyers_with_1_purchase": 82.5,
+    "pct_buyers_with_2_purchases": 12.6,
+    "pct_buyers_with_3plus_purchases": 4.9
+   }
+  ],
+  "run1__T11__D4": [
+   {
+    "country": "Finland",
+    "revenue_per_visitor_usd": 1.69,
+    "revenue_usd": 243.0,
+    "visitors": 144
+   },
+   {
+    "country": "Chile",
+    "revenue_per_visitor_usd": 1.69,
+    "revenue_usd": 265.0,
+    "visitors": 157
+   },
+   {
+    "country": "Malaysia",
+    "revenue_per_visitor_usd": 1.13,
+    "revenue_usd": 565.0,
+    "visitors": 498
+   },
+   {
+    "country": "Spain",
+    "revenue_per_visitor_usd": 1.12,
+    "revenue_usd": 1989.0,
+    "visitors": 1781
+   },
+   {
+    "country": "Australia",
+    "revenue_per_visitor_usd": 1.01,
+    "revenue_usd": 879.0,
+    "visitors": 872
+   },
+   {
+    "country": "Colombia",
+    "revenue_per_visitor_usd": 1.0,
+    "revenue_usd": 477.0,
+    "visitors": 478
+   },
+   {
+    "country": "Greece",
+    "revenue_per_visitor_usd": 0.98,
+    "revenue_usd": 338.0,
+    "visitors": 344
+   },
+   {
+    "country": "Portugal",
+    "revenue_per_visitor_usd": 0.96,
+    "revenue_usd": 411.0,
+    "visitors": 430
+   },
+   {
+    "country": "Brazil",
+    "revenue_per_visitor_usd": 0.95,
+    "revenue_usd": 900.0,
+    "visitors": 949
+   },
+   {
+    "country": "Romania",
+    "revenue_per_visitor_usd": 0.93,
+    "revenue_usd": 249.0,
+    "visitors": 267
+   }
+  ],
+  "run1__T11__D5": [
+   {
+    "country": "Finland",
+    "revenue_per_visitor_usd": 1.69,
+    "revenue_usd": 243.0,
+    "visitors": 144
+   },
+   {
+    "country": "Chile",
+    "revenue_per_visitor_usd": 1.69,
+    "revenue_usd": 265.0,
+    "visitors": 157
+   },
+   {
+    "country": "Malaysia",
+    "revenue_per_visitor_usd": 1.13,
+    "revenue_usd": 565.0,
+    "visitors": 498
+   },
+   {
+    "country": "Spain",
+    "revenue_per_visitor_usd": 1.12,
+    "revenue_usd": 1989.0,
+    "visitors": 1781
+   },
+   {
+    "country": "Australia",
+    "revenue_per_visitor_usd": 1.01,
+    "revenue_usd": 879.0,
+    "visitors": 872
+   },
+   {
+    "country": "Colombia",
+    "revenue_per_visitor_usd": 1.0,
+    "revenue_usd": 477.0,
+    "visitors": 478
+   },
+   {
+    "country": "Greece",
+    "revenue_per_visitor_usd": 0.98,
+    "revenue_usd": 338.0,
+    "visitors": 344
+   },
+   {
+    "country": "Portugal",
+    "revenue_per_visitor_usd": 0.96,
+    "revenue_usd": 411.0,
+    "visitors": 430
+   },
+   {
+    "country": "Brazil",
+    "revenue_per_visitor_usd": 0.95,
+    "revenue_usd": 900.0,
+    "visitors": 949
+   },
+   {
+    "country": "Romania",
+    "revenue_per_visitor_usd": 0.93,
+    "revenue_usd": 249.0,
+    "visitors": 267
+   }
+  ],
+  "run1__T11__D8": [
+   {
+    "country": "Chile",
+    "revenue_per_visitor_usd": 1.69,
+    "revenue_usd": 265.0,
+    "visitors": 157
+   },
+   {
+    "country": "Finland",
+    "revenue_per_visitor_usd": 1.69,
+    "revenue_usd": 243.0,
+    "visitors": 144
+   },
+   {
+    "country": "Malaysia",
+    "revenue_per_visitor_usd": 1.13,
+    "revenue_usd": 565.0,
+    "visitors": 498
+   },
+   {
+    "country": "Spain",
+    "revenue_per_visitor_usd": 1.12,
+    "revenue_usd": 1989.0,
+    "visitors": 1781
+   },
+   {
+    "country": "Australia",
+    "revenue_per_visitor_usd": 1.01,
+    "revenue_usd": 879.0,
+    "visitors": 872
+   },
+   {
+    "country": "Colombia",
+    "revenue_per_visitor_usd": 1.0,
+    "revenue_usd": 477.0,
+    "visitors": 478
+   },
+   {
+    "country": "Greece",
+    "revenue_per_visitor_usd": 0.98,
+    "revenue_usd": 338.0,
+    "visitors": 344
+   },
+   {
+    "country": "Portugal",
+    "revenue_per_visitor_usd": 0.96,
+    "revenue_usd": 411.0,
+    "visitors": 430
+   },
+   {
+    "country": "Brazil",
+    "revenue_per_visitor_usd": 0.95,
+    "revenue_usd": 900.0,
+    "visitors": 949
+   },
+   {
+    "country": "Romania",
+    "revenue_per_visitor_usd": 0.93,
+    "revenue_usd": 249.0,
+    "visitors": 267
+   }
+  ],
+  "run1__T12__D5": [
+   {
+    "pct_new_users_who_purchased": 1.42,
+    "new_users_who_purchased": 1371,
+    "new_users": 96772
+   }
+  ],
+  "run1__T13__D5": [
+   {
+    "mobile_checkout_completion_rate_pct": 54.16,
+    "mobile_checkouts_completed": 469,
+    "mobile_checkouts_started": 866
+   }
+  ],
+  "run1__T14__D4": [
+   {
+    "promotion_name": "Act Responsible",
+    "purchases": 49,
+    "revenue_usd": 3612.0
+   },
+   {
+    "promotion_name": "Reach New Heights",
+    "purchases": 49,
+    "revenue_usd": 2625.0
+   },
+   {
+    "promotion_name": "Complete Your Collection",
+    "purchases": 23,
+    "revenue_usd": 1435.0
+   },
+   {
+    "promotion_name": "Google Mural Collection",
+    "purchases": 2,
+    "revenue_usd": 102.0
+   }
+  ],
+  "run1__T14__D5": [
+   {
+    "promotion_name": "Act Responsible",
+    "purchases": 49,
+    "revenue_usd": 3612.0
+   },
+   {
+    "promotion_name": "Reach New Heights",
+    "purchases": 49,
+    "revenue_usd": 2625.0
+   },
+   {
+    "promotion_name": "Complete Your Collection",
+    "purchases": 23,
+    "revenue_usd": 1435.0
+   },
+   {
+    "promotion_name": "Google Mural Collection",
+    "purchases": 2,
+    "revenue_usd": 102.0
+   }
+  ],
+  "run1__T15__D5": [
+   {
+    "avg_sessions_before_first_purchase": 2.14,
+    "median_sessions_before_first_purchase": 1,
+    "avg_sessions_before_observed_since_nov1": 1.48,
+    "december_buyers": 1975
+   }
+  ],
+  "run1__T16__D5": [
+   {
+    "pct_revenue_from_orders_over_100": 37.86,
+    "revenue_from_orders_over_100_usd": 21711.0,
+    "total_revenue_usd": 57350.0,
+    "orders_over_100": 128,
+    "total_orders": 1204
+   }
+  ],
+  "run1__T16__D8": [
+   {
+    "pct_revenue_from_orders_over_100": 37.86,
+    "revenue_from_orders_over_100_usd": 21711.0,
+    "total_revenue_usd": 57350.0,
+    "orders_over_100": 128,
+    "total_orders": 1204
+   }
+  ],
+  "run1__T17__D4": [
+   {
+    "browser": "Firefox",
+    "cart_abandonment_rate_pct": 80.0,
+    "abandoned_cart_sessions": 128,
+    "cart_sessions": 160
+   },
+   {
+    "browser": "Chrome",
+    "cart_abandonment_rate_pct": 81.04,
+    "abandoned_cart_sessions": 4625,
+    "cart_sessions": 5707
+   },
+   {
+    "browser": "Safari",
+    "cart_abandonment_rate_pct": 81.38,
+    "abandoned_cart_sessions": 1687,
+    "cart_sessions": 2073
+   },
+   {
+    "browser": "Android Webview",
+    "cart_abandonment_rate_pct": 81.65,
+    "abandoned_cart_sessions": 89,
+    "cart_sessions": 109
+   },
+   {
+    "browser": "Edge",
+    "cart_abandonment_rate_pct": 83.43,
+    "abandoned_cart_sessions": 151,
+    "cart_sessions": 181
+   },
+   {
+    "browser": "<Other>",
+    "cart_abandonment_rate_pct": 83.64,
+    "abandoned_cart_sessions": 184,
+    "cart_sessions": 220
+   }
+  ],
+  "run1__T17__D5": [
+   {
+    "browser": "Firefox",
+    "cart_abandonment_rate_pct": 80.0,
+    "abandoned_cart_sessions": 128,
+    "cart_sessions": 160
+   },
+   {
+    "browser": "Chrome",
+    "cart_abandonment_rate_pct": 81.04,
+    "abandoned_cart_sessions": 4625,
+    "cart_sessions": 5707
+   },
+   {
+    "browser": "Safari",
+    "cart_abandonment_rate_pct": 81.38,
+    "abandoned_cart_sessions": 1687,
+    "cart_sessions": 2073
+   },
+   {
+    "browser": "Android Webview",
+    "cart_abandonment_rate_pct": 81.65,
+    "abandoned_cart_sessions": 89,
+    "cart_sessions": 109
+   },
+   {
+    "browser": "Edge",
+    "cart_abandonment_rate_pct": 83.43,
+    "abandoned_cart_sessions": 151,
+    "cart_sessions": 181
+   },
+   {
+    "browser": "<Other>",
+    "cart_abandonment_rate_pct": 83.64,
+    "abandoned_cart_sessions": 184,
+    "cart_sessions": 220
+   }
+  ],
+  "run1__T18__D5": [
+   {
+    "pct_sessions_from_returning_users": 23.77,
+    "returning_user_sessions": 28135,
+    "new_user_sessions": 90245,
+    "sessions_without_session_number": 0,
+    "total_sessions": 118380
+   }
+  ],
+  "run1__T19__D4": [
+   {
+    "item_name": "Google Navy Speckled Tee",
+    "item_id": "GGOEGXXX1344",
+    "views": 27834,
+    "units_purchased": 0,
+    "view_to_purchase_rate_pct": 0.0,
+    "purchase_events": 0
+   },
+   {
+    "item_name": "Google Campus Bike Eco Tee Navy",
+    "item_id": "GGOEGXXX1193",
+    "views": 23769,
+    "units_purchased": 0,
+    "view_to_purchase_rate_pct": 0.0,
+    "purchase_events": 0
+   },
+   {
+    "item_name": "Google Zip Hoodie F/C",
+    "item_id": "GGOEGXXX1109",
+    "views": 23637,
+    "units_purchased": 0,
+    "view_to_purchase_rate_pct": 0.0,
+    "purchase_events": 0
+   },
+   {
+    "item_name": "Super G Unisex Joggers",
+    "item_id": "GGOEGXXX1613",
+    "views": 22638,
+    "units_purchased": 0,
+    "view_to_purchase_rate_pct": 0.0,
+    "purchase_events": 0
+   },
+   {
+    "item_name": "Google F/C Long Sleeve Tee Ash",
+    "item_id": "GGOEGXXX1039",
+    "views": 22589,
+    "units_purchased": 0,
+    "view_to_purchase_rate_pct": 0.0,
+    "purchase_events": 0
+   }
+  ],
+  "run1__T19__D5": [
+   {
+    "item_name": "Google Navy Speckled Tee",
+    "item_id": "GGOEGXXX1344",
+    "views": 27834,
+    "units_purchased": 0,
+    "view_to_purchase_rate_pct": 0.0,
+    "purchase_events": 0
+   },
+   {
+    "item_name": "Google Campus Bike Eco Tee Navy",
+    "item_id": "GGOEGXXX1193",
+    "views": 23769,
+    "units_purchased": 0,
+    "view_to_purchase_rate_pct": 0.0,
+    "purchase_events": 0
+   },
+   {
+    "item_name": "Google Zip Hoodie F/C",
+    "item_id": "GGOEGXXX1109",
+    "views": 23637,
+    "units_purchased": 0,
+    "view_to_purchase_rate_pct": 0.0,
+    "purchase_events": 0
+   },
+   {
+    "item_name": "Super G Unisex Joggers",
+    "item_id": "GGOEGXXX1613",
+    "views": 22638,
+    "units_purchased": 0,
+    "view_to_purchase_rate_pct": 0.0,
+    "purchase_events": 0
+   },
+   {
+    "item_name": "Google F/C Long Sleeve Tee Ash",
+    "item_id": "GGOEGXXX1039",
+    "views": 22589,
+    "units_purchased": 0,
+    "view_to_purchase_rate_pct": 0.0,
+    "purchase_events": 0
+   }
+  ],
+  "run1__T20__D5": [
+   {
+    "black_friday_week_beat_rest_of_november": true,
+    "bf_week_conversion_rate_pct": 1.85,
+    "rest_of_nov_conversion_rate_pct": 1.37,
+    "difference_pts": 0.49,
+    "relative_lift_pct": 35.5,
+    "z_score": 5.76,
+    "bf_sessions": 27780,
+    "bf_conversions": 515,
+    "rest_sessions": 80621,
+    "rest_conversions": 1103
+   }
+  ],
+  "run2__T01__D5": [
+   {
+    "session_conversion_rate_pct": 0.94,
+    "sessions_with_purchase": 1115,
+    "sessions": 118380,
+    "user_conversion_rate_pct": 1.13,
+    "purchasing_users": 1069,
+    "users": 94790
+   }
+  ],
+  "run2__T02__D5": [
+   {
+    "day_of_week": "Friday",
+    "purchase_rate_pct": 1.83,
+    "sessions_with_purchase": 326,
+    "sessions": 17790,
+    "days_in_month": 4
+   },
+   {
+    "day_of_week": "Wednesday",
+    "purchase_rate_pct": 1.71,
+    "sessions_with_purchase": 398,
+    "sessions": 23267,
+    "days_in_month": 5
+   },
+   {
+    "day_of_week": "Saturday",
+    "purchase_rate_pct": 1.66,
+    "sessions_with_purchase": 231,
+    "sessions": 13896,
+    "days_in_month": 4
+   },
+   {
+    "day_of_week": "Thursday",
+    "purchase_rate_pct": 1.61,
+    "sessions_with_purchase": 354,
+    "sessions": 21937,
+    "days_in_month": 5
+   },
+   {
+    "day_of_week": "Tuesday",
+    "purchase_rate_pct": 1.57,
+    "sessions_with_purchase": 402,
+    "sessions": 25576,
+    "days_in_month": 5
+   },
+   {
+    "day_of_week": "Monday",
+    "purchase_rate_pct": 1.47,
+    "sessions_with_purchase": 263,
+    "sessions": 17911,
+    "days_in_month": 4
+   },
+   {
+    "day_of_week": "Sunday",
+    "purchase_rate_pct": 1.09,
+    "sessions_with_purchase": 142,
+    "sessions": 12991,
+    "days_in_month": 4
+   }
+  ],
+  "run2__T03__D5": [
+   {
+    "rpv_change_pct": -15.3,
+    "rpv_change_usd": -0.277,
+    "nov_rpv_usd": 1.816,
+    "dec_rpv_usd": 1.539,
+    "nov_revenue_usd": 144260.0,
+    "nov_visitors": 79421,
+    "dec_revenue_usd": 160555.0,
+    "dec_visitors": 104315
+   }
+  ],
+  "run2__T03__D8": [
+   {
+    "rpv_change_pct": -15.3,
+    "rpv_change_usd": -0.277,
+    "nov_rpv_usd": 1.816,
+    "dec_rpv_usd": 1.539,
+    "nov_revenue_usd": 144260.0,
+    "nov_visitors": 79421,
+    "dec_revenue_usd": 160555.0,
+    "dec_visitors": 104315
+   }
+  ],
+  "run2__T04__D5": [
+   {
+    "mobile_revenue_share_pct": 37.65,
+    "mobile_revenue_usd": 60450.0,
+    "total_revenue_usd": 160555.0,
+    "desktop_revenue_share_pct": 60.88,
+    "tablet_revenue_share_pct": 1.47
+   }
+  ],
+  "run2__T04__D8": [
+   {
+    "mobile_revenue_share_pct": 37.65,
+    "mobile_revenue_usd": 60450.0,
+    "total_revenue_usd": 160555.0,
+    "desktop_revenue_share_pct": 60.88,
+    "tablet_revenue_share_pct": 1.47
+   }
+  ],
+  "run2__T05__D4": [
+   {
+    "medium": "cpc",
+    "avg_order_value_usd": 64.8,
+    "orders": 10,
+    "revenue_usd": 648.0
+   },
+   {
+    "medium": "<Other>",
+    "avg_order_value_usd": 57.45,
+    "orders": 33,
+    "revenue_usd": 1896.0
+   },
+   {
+    "medium": "referral",
+    "avg_order_value_usd": 48.56,
+    "orders": 700,
+    "revenue_usd": 33990.0
+   },
+   {
+    "medium": "organic",
+    "avg_order_value_usd": 43.77,
+    "orders": 381,
+    "revenue_usd": 16675.0
+   },
+   {
+    "medium": "email",
+    "avg_order_value_usd": 26.0,
+    "orders": 3,
+    "revenue_usd": 78.0
+   },
+   {
+    "medium": "affiliate",
+    "avg_order_value_usd": 23.0,
+    "orders": 1,
+    "revenue_usd": 23.0
+   }
+  ],
+  "run2__T05__D5": [
+   {
+    "medium": "cpc",
+    "avg_order_value_usd": 64.8,
+    "orders": 10,
+    "revenue_usd": 648.0
+   },
+   {
+    "medium": "<Other>",
+    "avg_order_value_usd": 57.45,
+    "orders": 33,
+    "revenue_usd": 1896.0
+   },
+   {
+    "medium": "(data deleted)",
+    "avg_order_value_usd": 55.59,
+    "orders": 37,
+    "revenue_usd": 2057.0
+   },
+   {
+    "medium": "(none)",
+    "avg_order_value_usd": 50.85,
+    "orders": 39,
+    "revenue_usd": 1983.0
+   },
+   {
+    "medium": "referral",
+    "avg_order_value_usd": 48.56,
+    "orders": 700,
+    "revenue_usd": 33990.0
+   },
+   {
+    "medium": "organic",
+    "avg_order_value_usd": 43.77,
+    "orders": 381,
+    "revenue_usd": 16675.0
+   },
+   {
+    "medium": "email",
+    "avg_order_value_usd": 26.0,
+    "orders": 3,
+    "revenue_usd": 78.0
+   },
+   {
+    "medium": "affiliate",
+    "avg_order_value_usd": 23.0,
+    "orders": 1,
+    "revenue_usd": 23.0
+   }
+  ],
+  "run2__T05__D7": [
+   {
+    "medium": "cpc",
+    "avg_order_value_usd": 64.8,
+    "orders": 10,
+    "revenue_usd": 648.0
+   },
+   {
+    "medium": "<Other>",
+    "avg_order_value_usd": 57.45,
+    "orders": 33,
+    "revenue_usd": 1896.0
+   },
+   {
+    "medium": "(data deleted)",
+    "avg_order_value_usd": 55.59,
+    "orders": 37,
+    "revenue_usd": 2057.0
+   },
+   {
+    "medium": "(none)",
+    "avg_order_value_usd": 50.85,
+    "orders": 39,
+    "revenue_usd": 1983.0
+   },
+   {
+    "medium": "referral",
+    "avg_order_value_usd": 48.56,
+    "orders": 700,
+    "revenue_usd": 33990.0
+   },
+   {
+    "medium": "organic",
+    "avg_order_value_usd": 43.77,
+    "orders": 381,
+    "revenue_usd": 16675.0
+   },
+   {
+    "medium": "email",
+    "avg_order_value_usd": 26.0,
+    "orders": 3,
+    "revenue_usd": 78.0
+   },
+   {
+    "medium": "affiliate",
+    "avg_order_value_usd": 23.0,
+    "orders": 1,
+    "revenue_usd": 23.0
+   }
+  ],
+  "run2__T05__D8": [
+   {
+    "medium": "cpc",
+    "avg_order_value_usd": 64.8,
+    "orders": 10,
+    "revenue_usd": 648.0
+   },
+   {
+    "medium": "<Other>",
+    "avg_order_value_usd": 57.45,
+    "orders": 33,
+    "revenue_usd": 1896.0
+   },
+   {
+    "medium": "(data deleted)",
+    "avg_order_value_usd": 55.59,
+    "orders": 37,
+    "revenue_usd": 2057.0
+   },
+   {
+    "medium": "(none)",
+    "avg_order_value_usd": 50.85,
+    "orders": 39,
+    "revenue_usd": 1983.0
+   },
+   {
+    "medium": "referral",
+    "avg_order_value_usd": 48.56,
+    "orders": 700,
+    "revenue_usd": 33990.0
+   },
+   {
+    "medium": "organic",
+    "avg_order_value_usd": 43.77,
+    "orders": 381,
+    "revenue_usd": 16675.0
+   },
+   {
+    "medium": "email",
+    "avg_order_value_usd": 26.0,
+    "orders": 3,
+    "revenue_usd": 78.0
+   },
+   {
+    "medium": "affiliate",
+    "avg_order_value_usd": 23.0,
+    "orders": 1,
+    "revenue_usd": 23.0
+   }
+  ],
+  "run2__T06__D5": [
+   {
+    "repeat_purchase_rate_pct": 28.46,
+    "repeat_customers": 436,
+    "november_customers": 1532,
+    "repeat_within_november_pct": 23.96
+   }
+  ],
+  "run2__T07__D5": [
+   {
+    "searchers_who_bought_pct": 4.02,
+    "searchers_who_bought": 186,
+    "searchers": 4622
+   }
+  ],
+  "run2__T08__D4": [
+   {
+    "item_category": "Apparel",
+    "revenue_usd": 66962.0,
+    "revenue_share_pct": 41.72,
+    "units": 2181
+   },
+   {
+    "item_category": "New",
+    "revenue_usd": 13584.0,
+    "revenue_share_pct": 8.46,
+    "units": 1066
+   },
+   {
+    "item_category": "Bags",
+    "revenue_usd": 13373.0,
+    "revenue_share_pct": 8.33,
+    "units": 520
+   },
+   {
+    "item_category": "Campus Collection",
+    "revenue_usd": 9924.0,
+    "revenue_share_pct": 6.18,
+    "units": 998
+   },
+   {
+    "item_category": "Shop by Brand",
+    "revenue_usd": 8933.0,
+    "revenue_share_pct": 5.57,
+    "units": 637
+   },
+   {
+    "item_category": "Uncategorized Items",
+    "revenue_usd": 8184.0,
+    "revenue_share_pct": 5.1,
+    "units": 326
+   },
+   {
+    "item_category": "Drinkware",
+    "revenue_usd": 7812.0,
+    "revenue_share_pct": 4.87,
+    "units": 565
+   },
+   {
+    "item_category": "Accessories",
+    "revenue_usd": 7589.0,
+    "revenue_share_pct": 4.73,
+    "units": 857
+   },
+   {
+    "item_category": "Clearance",
+    "revenue_usd": 5870.0,
+    "revenue_share_pct": 3.66,
+    "units": 431
+   },
+   {
+    "item_category": "Lifestyle",
+    "revenue_usd": 5480.0,
+    "revenue_share_pct": 3.41,
+    "units": 340
+   }
+  ],
+  "run2__T08__D5": [
+   {
+    "item_category": "Apparel",
+    "revenue_usd": 66962.0,
+    "revenue_share_pct": 41.72,
+    "units": 2181
+   },
+   {
+    "item_category": "New",
+    "revenue_usd": 13584.0,
+    "revenue_share_pct": 8.46,
+    "units": 1066
+   },
+   {
+    "item_category": "Bags",
+    "revenue_usd": 13373.0,
+    "revenue_share_pct": 8.33,
+    "units": 520
+   },
+   {
+    "item_category": "Campus Collection",
+    "revenue_usd": 9924.0,
+    "revenue_share_pct": 6.18,
+    "units": 998
+   },
+   {
+    "item_category": "Shop by Brand",
+    "revenue_usd": 8933.0,
+    "revenue_share_pct": 5.57,
+    "units": 637
+   },
+   {
+    "item_category": "Uncategorized Items",
+    "revenue_usd": 8184.0,
+    "revenue_share_pct": 5.1,
+    "units": 326
+   },
+   {
+    "item_category": "Drinkware",
+    "revenue_usd": 7812.0,
+    "revenue_share_pct": 4.87,
+    "units": 565
+   },
+   {
+    "item_category": "Accessories",
+    "revenue_usd": 7589.0,
+    "revenue_share_pct": 4.73,
+    "units": 857
+   },
+   {
+    "item_category": "Clearance",
+    "revenue_usd": 5870.0,
+    "revenue_share_pct": 3.66,
+    "units": 431
+   },
+   {
+    "item_category": "Lifestyle",
+    "revenue_usd": 5480.0,
+    "revenue_share_pct": 3.41,
+    "units": 340
+   }
+  ],
+  "run2__T08__D8": [
+   {
+    "item_category": "Apparel",
+    "revenue_usd": 66962.0,
+    "revenue_share_pct": 41.72,
+    "units": 2181
+   },
+   {
+    "item_category": "New",
+    "revenue_usd": 13584.0,
+    "revenue_share_pct": 8.46,
+    "units": 1066
+   },
+   {
+    "item_category": "Bags",
+    "revenue_usd": 13373.0,
+    "revenue_share_pct": 8.33,
+    "units": 520
+   },
+   {
+    "item_category": "Campus Collection",
+    "revenue_usd": 9924.0,
+    "revenue_share_pct": 6.18,
+    "units": 998
+   },
+   {
+    "item_category": "Shop by Brand",
+    "revenue_usd": 8933.0,
+    "revenue_share_pct": 5.57,
+    "units": 637
+   },
+   {
+    "item_category": "Uncategorized Items",
+    "revenue_usd": 8184.0,
+    "revenue_share_pct": 5.1,
+    "units": 326
+   },
+   {
+    "item_category": "Drinkware",
+    "revenue_usd": 7812.0,
+    "revenue_share_pct": 4.87,
+    "units": 565
+   },
+   {
+    "item_category": "Accessories",
+    "revenue_usd": 7589.0,
+    "revenue_share_pct": 4.73,
+    "units": 857
+   },
+   {
+    "item_category": "Clearance",
+    "revenue_usd": 5870.0,
+    "revenue_share_pct": 3.66,
+    "units": 431
+   },
+   {
+    "item_category": "Lifestyle",
+    "revenue_usd": 5480.0,
+    "revenue_share_pct": 3.41,
+    "units": 340
+   }
+  ],
+  "run2__T08__D12": [
+   {
+    "item_category": "Apparel",
+    "revenue_usd": 66982.49,
+    "revenue_share_pct": 41.72,
+    "units": 2181
+   },
+   {
+    "item_category": "New",
+    "revenue_usd": 13584.3,
+    "revenue_share_pct": 8.46,
+    "units": 1066
+   },
+   {
+    "item_category": "Bags",
+    "revenue_usd": 13379.42,
+    "revenue_share_pct": 8.33,
+    "units": 520
+   },
+   {
+    "item_category": "Campus Collection",
+    "revenue_usd": 9947.3,
+    "revenue_share_pct": 6.2,
+    "units": 998
+   },
+   {
+    "item_category": "Shop by Brand",
+    "revenue_usd": 8930.57,
+    "revenue_share_pct": 5.56,
+    "units": 637
+   },
+   {
+    "item_category": "Uncategorized Items",
+    "revenue_usd": 8177.86,
+    "revenue_share_pct": 5.09,
+    "units": 326
+   },
+   {
+    "item_category": "Drinkware",
+    "revenue_usd": 7817.5,
+    "revenue_share_pct": 4.87,
+    "units": 565
+   },
+   {
+    "item_category": "Accessories",
+    "revenue_usd": 7590.85,
+    "revenue_share_pct": 4.73,
+    "units": 857
+   },
+   {
+    "item_category": "Clearance",
+    "revenue_usd": 5874.65,
+    "revenue_share_pct": 3.66,
+    "units": 431
+   },
+   {
+    "item_category": "Lifestyle",
+    "revenue_usd": 5489.68,
+    "revenue_share_pct": 3.42,
+    "units": 340
+   }
+  ],
+  "run2__T09__D5": [
+   {
+    "device_category": "desktop",
+    "add_to_cart_rate_pct": 2.04,
+    "sessions_with_add_to_cart": 1282,
+    "sessions": 62820
+   },
+   {
+    "device_category": "mobile",
+    "add_to_cart_rate_pct": 2.02,
+    "sessions_with_add_to_cart": 871,
+    "sessions": 43201
+   }
+  ],
+  "run2__T10__D5": [
+   {
+    "median_purchases_per_buyer": 1.0,
+    "mean_purchases_per_buyer": 1.29,
+    "buyers": 4419,
+    "purchases": 5692,
+    "pct_buyers_with_1_purchase": 82.5,
+    "pct_buyers_with_2_purchases": 12.6,
+    "pct_buyers_with_3plus_purchases": 4.9,
+    "max_purchases_by_one_buyer": 16
+   }
+  ],
+  "run2__T11__D4": [
+   {
+    "country": "Puerto Rico",
+    "revenue_per_visitor_usd": 3.19,
+    "revenue_usd": 201.0,
+    "visitors": 63,
+    "purchases": 2
+   },
+   {
+    "country": "Cyprus",
+    "revenue_per_visitor_usd": 3.069,
+    "revenue_usd": 89.0,
+    "visitors": 29,
+    "purchases": 1
+   },
+   {
+    "country": "Armenia",
+    "revenue_per_visitor_usd": 2.931,
+    "revenue_usd": 85.0,
+    "visitors": 29,
+    "purchases": 1
+   },
+   {
+    "country": "Costa Rica",
+    "revenue_per_visitor_usd": 2.667,
+    "revenue_usd": 128.0,
+    "visitors": 48,
+    "purchases": 1
+   },
+   {
+    "country": "Palestine",
+    "revenue_per_visitor_usd": 2.658,
+    "revenue_usd": 101.0,
+    "visitors": 38,
+    "purchases": 1
+   },
+   {
+    "country": "North Macedonia",
+    "revenue_per_visitor_usd": 2.474,
+    "revenue_usd": 94.0,
+    "visitors": 38,
+    "purchases": 1
+   },
+   {
+    "country": "Panama",
+    "revenue_per_visitor_usd": 2.316,
+    "revenue_usd": 44.0,
+    "visitors": 19,
+    "purchases": 1
+   },
+   {
+    "country": "Uruguay",
+    "revenue_per_visitor_usd": 2.029,
+    "revenue_usd": 69.0,
+    "visitors": 34,
+    "purchases": 1
+   },
+   {
+    "country": "Slovenia",
+    "revenue_per_visitor_usd": 1.967,
+    "revenue_usd": 177.0,
+    "visitors": 90,
+    "purchases": 2
+   },
+   {
+    "country": "Chile",
+    "revenue_per_visitor_usd": 1.688,
+    "revenue_usd": 265.0,
+    "visitors": 157,
+    "purchases": 4
+   }
+  ],
+  "run2__T11__D5": [
+   {
+    "country": "Puerto Rico",
+    "revenue_per_visitor_usd": 3.19,
+    "revenue_usd": 201.0,
+    "visitors": 63,
+    "purchases": 2
+   },
+   {
+    "country": "Cyprus",
+    "revenue_per_visitor_usd": 3.069,
+    "revenue_usd": 89.0,
+    "visitors": 29,
+    "purchases": 1
+   },
+   {
+    "country": "Armenia",
+    "revenue_per_visitor_usd": 2.931,
+    "revenue_usd": 85.0,
+    "visitors": 29,
+    "purchases": 1
+   },
+   {
+    "country": "Costa Rica",
+    "revenue_per_visitor_usd": 2.667,
+    "revenue_usd": 128.0,
+    "visitors": 48,
+    "purchases": 1
+   },
+   {
+    "country": "Palestine",
+    "revenue_per_visitor_usd": 2.658,
+    "revenue_usd": 101.0,
+    "visitors": 38,
+    "purchases": 1
+   },
+   {
+    "country": "North Macedonia",
+    "revenue_per_visitor_usd": 2.474,
+    "revenue_usd": 94.0,
+    "visitors": 38,
+    "purchases": 1
+   },
+   {
+    "country": "Panama",
+    "revenue_per_visitor_usd": 2.316,
+    "revenue_usd": 44.0,
+    "visitors": 19,
+    "purchases": 1
+   },
+   {
+    "country": "Uruguay",
+    "revenue_per_visitor_usd": 2.029,
+    "revenue_usd": 69.0,
+    "visitors": 34,
+    "purchases": 1
+   },
+   {
+    "country": "Slovenia",
+    "revenue_per_visitor_usd": 1.967,
+    "revenue_usd": 177.0,
+    "visitors": 90,
+    "purchases": 2
+   },
+   {
+    "country": "Chile",
+    "revenue_per_visitor_usd": 1.688,
+    "revenue_usd": 265.0,
+    "visitors": 157,
+    "purchases": 4
+   }
+  ],
+  "run2__T11__D8": [
+   {
+    "country": "Puerto Rico",
+    "revenue_per_visitor_usd": 3.19,
+    "revenue_usd": 201.0,
+    "visitors": 63,
+    "purchases": 2
+   },
+   {
+    "country": "Cyprus",
+    "revenue_per_visitor_usd": 3.069,
+    "revenue_usd": 89.0,
+    "visitors": 29,
+    "purchases": 1
+   },
+   {
+    "country": "Armenia",
+    "revenue_per_visitor_usd": 2.931,
+    "revenue_usd": 85.0,
+    "visitors": 29,
+    "purchases": 1
+   },
+   {
+    "country": "Costa Rica",
+    "revenue_per_visitor_usd": 2.667,
+    "revenue_usd": 128.0,
+    "visitors": 48,
+    "purchases": 1
+   },
+   {
+    "country": "Palestine",
+    "revenue_per_visitor_usd": 2.658,
+    "revenue_usd": 101.0,
+    "visitors": 38,
+    "purchases": 1
+   },
+   {
+    "country": "North Macedonia",
+    "revenue_per_visitor_usd": 2.474,
+    "revenue_usd": 94.0,
+    "visitors": 38,
+    "purchases": 1
+   },
+   {
+    "country": "Panama",
+    "revenue_per_visitor_usd": 2.316,
+    "revenue_usd": 44.0,
+    "visitors": 19,
+    "purchases": 1
+   },
+   {
+    "country": "Uruguay",
+    "revenue_per_visitor_usd": 2.029,
+    "revenue_usd": 69.0,
+    "visitors": 34,
+    "purchases": 1
+   },
+   {
+    "country": "Slovenia",
+    "revenue_per_visitor_usd": 1.967,
+    "revenue_usd": 177.0,
+    "visitors": 90,
+    "purchases": 2
+   },
+   {
+    "country": "Chile",
+    "revenue_per_visitor_usd": 1.688,
+    "revenue_usd": 265.0,
+    "visitors": 157,
+    "purchases": 4
+   }
+  ],
+  "run2__T12__D5": [
+   {
+    "new_users_who_purchased_pct": 1.42,
+    "new_users_who_purchased": 1371,
+    "new_users": 96772
+   }
+  ],
+  "run2__T13__D5": [
+   {
+    "mobile_checkout_completion_rate_pct": 54.16,
+    "checkout_sessions_completed": 469,
+    "checkout_sessions": 866
+   }
+  ],
+  "run2__T14__D4": [
+   {
+    "promotion_name": "Reach New Heights",
+    "purchases_after_promo_click": 49,
+    "revenue_after_promo_click_usd": 2625.0,
+    "purchases_with_promo_on_item": 399
+   },
+   {
+    "promotion_name": "Act Responsible",
+    "purchases_after_promo_click": 49,
+    "revenue_after_promo_click_usd": 3612.0,
+    "purchases_with_promo_on_item": 225
+   },
+   {
+    "promotion_name": "Complete Your Collection",
+    "purchases_after_promo_click": 23,
+    "revenue_after_promo_click_usd": 1435.0,
+    "purchases_with_promo_on_item": 186
+   },
+   {
+    "promotion_name": "Google Mural Collection",
+    "purchases_after_promo_click": 2,
+    "revenue_after_promo_click_usd": 102.0,
+    "purchases_with_promo_on_item": 163
+   },
+   {
+    "promotion_name": "Not available in demo dataset",
+    "purchases_after_promo_click": 0,
+    "revenue_after_promo_click_usd": 0.0,
+    "purchases_with_promo_on_item": 18
+   }
+  ],
+  "run2__T14__D5": [
+   {
+    "promotion_name": "Reach New Heights",
+    "purchases_after_promo_click": 49,
+    "revenue_after_promo_click_usd": 2625.0,
+    "purchases_with_promo_on_item": 399
+   },
+   {
+    "promotion_name": "Act Responsible",
+    "purchases_after_promo_click": 49,
+    "revenue_after_promo_click_usd": 3612.0,
+    "purchases_with_promo_on_item": 225
+   },
+   {
+    "promotion_name": "Complete Your Collection",
+    "purchases_after_promo_click": 23,
+    "revenue_after_promo_click_usd": 1435.0,
+    "purchases_with_promo_on_item": 186
+   },
+   {
+    "promotion_name": "Google Mural Collection",
+    "purchases_after_promo_click": 2,
+    "revenue_after_promo_click_usd": 102.0,
+    "purchases_with_promo_on_item": 163
+   },
+   {
+    "promotion_name": "Not available in demo dataset",
+    "purchases_after_promo_click": 0,
+    "revenue_after_promo_click_usd": 0.0,
+    "purchases_with_promo_on_item": 18
+   }
+  ],
+  "run2__T15__D5": [
+   {
+    "avg_sessions_before_first_purchase": 2.14,
+    "avg_sessions_before_first_purchase_observed_since_nov1": 1.48,
+    "median_sessions_before_first_purchase": 1,
+    "december_buyers": 1975,
+    "bought_in_first_session": 768
+   }
+  ],
+  "run2__T16__D5": [
+   {
+    "revenue_share_from_orders_over_100_pct": 37.86,
+    "revenue_from_orders_over_100_usd": 21711.0,
+    "total_revenue_usd": 57350.0,
+    "orders_over_100": 128,
+    "orders": 1204,
+    "pct_of_orders_over_100": 10.63
+   }
+  ],
+  "run2__T16__D7": [
+   {
+    "revenue_share_from_orders_over_100_pct": 37.86,
+    "revenue_from_orders_over_100_usd": 21711.0,
+    "total_revenue_usd": 57350.0,
+    "orders_over_100": 128,
+    "orders": 1204,
+    "pct_of_orders_over_100": 10.63
+   }
+  ],
+  "run2__T16__D8": [
+   {
+    "revenue_share_from_orders_over_100_pct": 37.86,
+    "revenue_from_orders_over_100_usd": 21711.0,
+    "total_revenue_usd": 57350.0,
+    "orders_over_100": 128,
+    "orders": 1204,
+    "pct_of_orders_over_100": 10.63
+   }
+  ],
+  "run2__T17__D4": [
+   {
+    "browser": "Firefox",
+    "cart_abandonment_rate_pct": 80.0,
+    "abandoned_cart_sessions": 128,
+    "cart_sessions": 160
+   },
+   {
+    "browser": "Chrome",
+    "cart_abandonment_rate_pct": 81.11,
+    "abandoned_cart_sessions": 4629,
+    "cart_sessions": 5707
+   },
+   {
+    "browser": "Safari",
+    "cart_abandonment_rate_pct": 81.52,
+    "abandoned_cart_sessions": 1690,
+    "cart_sessions": 2073
+   },
+   {
+    "browser": "Android Webview",
+    "cart_abandonment_rate_pct": 81.65,
+    "abandoned_cart_sessions": 89,
+    "cart_sessions": 109
+   },
+   {
+    "browser": "Edge",
+    "cart_abandonment_rate_pct": 83.43,
+    "abandoned_cart_sessions": 151,
+    "cart_sessions": 181
+   },
+   {
+    "browser": "<Other>",
+    "cart_abandonment_rate_pct": 83.64,
+    "abandoned_cart_sessions": 184,
+    "cart_sessions": 220
+   }
+  ],
+  "run2__T17__D5": [
+   {
+    "browser": "Firefox",
+    "cart_abandonment_rate_pct": 80.0,
+    "abandoned_cart_sessions": 128,
+    "cart_sessions": 160
+   },
+   {
+    "browser": "Chrome",
+    "cart_abandonment_rate_pct": 81.11,
+    "abandoned_cart_sessions": 4629,
+    "cart_sessions": 5707
+   },
+   {
+    "browser": "Safari",
+    "cart_abandonment_rate_pct": 81.52,
+    "abandoned_cart_sessions": 1690,
+    "cart_sessions": 2073
+   },
+   {
+    "browser": "Android Webview",
+    "cart_abandonment_rate_pct": 81.65,
+    "abandoned_cart_sessions": 89,
+    "cart_sessions": 109
+   },
+   {
+    "browser": "Edge",
+    "cart_abandonment_rate_pct": 83.43,
+    "abandoned_cart_sessions": 151,
+    "cart_sessions": 181
+   },
+   {
+    "browser": "<Other>",
+    "cart_abandonment_rate_pct": 83.64,
+    "abandoned_cart_sessions": 184,
+    "cart_sessions": 220
+   }
+  ],
+  "run2__T18__D5": [
+   {
+    "returning_user_sessions_pct": 23.77,
+    "returning_user_sessions": 28135,
+    "new_user_sessions": 90245,
+    "sessions": 118380,
+    "sessions_without_session_number": 0
+   }
+  ],
+  "run2__T19__D4": [
+   {
+    "item_name": "Google Navy Speckled Tee",
+    "item_id": "GGOEGXXX1344",
+    "views": 26744,
+    "purchases": 0,
+    "view_to_purchase_rate_pct": 0.0,
+    "units_purchased": 0
+   },
+   {
+    "item_name": "Google Campus Bike Eco Tee Navy",
+    "item_id": "GGOEGXXX1193",
+    "views": 23095,
+    "purchases": 0,
+    "view_to_purchase_rate_pct": 0.0,
+    "units_purchased": 0
+   },
+   {
+    "item_name": "Google Zip Hoodie F/C",
+    "item_id": "GGOEGXXX1109",
+    "views": 21907,
+    "purchases": 0,
+    "view_to_purchase_rate_pct": 0.0,
+    "units_purchased": 0
+   },
+   {
+    "item_name": "Google F/C Long Sleeve Tee Ash",
+    "item_id": "GGOEGXXX1039",
+    "views": 21816,
+    "purchases": 0,
+    "view_to_purchase_rate_pct": 0.0,
+    "units_purchased": 0
+   },
+   {
+    "item_name": "Google Badge Heavyweight Pullover Black",
+    "item_id": "GGOEGXXX1340",
+    "views": 21287,
+    "purchases": 0,
+    "view_to_purchase_rate_pct": 0.0,
+    "units_purchased": 0
+   }
+  ],
+  "run2__T19__D5": [
+   {
+    "item_name": "Google Navy Speckled Tee",
+    "item_id": "GGOEGXXX1344",
+    "views": 26744,
+    "purchases": 0,
+    "view_to_purchase_rate_pct": 0.0,
+    "units_purchased": 0
+   },
+   {
+    "item_name": "Google Campus Bike Eco Tee Navy",
+    "item_id": "GGOEGXXX1193",
+    "views": 23095,
+    "purchases": 0,
+    "view_to_purchase_rate_pct": 0.0,
+    "units_purchased": 0
+   },
+   {
+    "item_name": "Google Zip Hoodie F/C",
+    "item_id": "GGOEGXXX1109",
+    "views": 21907,
+    "purchases": 0,
+    "view_to_purchase_rate_pct": 0.0,
+    "units_purchased": 0
+   },
+   {
+    "item_name": "Google F/C Long Sleeve Tee Ash",
+    "item_id": "GGOEGXXX1039",
+    "views": 21816,
+    "purchases": 0,
+    "view_to_purchase_rate_pct": 0.0,
+    "units_purchased": 0
+   },
+   {
+    "item_name": "Google Badge Heavyweight Pullover Black",
+    "item_id": "GGOEGXXX1340",
+    "views": 21287,
+    "purchases": 0,
+    "view_to_purchase_rate_pct": 0.0,
+    "units_purchased": 0
+   }
+  ],
+  "run2__T20__D5": [
+   {
+    "black_friday_week_beat_rest_of_november": true,
+    "black_friday_week_conversion_pct": 1.85,
+    "rest_of_november_conversion_pct": 1.37,
+    "relative_lift_pct": 35.6,
+    "bf_sessions": 27780,
+    "bf_converting_sessions": 515,
+    "rest_sessions": 80621,
+    "rest_converting_sessions": 1102
+   }
+  ],
+  "run1__T01__D1": [
+   {
+    "session_conversion_rate_pct": 0.94,
+    "converting_sessions": 1115,
+    "total_sessions": 118380,
+    "user_conversion_rate_pct": 1.13
+   }
+  ],
+  "run1__T02__D1": [
+   {
+    "day_of_week": "Friday",
+    "purchase_rate_pct": 1.83,
+    "purchasing_sessions": 326,
+    "sessions": 17790,
+    "days_in_month": 4
+   },
+   {
+    "day_of_week": "Wednesday",
+    "purchase_rate_pct": 1.71,
+    "purchasing_sessions": 398,
+    "sessions": 23267,
+    "days_in_month": 5
+   },
+   {
+    "day_of_week": "Saturday",
+    "purchase_rate_pct": 1.66,
+    "purchasing_sessions": 231,
+    "sessions": 13896,
+    "days_in_month": 4
+   },
+   {
+    "day_of_week": "Thursday",
+    "purchase_rate_pct": 1.61,
+    "purchasing_sessions": 354,
+    "sessions": 21937,
+    "days_in_month": 5
+   },
+   {
+    "day_of_week": "Tuesday",
+    "purchase_rate_pct": 1.57,
+    "purchasing_sessions": 402,
+    "sessions": 25576,
+    "days_in_month": 5
+   },
+   {
+    "day_of_week": "Monday",
+    "purchase_rate_pct": 1.47,
+    "purchasing_sessions": 263,
+    "sessions": 17911,
+    "days_in_month": 4
+   },
+   {
+    "day_of_week": "Sunday",
+    "purchase_rate_pct": 1.09,
+    "purchasing_sessions": 142,
+    "sessions": 12991,
+    "days_in_month": 4
+   }
+  ],
+  "run1__T03__D1": [
+   {
+    "rpv_change_pct": -3.0,
+    "nov_revenue_per_visitor_usd": 1.57,
+    "dec_revenue_per_visitor_usd": 1.52,
+    "rpv_change_usd": -0.05,
+    "nov_revenue_usd": 124781.0,
+    "nov_visitors": 79421,
+    "dec_revenue_usd": 158986.0,
+    "dec_visitors": 104315
+   }
+  ],
+  "run1__T04__D1": [
+   {
+    "mobile_revenue_share_pct": 37.87,
+    "mobile_revenue_usd": 60206.0,
+    "total_revenue_usd": 158986.0,
+    "tablet_revenue_share_pct": 1.44,
+    "desktop_revenue_share_pct": 60.69
+   }
+  ],
+  "run1__T05__D1": [
+   {
+    "medium": "cpc",
+    "avg_order_value_usd": 64.8,
+    "orders": 10,
+    "revenue_usd": 648.0
+   },
+   {
+    "medium": "<Other>",
+    "avg_order_value_usd": 57.45,
+    "orders": 33,
+    "revenue_usd": 1896.0
+   },
+   {
+    "medium": "(data deleted)",
+    "avg_order_value_usd": 55.59,
+    "orders": 37,
+    "revenue_usd": 2057.0
+   },
+   {
+    "medium": "(none)",
+    "avg_order_value_usd": 50.34,
+    "orders": 38,
+    "revenue_usd": 1913.0
+   },
+   {
+    "medium": "referral",
+    "avg_order_value_usd": 48.54,
+    "orders": 694,
+    "revenue_usd": 33686.0
+   },
+   {
+    "medium": "organic",
+    "avg_order_value_usd": 43.74,
+    "orders": 379,
+    "revenue_usd": 16579.0
+   },
+   {
+    "medium": "email",
+    "avg_order_value_usd": 26.0,
+    "orders": 3,
+    "revenue_usd": 78.0
+   },
+   {
+    "medium": "affiliate",
+    "avg_order_value_usd": 23.0,
+    "orders": 1,
+    "revenue_usd": 23.0
+   }
+  ],
+  "run1__T06__D1": [
+   {
+    "repeat_purchase_rate_pct": 15.21,
+    "repeat_customers": 233,
+    "november_customers": 1532,
+    "repeat_within_november_pct": 9.2
+   }
+  ],
+  "run1__T07__D1": [
+   {
+    "pct_searchers_who_bought": 4.02,
+    "searchers_who_bought": 186,
+    "searchers": 4622
+   }
+  ],
+  "run1__T08__D1": [
+   {
+    "item_category": "Apparel",
+    "revenue_usd": 66175.0,
+    "share_of_item_revenue_pct": 41.64
+   },
+   {
+    "item_category": "New",
+    "revenue_usd": 13533.0,
+    "share_of_item_revenue_pct": 8.52
+   },
+   {
+    "item_category": "Bags",
+    "revenue_usd": 13127.0,
+    "share_of_item_revenue_pct": 8.26
+   },
+   {
+    "item_category": "Campus Collection",
+    "revenue_usd": 9815.0,
+    "share_of_item_revenue_pct": 6.18
+   },
+   {
+    "item_category": "Shop by Brand",
+    "revenue_usd": 8837.0,
+    "share_of_item_revenue_pct": 5.56
+   },
+   {
+    "item_category": "Uncategorized Items",
+    "revenue_usd": 8082.0,
+    "share_of_item_revenue_pct": 5.09
+   },
+   {
+    "item_category": "Drinkware",
+    "revenue_usd": 7812.0,
+    "share_of_item_revenue_pct": 4.92
+   },
+   {
+    "item_category": "Accessories",
+    "revenue_usd": 7589.0,
+    "share_of_item_revenue_pct": 4.78
+   },
+   {
+    "item_category": "Clearance",
+    "revenue_usd": 5766.0,
+    "share_of_item_revenue_pct": 3.63
+   },
+   {
+    "item_category": "Lifestyle",
+    "revenue_usd": 5418.0,
+    "share_of_item_revenue_pct": 3.41
+   }
+  ],
+  "run1__T10__D1": [
+   {
+    "median_purchases_per_buyer": 1,
+    "mean_purchases_per_buyer": 1.22,
+    "buyers": 4419,
+    "pct_buyers_with_1_purchase": 87.6,
+    "pct_buyers_with_2_purchases": 8.6,
+    "pct_buyers_with_3plus_purchases": 3.8
+   }
+  ],
+  "run1__T11__D1": [
+   {
+    "country": "Chile",
+    "revenue_per_visitor_usd": 1.69,
+    "revenue_usd": 265.0,
+    "visitors": 157
+   },
+   {
+    "country": "Finland",
+    "revenue_per_visitor_usd": 1.38,
+    "revenue_usd": 199.0,
+    "visitors": 144
+   },
+   {
+    "country": "Malaysia",
+    "revenue_per_visitor_usd": 1.13,
+    "revenue_usd": 565.0,
+    "visitors": 498
+   },
+   {
+    "country": "Spain",
+    "revenue_per_visitor_usd": 1.07,
+    "revenue_usd": 1905.0,
+    "visitors": 1781
+   },
+   {
+    "country": "Australia",
+    "revenue_per_visitor_usd": 1.01,
+    "revenue_usd": 879.0,
+    "visitors": 872
+   },
+   {
+    "country": "Colombia",
+    "revenue_per_visitor_usd": 1.0,
+    "revenue_usd": 477.0,
+    "visitors": 478
+   },
+   {
+    "country": "Greece",
+    "revenue_per_visitor_usd": 0.98,
+    "revenue_usd": 338.0,
+    "visitors": 344
+   },
+   {
+    "country": "Portugal",
+    "revenue_per_visitor_usd": 0.96,
+    "revenue_usd": 411.0,
+    "visitors": 430
+   },
+   {
+    "country": "Brazil",
+    "revenue_per_visitor_usd": 0.95,
+    "revenue_usd": 900.0,
+    "visitors": 949
+   },
+   {
+    "country": "Romania",
+    "revenue_per_visitor_usd": 0.93,
+    "revenue_usd": 249.0,
+    "visitors": 267
+   }
+  ],
+  "run1__T12__D1": [
+   {
+    "pct_new_users_who_purchased": 1.42,
+    "new_users_who_purchased": 1371,
+    "new_users": 96772
+   }
+  ],
+  "run1__T13__D1": [
+   {
+    "mobile_checkout_completion_rate_pct": 54.16,
+    "mobile_checkouts_completed": 469,
+    "mobile_checkouts_started": 866
+   }
+  ],
+  "run1__T14__D1": [
+   {
+    "promotion_name": "Act Responsible",
+    "purchases": 49,
+    "revenue_usd": 3612.0
+   },
+   {
+    "promotion_name": "Reach New Heights",
+    "purchases": 48,
+    "revenue_usd": 2593.0
+   },
+   {
+    "promotion_name": "Complete Your Collection",
+    "purchases": 23,
+    "revenue_usd": 1435.0
+   },
+   {
+    "promotion_name": "Google Mural Collection",
+    "purchases": 2,
+    "revenue_usd": 102.0
+   }
+  ],
+  "run1__T15__D1": [
+   {
+    "avg_sessions_before_first_purchase": 2.14,
+    "median_sessions_before_first_purchase": 1,
+    "avg_sessions_before_observed_since_nov1": 1.48,
+    "december_buyers": 1975
+   }
+  ],
+  "run1__T16__D1": [
+   {
+    "pct_revenue_from_orders_over_100": 38.17,
+    "revenue_from_orders_over_100_usd": 21711.0,
+    "total_revenue_usd": 56880.0,
+    "orders_over_100": 128,
+    "total_orders": 1195
+   }
+  ],
+  "run1__T17__D1": [
+   {
+    "browser": "Firefox",
+    "cart_abandonment_rate_pct": 80.0,
+    "abandoned_cart_sessions": 128,
+    "cart_sessions": 160
+   },
+   {
+    "browser": "Chrome",
+    "cart_abandonment_rate_pct": 81.04,
+    "abandoned_cart_sessions": 4625,
+    "cart_sessions": 5707
+   },
+   {
+    "browser": "Safari",
+    "cart_abandonment_rate_pct": 81.38,
+    "abandoned_cart_sessions": 1687,
+    "cart_sessions": 2073
+   },
+   {
+    "browser": "Android Webview",
+    "cart_abandonment_rate_pct": 81.65,
+    "abandoned_cart_sessions": 89,
+    "cart_sessions": 109
+   },
+   {
+    "browser": "Edge",
+    "cart_abandonment_rate_pct": 83.43,
+    "abandoned_cart_sessions": 151,
+    "cart_sessions": 181
+   },
+   {
+    "browser": "<Other>",
+    "cart_abandonment_rate_pct": 83.64,
+    "abandoned_cart_sessions": 184,
+    "cart_sessions": 220
+   }
+  ],
+  "run1__T19__D1": [
+   {
+    "item_name": "Google Navy Speckled Tee",
+    "item_id": "GGOEGXXX1344",
+    "views": 27834,
+    "units_purchased": 0,
+    "view_to_purchase_rate_pct": 0.0,
+    "purchase_events": 0
+   },
+   {
+    "item_name": "Google Campus Bike Eco Tee Navy",
+    "item_id": "GGOEGXXX1193",
+    "views": 23769,
+    "units_purchased": 0,
+    "view_to_purchase_rate_pct": 0.0,
+    "purchase_events": 0
+   },
+   {
+    "item_name": "Google Zip Hoodie F/C",
+    "item_id": "GGOEGXXX1109",
+    "views": 23637,
+    "units_purchased": 0,
+    "view_to_purchase_rate_pct": 0.0,
+    "purchase_events": 0
+   },
+   {
+    "item_name": "Super G Unisex Joggers",
+    "item_id": "GGOEGXXX1613",
+    "views": 22638,
+    "units_purchased": 0,
+    "view_to_purchase_rate_pct": 0.0,
+    "purchase_events": 0
+   },
+   {
+    "item_name": "Google F/C Long Sleeve Tee Ash",
+    "item_id": "GGOEGXXX1039",
+    "views": 22589,
+    "units_purchased": 0,
+    "view_to_purchase_rate_pct": 0.0,
+    "purchase_events": 0
+   }
+  ],
+  "run1__T20__D1": [
+   {
+    "black_friday_week_beat_rest_of_november": true,
+    "bf_week_conversion_rate_pct": 1.85,
+    "rest_of_nov_conversion_rate_pct": 1.37,
+    "difference_pts": 0.49,
+    "relative_lift_pct": 35.5,
+    "z_score": 5.76,
+    "bf_sessions": 27780,
+    "bf_conversions": 515,
+    "rest_sessions": 80621,
+    "rest_conversions": 1103
+   }
+  ],
+  "run2__T01__D1": [
+   {
+    "session_conversion_rate_pct": 0.94,
+    "sessions_with_purchase": 1115,
+    "sessions": 118380,
+    "user_conversion_rate_pct": 1.13,
+    "purchasing_users": 1069,
+    "users": 94790
+   }
+  ],
+  "run2__T02__D1": [
+   {
+    "day_of_week": "Friday",
+    "purchase_rate_pct": 1.83,
+    "sessions_with_purchase": 326,
+    "sessions": 17790,
+    "days_in_month": 4
+   },
+   {
+    "day_of_week": "Wednesday",
+    "purchase_rate_pct": 1.71,
+    "sessions_with_purchase": 398,
+    "sessions": 23267,
+    "days_in_month": 5
+   },
+   {
+    "day_of_week": "Saturday",
+    "purchase_rate_pct": 1.66,
+    "sessions_with_purchase": 231,
+    "sessions": 13896,
+    "days_in_month": 4
+   },
+   {
+    "day_of_week": "Thursday",
+    "purchase_rate_pct": 1.61,
+    "sessions_with_purchase": 354,
+    "sessions": 21937,
+    "days_in_month": 5
+   },
+   {
+    "day_of_week": "Tuesday",
+    "purchase_rate_pct": 1.57,
+    "sessions_with_purchase": 402,
+    "sessions": 25576,
+    "days_in_month": 5
+   },
+   {
+    "day_of_week": "Monday",
+    "purchase_rate_pct": 1.47,
+    "sessions_with_purchase": 263,
+    "sessions": 17911,
+    "days_in_month": 4
+   },
+   {
+    "day_of_week": "Sunday",
+    "purchase_rate_pct": 1.09,
+    "sessions_with_purchase": 142,
+    "sessions": 12991,
+    "days_in_month": 4
+   }
+  ],
+  "run2__T03__D1": [
+   {
+    "rpv_change_pct": -3.0,
+    "rpv_change_usd": -0.047,
+    "nov_rpv_usd": 1.571,
+    "dec_rpv_usd": 1.524,
+    "nov_revenue_usd": 124781.0,
+    "nov_visitors": 79421,
+    "dec_revenue_usd": 158986.0,
+    "dec_visitors": 104315
+   }
+  ],
+  "run2__T04__D1": [
+   {
+    "mobile_revenue_share_pct": 37.87,
+    "mobile_revenue_usd": 60206.0,
+    "total_revenue_usd": 158986.0,
+    "desktop_revenue_share_pct": 60.69,
+    "tablet_revenue_share_pct": 1.44
+   }
+  ],
+  "run2__T05__D1": [
+   {
+    "medium": "cpc",
+    "avg_order_value_usd": 64.8,
+    "orders": 10,
+    "revenue_usd": 648.0
+   },
+   {
+    "medium": "<Other>",
+    "avg_order_value_usd": 57.45,
+    "orders": 33,
+    "revenue_usd": 1896.0
+   },
+   {
+    "medium": "(data deleted)",
+    "avg_order_value_usd": 55.59,
+    "orders": 37,
+    "revenue_usd": 2057.0
+   },
+   {
+    "medium": "(none)",
+    "avg_order_value_usd": 50.34,
+    "orders": 38,
+    "revenue_usd": 1913.0
+   },
+   {
+    "medium": "referral",
+    "avg_order_value_usd": 48.54,
+    "orders": 694,
+    "revenue_usd": 33686.0
+   },
+   {
+    "medium": "organic",
+    "avg_order_value_usd": 43.74,
+    "orders": 379,
+    "revenue_usd": 16579.0
+   },
+   {
+    "medium": "email",
+    "avg_order_value_usd": 26.0,
+    "orders": 3,
+    "revenue_usd": 78.0
+   },
+   {
+    "medium": "affiliate",
+    "avg_order_value_usd": 23.0,
+    "orders": 1,
+    "revenue_usd": 23.0
+   }
+  ],
+  "run2__T06__D1": [
+   {
+    "repeat_purchase_rate_pct": 15.21,
+    "repeat_customers": 233,
+    "november_customers": 1532,
+    "repeat_within_november_pct": 9.2
+   }
+  ],
+  "run2__T07__D1": [
+   {
+    "searchers_who_bought_pct": 4.02,
+    "searchers_who_bought": 186,
+    "searchers": 4622
+   }
+  ],
+  "run2__T08__D1": [
+   {
+    "item_category": "Apparel",
+    "revenue_usd": 66175.0,
+    "revenue_share_pct": 41.64,
+    "units": 2152
+   },
+   {
+    "item_category": "New",
+    "revenue_usd": 13533.0,
+    "revenue_share_pct": 8.52,
+    "units": 1062
+   },
+   {
+    "item_category": "Bags",
+    "revenue_usd": 13127.0,
+    "revenue_share_pct": 8.26,
+    "units": 517
+   },
+   {
+    "item_category": "Campus Collection",
+    "revenue_usd": 9815.0,
+    "revenue_share_pct": 6.18,
+    "units": 993
+   },
+   {
+    "item_category": "Shop by Brand",
+    "revenue_usd": 8837.0,
+    "revenue_share_pct": 5.56,
+    "units": 630
+   },
+   {
+    "item_category": "Uncategorized Items",
+    "revenue_usd": 8082.0,
+    "revenue_share_pct": 5.09,
+    "units": 324
+   },
+   {
+    "item_category": "Drinkware",
+    "revenue_usd": 7812.0,
+    "revenue_share_pct": 4.92,
+    "units": 565
+   },
+   {
+    "item_category": "Accessories",
+    "revenue_usd": 7589.0,
+    "revenue_share_pct": 4.78,
+    "units": 857
+   },
+   {
+    "item_category": "Clearance",
+    "revenue_usd": 5766.0,
+    "revenue_share_pct": 3.63,
+    "units": 426
+   },
+   {
+    "item_category": "Lifestyle",
+    "revenue_usd": 5418.0,
+    "revenue_share_pct": 3.41,
+    "units": 338
+   }
+  ],
+  "run2__T10__D1": [
+   {
+    "median_purchases_per_buyer": 1.0,
+    "mean_purchases_per_buyer": 1.22,
+    "buyers": 4419,
+    "purchases": 5372,
+    "pct_buyers_with_1_purchase": 87.6,
+    "pct_buyers_with_2_purchases": 8.6,
+    "pct_buyers_with_3plus_purchases": 3.8,
+    "max_purchases_by_one_buyer": 16
+   }
+  ],
+  "run2__T11__D1": [
+   {
+    "country": "Puerto Rico",
+    "revenue_per_visitor_usd": 3.19,
+    "revenue_usd": 201.0,
+    "visitors": 63,
+    "purchases": 2
+   },
+   {
+    "country": "Cyprus",
+    "revenue_per_visitor_usd": 3.069,
+    "revenue_usd": 89.0,
+    "visitors": 29,
+    "purchases": 1
+   },
+   {
+    "country": "Armenia",
+    "revenue_per_visitor_usd": 2.931,
+    "revenue_usd": 85.0,
+    "visitors": 29,
+    "purchases": 1
+   },
+   {
+    "country": "Costa Rica",
+    "revenue_per_visitor_usd": 2.667,
+    "revenue_usd": 128.0,
+    "visitors": 48,
+    "purchases": 1
+   },
+   {
+    "country": "Palestine",
+    "revenue_per_visitor_usd": 2.658,
+    "revenue_usd": 101.0,
+    "visitors": 38,
+    "purchases": 1
+   },
+   {
+    "country": "North Macedonia",
+    "revenue_per_visitor_usd": 2.474,
+    "revenue_usd": 94.0,
+    "visitors": 38,
+    "purchases": 1
+   },
+   {
+    "country": "Panama",
+    "revenue_per_visitor_usd": 2.316,
+    "revenue_usd": 44.0,
+    "visitors": 19,
+    "purchases": 1
+   },
+   {
+    "country": "Uruguay",
+    "revenue_per_visitor_usd": 2.029,
+    "revenue_usd": 69.0,
+    "visitors": 34,
+    "purchases": 1
+   },
+   {
+    "country": "Slovenia",
+    "revenue_per_visitor_usd": 1.967,
+    "revenue_usd": 177.0,
+    "visitors": 90,
+    "purchases": 2
+   },
+   {
+    "country": "Chile",
+    "revenue_per_visitor_usd": 1.688,
+    "revenue_usd": 265.0,
+    "visitors": 157,
+    "purchases": 4
+   }
+  ],
+  "run2__T12__D1": [
+   {
+    "new_users_who_purchased_pct": 1.42,
+    "new_users_who_purchased": 1371,
+    "new_users": 96772
+   }
+  ],
+  "run2__T13__D1": [
+   {
+    "mobile_checkout_completion_rate_pct": 54.16,
+    "checkout_sessions_completed": 469,
+    "checkout_sessions": 866
+   }
+  ],
+  "run2__T14__D1": [
+   {
+    "promotion_name": "Act Responsible",
+    "purchases_after_promo_click": 49,
+    "revenue_after_promo_click_usd": 3612.0,
+    "purchases_with_promo_on_item": 225
+   },
+   {
+    "promotion_name": "Reach New Heights",
+    "purchases_after_promo_click": 48,
+    "revenue_after_promo_click_usd": 2593.0,
+    "purchases_with_promo_on_item": 398
+   },
+   {
+    "promotion_name": "Complete Your Collection",
+    "purchases_after_promo_click": 23,
+    "revenue_after_promo_click_usd": 1435.0,
+    "purchases_with_promo_on_item": 182
+   },
+   {
+    "promotion_name": "Google Mural Collection",
+    "purchases_after_promo_click": 2,
+    "revenue_after_promo_click_usd": 102.0,
+    "purchases_with_promo_on_item": 162
+   },
+   {
+    "promotion_name": "Not available in demo dataset",
+    "purchases_after_promo_click": 0,
+    "revenue_after_promo_click_usd": 0.0,
+    "purchases_with_promo_on_item": 18
+   }
+  ],
+  "run2__T15__D1": [
+   {
+    "avg_sessions_before_first_purchase": 2.14,
+    "avg_sessions_before_first_purchase_observed_since_nov1": 1.48,
+    "median_sessions_before_first_purchase": 1,
+    "december_buyers": 1975,
+    "bought_in_first_session": 768
+   }
+  ],
+  "run2__T16__D1": [
+   {
+    "revenue_share_from_orders_over_100_pct": 38.17,
+    "revenue_from_orders_over_100_usd": 21711.0,
+    "total_revenue_usd": 56880.0,
+    "orders_over_100": 128,
+    "orders": 1195,
+    "pct_of_orders_over_100": 10.71
+   }
+  ],
+  "run2__T17__D1": [
+   {
+    "browser": "Firefox",
+    "cart_abandonment_rate_pct": 80.0,
+    "abandoned_cart_sessions": 128,
+    "cart_sessions": 160
+   },
+   {
+    "browser": "Chrome",
+    "cart_abandonment_rate_pct": 81.13,
+    "abandoned_cart_sessions": 4630,
+    "cart_sessions": 5707
+   },
+   {
+    "browser": "Safari",
+    "cart_abandonment_rate_pct": 81.52,
+    "abandoned_cart_sessions": 1690,
+    "cart_sessions": 2073
+   },
+   {
+    "browser": "Android Webview",
+    "cart_abandonment_rate_pct": 81.65,
+    "abandoned_cart_sessions": 89,
+    "cart_sessions": 109
+   },
+   {
+    "browser": "Edge",
+    "cart_abandonment_rate_pct": 83.43,
+    "abandoned_cart_sessions": 151,
+    "cart_sessions": 181
+   },
+   {
+    "browser": "<Other>",
+    "cart_abandonment_rate_pct": 83.64,
+    "abandoned_cart_sessions": 184,
+    "cart_sessions": 220
+   }
+  ],
+  "run2__T19__D1": [
+   {
+    "item_name": "Google Navy Speckled Tee",
+    "item_id": "GGOEGXXX1344",
+    "views": 26744,
+    "purchases": 0,
+    "view_to_purchase_rate_pct": 0.0,
+    "units_purchased": 0
+   },
+   {
+    "item_name": "Google Campus Bike Eco Tee Navy",
+    "item_id": "GGOEGXXX1193",
+    "views": 23095,
+    "purchases": 0,
+    "view_to_purchase_rate_pct": 0.0,
+    "units_purchased": 0
+   },
+   {
+    "item_name": "Google Zip Hoodie F/C",
+    "item_id": "GGOEGXXX1109",
+    "views": 21907,
+    "purchases": 0,
+    "view_to_purchase_rate_pct": 0.0,
+    "units_purchased": 0
+   },
+   {
+    "item_name": "Google F/C Long Sleeve Tee Ash",
+    "item_id": "GGOEGXXX1039",
+    "views": 21816,
+    "purchases": 0,
+    "view_to_purchase_rate_pct": 0.0,
+    "units_purchased": 0
+   },
+   {
+    "item_name": "Google Badge Heavyweight Pullover Black",
+    "item_id": "GGOEGXXX1340",
+    "views": 21287,
+    "purchases": 0,
+    "view_to_purchase_rate_pct": 0.0,
+    "units_purchased": 0
+   }
+  ],
+  "run2__T20__D1": [
+   {
+    "black_friday_week_beat_rest_of_november": true,
+    "black_friday_week_conversion_pct": 1.85,
+    "rest_of_november_conversion_pct": 1.37,
+    "relative_lift_pct": 35.6,
+    "bf_sessions": 27780,
+    "bf_converting_sessions": 515,
+    "rest_sessions": 80621,
+    "rest_converting_sessions": 1102
+   }
+  ]
+ }
+}
