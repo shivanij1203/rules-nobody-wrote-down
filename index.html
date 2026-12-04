@@ -405,9 +405,9 @@ footer .body b{color:var(--paper);font-weight:700}
       <button type="button" class="stage" data-s="0" aria-pressed="false" style="--w:1.0000"><span class="sbar"><b class="n">13</b></span><span class="slab">rules I wrote down</span></button>
       <button type="button" class="stage" data-s="1" aria-pressed="false" style="--w:0.6154"><span class="sbar"><b class="n">8</b></span><span class="slab">were new. The other 5 already come with a standard setup</span></button>
       <button type="button" class="stage" data-s="2" aria-pressed="false" style="--w:0.3077"><span class="sbar"><b class="n">4</b></span><span class="slab">actually happen in this data</span></button>
-      <button type="button" class="stage" data-s="3" aria-pressed="true" style="--w:0.0769"><span class="sbar"><b class="n">1</b></span><span class="slab">rule changes the agent's numbers</span></button>
+      <button type="button" class="stage" data-s="3" aria-pressed="true" style="--w:0.0769"><span class="sbar"><b class="n">1</b></span><span class="slab">rule moves the agent's numbers 3% or more</span></button>
       </div>
-      <div class="namebox" aria-live="polite"><p class="ncap" id="ncap">1 rule changes the agent's numbers</p><ul class="names" id="names"><li>The same order recorded more than once</li></ul></div>
+      <div class="namebox" aria-live="polite"><p class="ncap" id="ncap">1 rule moves the agent's numbers 3% or more</p><ul class="names" id="names"><li>The same order recorded more than once</li></ul></div>
     </figure>
   </div>
 </div></section>
@@ -488,8 +488,8 @@ footer .body b{color:var(--paper);font-weight:700}
 <section id="second" class="dsec"><div class="row">
   <div class="txt">
     <h2>Same loop, second store.</h2>
-    <p class="body">TheLook is a public practice store that Looker's open-source LookML is built on. Same kind of AI agent, same steps, 10 questions, run twice. A different rule came out on top. Revenue counted cancelled and returned items, and leaving them out cut November revenue by 25%. The team docs the agent had say nothing about order status, so it had no way to know. By share of the data each rule looks at, it ranked fourth.</p>
-    <p class="body">TheLook is generated data, and two other flags look like quirks of how it was made. Two traffic-source columns use different labels, and there are as many purchase events as order items, not orders. Those are the kind a person rejects before a rule becomes a check.</p>
+    <p class="body">TheLook is a public practice store that Looker's open-source LookML is built on. Same kind of AI agent, same steps, 10 questions, run twice. A different rule came out on top. Revenue counted cancelled and returned items, and leaving them out cut November revenue by 25%. The team docs the agent had say nothing about order status, so it had no way to know which the team wanted. By share of the data each rule looks at, it ranked fourth.</p>
+    <p class="body">TheLook is generated data, and two other flags look like quirks of how it was made. Two traffic-source columns use different labels, and there are as many purchase events as order items, not orders. Those are the kind a person rejects before a rule becomes a check. TheLook's generator sets how many orders get cancelled or returned, so the 25% says more about the method than about real stores.</p>
     <button type="button" class="replay" aria-label="Replay the table">Replay</button>
   </div>
   <div class="full">
@@ -502,6 +502,7 @@ footer .body b{color:var(--paper);font-weight:700}
           <tr><th scope="row">Fulfilment timestamps out of order</th><td data-l="Share of the data">19% of order items</td><td data-l="What changed in the agent's answers">Delivery time moved under 2%</td></tr>
           <tr><th scope="row">Two traffic-source columns use different labels</th><td data-l="Share of the data">96% of signed-in sessions</td><td data-l="What changed in the agent's answers">Flagged for a person, labels don't match</td></tr>
           <tr><th scope="row">Purchase events match the item count, not orders</th><td data-l="Share of the data">45% more purchase events than orders</td><td data-l="What changed in the agent's answers">Flagged for a person, depends on how orders link to sessions</td></tr>
+          <tr><th scope="row">Events with no user ID</th><td data-l="Share of the data">46% of events</td><td data-l="What changed in the agent's answers">No answers changed, the agent already handled it</td></tr>
         </tbody>
       </table>
     </figure>
@@ -523,7 +524,7 @@ footer .body b{color:var(--paper);font-weight:700}
         </div>
         <div class="dgrp">
           <h3>Answers</h3>
-          <p>The rule applied to 18 of 20 questions, 36 answers across two runs. 9 moved 3% or more, 6 of them the three shown above. The other 3 kept the same top row. In two, one row's revenue fell 3.5%, and in the third, one country's revenue per visitor fell 18%. One more, a tie for the top December promotion, broke by a single purchase.</p>
+          <p>The rule applied to 18 of 20 questions, 36 answers across two runs. 9 moved 3% or more, across 5 questions, 6 of them the three shown above. The other 3 kept the same top row. In two, one row's revenue fell 3.5%, and in the third, one country's revenue per visitor fell 18%. One more, a tie for the top December promotion, broke by a single purchase.</p>
         </div>
         <div class="dgrp">
           <h3>dbt-ga4</h3>
