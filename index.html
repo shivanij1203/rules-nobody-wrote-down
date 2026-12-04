@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The rules nobody wrote down</title>
-<meta name="description" content="An AI agent said revenue per visitor fell 15%. It fell 3%. A work sample by Shivani Jagannatham.">
+<meta name="description" content="An AI agent said revenue per visitor fell 15%. Counted once per order, it fell 3%. A work sample by Shivani Jagannatham.">
 <meta property="og:title" content="The rules nobody wrote down">
-<meta property="og:description" content="An AI agent said revenue per visitor fell 15%. It fell 3%.">
+<meta property="og:description" content="An AI agent said revenue per visitor fell 15%. Counted once per order, it fell 3%. A work sample by Shivani Jagannatham.">
 <meta name="theme-color" content="#0a0c0c">
 <link rel="icon" href="data:,">
 <script>document.documentElement.classList.add('js')</script>
@@ -316,7 +316,7 @@ footer .body b{color:var(--paper);font-weight:700}
 <body>
 <header class="hero"><div class="row">
   <div class="mast"><span>Shivani Jagannatham</span><span>Written for Vuon</span></div>
-  <h1>An AI agent said revenue per visitor fell 15%. It fell 3%.</h1>
+  <h1>An AI agent said revenue per visitor fell 15%. Counted once per order, it fell 3%.</h1>
   <div class="story">
     <p class="body">In November, about 1 in 7 purchases in the store's data was the same order, recorded a second time.</p>
   </div>
@@ -377,7 +377,7 @@ footer .body b{color:var(--paper);font-weight:700}
 <section id="fit" class="dsec"><div class="row">
   <div class="txt">
     <h2>Where this fits with Vuon.</h2>
-    <p class="body">Vuon checks an agent's answer against the rules a team has written down. This work looks for rules the data needs that aren't written down yet. Vuon already <a href="https://vuon.ai/product/sql-correctness">checks for duplicate rows</a>, using what a team declares one row to be. In the standard setup for this data, that isn't declared for purchases, so this is the kind of rule this work looks for.</p>
+    <p class="body">Vuon checks an agent's answer against the rules a team has written down. This work looks for rules the data needs that aren't written down yet. Vuon already <a href="https://vuon.ai/product/sql-correctness">checks for duplicate rows</a>, using what a team declares one row to be. In dbt-ga4's default setup, that isn't declared for purchases, so this is the kind of rule this work looks for.</p>
     <blockquote class="qsmall"><p>“It only knows the rules that have been declared”</p><cite><cite><cite>Vuon, Nov 7, in <a href="https://vuon.ai/blog/how-vuon-checks-agent-sql">Data agents still write subtly wrong SQL. Here's how Vuon checks it.</a></cite></cite></blockquote>
     <p class="small">Based on Vuon's docs, not a run of Vuon.</p>
     <button type="button" class="replay" aria-label="Replay the diagram">Replay</button>
@@ -449,7 +449,7 @@ footer .body b{color:var(--paper);font-weight:700}
     <h2>The rule.</h2>
   </div>
   <div class="vis">
-    <p class="h3 rulesent">Count each purchase once for each order number and shopper. Google Analytics can record the same purchase twice, for example when the order confirmation page loads again. Google Analytics removes these repeats using the same rule, but the raw export an agent queries keeps every copy.</p>
+    <p class="h3 rulesent">Count each purchase once for each order number and shopper. Google Analytics can record the same purchase twice, for example when a tag fires twice, or the order confirmation page loads again. Google Analytics removes these repeats using the same rule, but the raw export an agent queries keeps every copy.</p>
   </div>
 </div></section>
 
@@ -514,16 +514,20 @@ footer .body b{color:var(--paper);font-weight:700}
       <summary>Details and sources</summary>
       <div class="dbody">
         <div class="dgrp">
+          <h3>Setup</h3>
+          <p>For each store, a fresh AI agent got only the table schema, the field docs, a short team-docs file listing what the team's model already handles, and the questions. It wrote one SQL query per question without seeing any results, and I ran the agent twice. The rules were written down and frozen before any query read the data.</p>
+        </div>
+        <div class="dgrp">
           <h3>Rules</h3>
           <p>I wrote 13 rules before running any query. 5 already come with dbt-ga4, a popular open-source package for this data. 8 were new. Each new rule had a threshold, from 0.5% to 5% of the data it looks at, to count as present.</p>
         </div>
         <div class="dgrp">
           <h3>Answers</h3>
-          <p>The rule applied to 18 of 20 questions, 36 answers across two runs. 9 moved 3% or more, 6 of them the three shown above. The other 3 only moved a row or two inside a ranking. One more, a tie for the top December promotion, broke by a single purchase.</p>
+          <p>The rule applied to 18 of 20 questions, 36 answers across two runs. 9 moved 3% or more, 6 of them the three shown above. The other 3 kept the same top row. In two, one row's revenue fell 3.5%, and in the third, one country's revenue per visitor fell 18%. One more, a tie for the top December promotion, broke by a single purchase.</p>
         </div>
         <div class="dgrp">
           <h3>dbt-ga4</h3>
-          <p>dbt-ga4 has a fix for this, off by default. Turned on as written, it would also merge 906 purchases that have no readable order number together. <a href="https://github.com/Velir/dbt-ga4/issues/407">I opened an issue about it</a>.</p>
+          <p>dbt-ga4, a popular open-source package for this data, has a fix for this that is off by default.</p>
         </div>
         <div class="dgrp">
           <h3>Google Analytics</h3>
@@ -535,7 +539,7 @@ footer .body b{color:var(--paper);font-weight:700}
             <li>4 of the 8 new rules reached their threshold.</li>
             <li>15.5% of purchases have no usable order number, marked '(not set)'.</li>
             <li>The sample leaves the website name blank, so the test-site rule couldn't be tested.</li>
-            <li>The next step is a team's own data.</li>
+            <li>Google scrambled parts of this sample to keep it anonymous, so some quirks, like purchases with no order number, wouldn't show up in a normal setup. I can't tell how much of the 1 in 7 comes from that scrambling. Repeat purchase events do happen in live stores, which is why Google Analytics removes them. A team's own data is the real test.</li>
           </ul>
         </div>
         <div class="dgrp">
