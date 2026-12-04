@@ -275,7 +275,7 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"";flex:none;width:10px;height:10px;border-right:2px solid var(--ash);border-bottom:2px solid var(--ash);transform:translateY(-3px) rotate(45deg);transition:transform .2s var(--out)}
 details[open] summary::after{transform:translateY(3px) rotate(-135deg)}
 .dbody{display:grid;gap:36px;padding:8px 0 40px;font-size:var(--t-small);color:var(--ash)}
-@media (min-width:1000px){.dbody{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--colgap)}.dgrp{grid-column:1}}
+@media (min-width:1000px){.dbody{grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:var(--colgap);align-items:start}}
 .dgrp>*+*{margin-top:12px}
 .dgrp h3{margin:0;font-size:var(--t-body);font-weight:700;color:var(--paper)}
 .dgrp p{max-width:68ch}
